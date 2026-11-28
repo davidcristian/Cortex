@@ -26,7 +26,8 @@ permissions:
 
 jobs:
   shuffle:
-    runs-on: ubuntu-latest
+    # The same choice of runner as ci.yml.
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["ubuntu-latest"]') }}
     # A bound because a hung test has no other way to end; the default is six hours.
     timeout-minutes: 45
     steps:

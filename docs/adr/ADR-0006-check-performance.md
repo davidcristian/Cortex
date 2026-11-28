@@ -90,6 +90,13 @@ for a CI that nobody watches run by run.
    job and nothing else is the one a rule can silently drop, leaving that job permanently unrun and
    permanently green, so the classifier's tests assert both directions: a `src-tauri` edit sets
    `shell=true`, and a `body/crates/` plus `body/app/src/` change leaves it false.
+6. **The repository variable `CI_RUNS_ON` chooses the runners.** Each job of both workflows runs on
+   the runners whose labels the variable lists as JSON, and on GitHub's `ubuntu-latest` runners
+   when the variable is empty. Moving the checks to another runner is then a setting on the
+   repository and not a change in this tree. The `shell` job installs system packages with
+   `sudo apt-get`, so a runner that GitHub does not host must allow that. While the repository is
+   public, a runner registered to it also runs the code of pull requests from forks, within
+   GitHub's approval setting for them.
 
 ## Consequences
 

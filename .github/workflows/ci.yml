@@ -1,4 +1,4 @@
-# Plain ubuntu runners with no GPU, running the same `just` recipes a developer runs locally.
+# Runners with no GPU, running the same `just` recipes a developer runs locally.
 # scripts/ci_paths.py picks the toolchain jobs, running all of them for an unrecognized path or an
 # unreadable diff range. Actions are named by commit SHA, kept current by .github/dependabot.yml.
 name: CI
@@ -17,9 +17,11 @@ concurrency:
 permissions:
   contents: read
 
+# A job runs on the runners whose labels the repository variable CI_RUNS_ON lists as JSON, and on
+# GitHub's ubuntu runners when the variable is empty.
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["ubuntu-latest"]') }}
     outputs:
       python: ${{ steps.filter.outputs.python }}
       rust: ${{ steps.filter.outputs.rust }}
@@ -63,7 +65,7 @@ jobs:
   # prosecheck.py, crosscheck.py, bindcheck.py, defaultcheck.py, volumecheck.py, stubcheck.py,
   # samplecheck.py, rostercheck.py, flagcheck.py, settingscheck.py, homecheck.py, backlogcheck.py.
   cross-tree:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["ubuntu-latest"]') }}
     steps:
       # rostercheck.py compares the list above with the scans just check and this workflow run.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -91,7 +93,7 @@ jobs:
   python:
     needs: changes
     if: needs.changes.outputs.python == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
@@ -106,7 +108,7 @@ jobs:
   rust:
     needs: changes
     if: needs.changes.outputs.rust == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Nightly first, for branch-coverage instrumentation, then stable, so that stable stays the
@@ -140,7 +142,7 @@ jobs:
   shell:
     needs: changes
     if: needs.changes.outputs.shell == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install the Tauri Linux dev stack and a resource compiler (clippy never links)
@@ -169,7 +171,7 @@ jobs:
   overlay:
     needs: changes
     if: needs.changes.outputs.overlay == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
