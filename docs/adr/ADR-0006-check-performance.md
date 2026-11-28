@@ -91,12 +91,13 @@ for a CI that nobody watches run by run.
    permanently green, so the classifier's tests assert both directions: a `src-tauri` edit sets
    `shell=true`, and a `body/crates/` plus `body/app/src/` change leaves it false.
 6. **The repository variable `CI_RUNS_ON` chooses the runners.** Each job of both workflows runs on
-   the runners whose labels the variable lists as JSON, and on GitHub's `ubuntu-latest` runners
-   when the variable is empty. Moving the checks to another runner is then a setting on the
-   repository and not a change in this tree. The `shell` job installs system packages with
-   `sudo apt-get`, so a runner that GitHub does not host must allow that. While the repository is
-   public, a runner registered to it also runs the code of pull requests from forks, within
-   GitHub's approval setting for them.
+   the runners whose labels the variable lists as JSON, and on GitHub's `ubuntu-latest` runners when
+   the variable is empty. Moving the checks to another runner is then a setting on the repository
+   and not a change in this tree. A run that Dependabot starts uses GitHub's runners whatever the
+   variable says, so the code of a new dependency version reaches such a runner only after a person
+   merges it. The `shell` job installs system packages with `sudo apt-get`, so a runner that GitHub
+   does not host must allow that. While the repository is public, a runner registered to it also
+   runs the code of pull requests from forks, within GitHub's approval setting for them.
 
 ## Consequences
 

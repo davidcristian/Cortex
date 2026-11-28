@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   shuffle:
-    # The same choice of runner as ci.yml.
+    # The runners that CI_RUNS_ON lists, as in ci.yml. Dependabot starts no run of this workflow.
     runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["ubuntu-latest"]') }}
     # A bound because a hung test has no other way to end; the default is six hours.
     timeout-minutes: 45
