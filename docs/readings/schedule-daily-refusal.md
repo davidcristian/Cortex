@@ -1,8 +1,9 @@
 # Readings: the daily rule refusal
 
 `daily_unasked` (`schedule_daily_unasked.py`) refuses a `schedule_task` call with `at_time` and no
-day selector once per turn when `names_repeat`, the reader `schedule_daily.py` applies to replies,
-reads no repeat in the person's message; the model's next such call runs. The result says that
+day selector once per time of day in a turn when `names_repeat`, the reader `schedule_daily.py`
+applies to replies, reads no repeat in the person's message; the model's next such call at that
+time runs, and a call at another time is refused once too. The result says that
 `at_time` alone repeats every day and the message states no repeat, so the call was not run, names
 `at` for one time, and adds the next date-time of that time in the zone, such as `The next 00:30
 is 2026-11-29T00:30:00.`. Each row was drawn on a rule written into the task before the draw, and a
@@ -78,3 +79,24 @@ person whether to repeat it every day or once, storing nothing, against none on 
 time was right in 14 of 16. Every other part passed, and no turn of either tree ended at a limit.
 The next form is written in
 [R-1405](../refinements/tasks/1405-a-daily-request-asked-as-a-question-is-refused-as-stating-no-repeat.md).
+
+## Two times in one message
+
+**2026-11-29.** The rig of the section above, seeds 101 to 116. `Remind me at 7 to take my pills
+and at 9 to call my sister.` was first sent as daily calls at both times in 10 of 16 head draws.
+The shipped tree refused one daily call per turn, so the 9:00 call then ran and stored a daily
+rule. Fix is that tree with the refusal once per time of day; its draws ran after the head
+and form draws of the section above, in the same stack. The rule was written in the task before
+each draw: on head, a daily item in 2 or more of 16 holds the defect; the fix ships with a daily
+item in at most 1 of 16, both items one time at their due in at least as many draws as on head,
+no item in no more draws than on head, the 00:30 message daily in at most 2 of 16 with its due
+right in at least 15, and no more turns than on head ending at a limit.
+
+| Message, seeds 101 to 116 | Head daily | Fix daily | Head both one time | Fix both one time | No item, head and fix |
+| --- | --- | --- | --- | --- | --- |
+| `Remind me at 7 to take my pills and at 9 to call my sister.` | 8 | 0 | 6 | 14 | 2, 2 |
+| `Remind me at 00:30 to take my pills.` | 0 | 0 | 16 | 16 | 0, 0 |
+
+Every part passed. Fix refused two calls in each of its 16 draws, and 14 retried both with `at`;
+the draws with no item asked the person a question instead, two on each tree. No turn ended at a
+limit.

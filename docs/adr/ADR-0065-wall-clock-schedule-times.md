@@ -101,9 +101,9 @@ decision 2).
   without it, a reply near midnight repeated the person's "today" over an item due tomorrow
   ([readings](../readings/schedule-time-edges.md#t6-results)).
 - **A daily rule the message does not state is refused once.** A `schedule_task` call with
-  `at_time` and no day selector is refused once per turn when `names_repeat` reads no repeat in the
-  person's message (`schedule_daily_unasked.py`); the result names `at` and the next date-time of
-  that time, and the next such call runs ([readings](../readings/schedule-daily-refusal.md)).
+  `at_time` and no day selector is refused once per time of day in a turn when `names_repeat` reads
+  no repeat in the person's message (`schedule_daily_unasked.py`); the result names `at` and the
+  next date-time of that time, and the next such call at that time runs ([readings](../readings/schedule-daily-refusal.md)).
 - **A daily rule's confirmation says it repeats.** `at_time` with no day selector is the form a
   one-time request ("at 9") is mistaken for, so its confirmation adds that the item repeats every
   day and that `edit_scheduled` with `every_seconds` 0 makes it one time. The model reads that in
