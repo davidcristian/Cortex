@@ -245,7 +245,8 @@ async def test_the_configured_zone_reaches_every_rendering_builtin() -> None:
     )
     specs = {tool.spec.name: tool.spec for tool in tools}
     invoke = {tool.spec.name: tool.invoke for tool in tools}
-    assert "(Europe/Bucharest)" in specs["schedule_task"].description
+    at = specs["schedule_task"].parameters["properties"]["at"]["description"]
+    assert "read as Europe/Bucharest local time" in at
     assert "due time (Europe/Bucharest)" in specs["list_scheduled"].description
     listed = await invoke["list_scheduled"](ToolCall(id="c1", name="list_scheduled", arguments={}))
     assert "due 2026-07-12T15:05:00+03:00" in listed.content

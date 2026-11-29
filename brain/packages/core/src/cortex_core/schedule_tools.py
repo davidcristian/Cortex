@@ -82,7 +82,7 @@ class ScheduleTaskTool:
 
     @property
     def spec(self) -> ToolSpec:
-        """Rebuilt per walk: it states the current local time and matches the task wiring."""
+        """Rebuilt per walk to match the task wiring; it names the zone and never the time."""
         what = "a reminder to deliver to the user"
         kinds = [ScheduleKind.REMINDER.value]
         properties: dict[str, Any] = {
@@ -133,11 +133,12 @@ class ScheduleTaskTool:
                 "type": "string",
                 "description": "Optional subagent roster name for a task; omit for the default.",
             }
+        # No current time: the tool list comes before the history, and the engine processes again
+        # every token after the first one that changed since the last request.
         return ToolSpec(
             name=SCHEDULE_TOOL_NAME,
             description=(
                 f"Schedule {what} for later; it fires even after a restart. "
-                f"{now_sentence(self._zone, self._clock.now())} "
                 "For one time, provide 'at' (ISO-8601 date-time) or 'in_seconds' (delay "
                 "from now), and add 'every_seconds' only to repeat at a fixed interval. To "
                 "repeat at a wall-clock time, provide 'at_time' (HH:MM) with optional "

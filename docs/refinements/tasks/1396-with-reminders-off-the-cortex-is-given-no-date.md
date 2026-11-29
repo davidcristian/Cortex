@@ -52,6 +52,6 @@ after.
   `today_sentence` after the preamble (the deep tier checked by a unit test, not drawn live). The
   date and not the time, for the cache count in ADR-0065 decision 1. On the rule above, 0 of 24
   replies passed before and 24 of 24 after
-  ([readings](../../readings/today-in-the-request.md)). The count also showed that the
-  `schedule_task` description changes the prompt before the history on every request, filed as
-  [R-1398](1398-the-schedule-tool-states-the-time-before-the-history.md).
+  ([readings](../../readings/today-in-the-request.md)). The same count showed that a time in
+  the `schedule_task` description changed the prompt before the history on every request, and
+  that description now names no time.

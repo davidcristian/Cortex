@@ -83,8 +83,8 @@ never a reading of what the tree does now.
 - **[R-1385](tasks/1385-the-drain-test-failed-once-in-the-full-brain-suite.md)** The drain test failed once in the full brain suite (rpc-transport). Its claim was checked against the code on 2026-11-28.
 - **[R-1386](tasks/1386-a-french-message-with-no-accent-whose-one-word-is-ce-gets-romanian-notes.md)** A French message with no accent whose one word is ce gets Romanian notes (memory). Its claim was checked against the code on 2026-11-28.
 - **[R-1397](tasks/1397-a-call-refused-as-already-run-is-repeated-until-the-round-limit.md)** A call refused as already run is repeated until the round limit (tools-mcp). Its claim was checked against the code on 2026-11-29.
-- **[R-1398](tasks/1398-the-schedule-tool-states-the-time-before-the-history.md)** The schedule tool states the time before the history (inference). Its claim was checked against the code on 2026-11-29.
 - **[R-1399](tasks/1399-the-cortex-trace-ran-to-the-context-limit-on-a-reminder-turn.md)** The cortex trace ran to the context limit on a reminder turn (inference). Its claim was checked against the code on 2026-11-29.
+- **[R-1401](tasks/1401-a-one-time-time-after-midnight-is-stored-as-a-daily-repeat.md)** A one-time time after midnight is stored as a daily repeat (scheduling). Its claim was checked against the code on 2026-11-29.
 
 ### Actionable, once a port changes (1)
 
@@ -441,7 +441,7 @@ never a reading of what the tree does now.
 
 ### inference
 
-16 open of 74.
+15 open of 73.
 
 - [R-458](tasks/458-the-ports-thinking-switch-is-conditional.md) The port's thinking switch works on one request shape and does nothing on another. done 2026-08-27.
 - [R-464](tasks/464-why-a-grammar-restores-the-trace.md) Why a schema restores a trace the same server just suppressed is unknown. done 2026-08-28.
@@ -515,7 +515,6 @@ never a reading of what the tree does now.
 - [R-1305](tasks/1305-a-deep-reply-at-the-high-effort-can-hold-a-think-tag-and-its-text-twice.md) A deep reply at the high effort can hold a think tag and its text twice. open, waiting for its trigger.
 - [R-1329](tasks/1329-the-roster-alternate-hands-back-the-report-less-often-at-its-cards-sampler.md) The roster alternate hands back the report less often at its card's sampler. declined 2026-11-25.
 - [R-1396](tasks/1396-with-reminders-off-the-cortex-is-given-no-date.md) With reminders off, the cortex is given no date. done 2026-11-29.
-- [R-1398](tasks/1398-the-schedule-tool-states-the-time-before-the-history.md) The schedule tool states the time before the history. open, actionable.
 - [R-1399](tasks/1399-the-cortex-trace-ran-to-the-context-limit-on-a-reminder-turn.md) The cortex trace ran to the context limit on a reminder turn. open, actionable.
 
 ### inference-model-manager
@@ -1004,7 +1003,7 @@ never a reading of what the tree does now.
 
 ### scheduling
 
-6 open of 44.
+7 open of 45.
 
 - [R-225](tasks/225-rust-transport-reminder-methods.md) Rust BrainTransport reminder methods. done 2026-07-14.
 - [R-226](tasks/226-overlay-reminders-on-open.md) The overlay's reminders-on-open surface. done 2026-07-14.
@@ -1050,6 +1049,7 @@ never a reading of what the tree does now.
 - [R-1124](tasks/1124-the-first-fire-note-is-english-in-every-language.md) The first fire note is English in every language. done 2026-11-11.
 - [R-1131](tasks/1131-a-change-answered-by-a-cancel-alone-does-not-name-the-deleted-reminder.md) A change answered by a cancel alone does not name the deleted reminder. done 2026-11-11.
 - [R-1134](tasks/1134-a-reply-saying-it-updated-a-reminder-named-only-by-a-pronoun-gets-no-note.md) A reply saying it updated a reminder named only by a pronoun gets no note. done 2026-11-11.
+- [R-1401](tasks/1401-a-one-time-time-after-midnight-is-stored-as-a-daily-repeat.md) A one-time time after midnight is stored as a daily repeat. open, actionable.
 
 ### session-history
 

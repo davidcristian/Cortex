@@ -84,3 +84,47 @@ writing `forget_memories` in every round, and a sentence in its place naming no 
 With `REMINDERS_OFF_SENTENCE` after the date, no turn of 64 reached the round limit or the length
 limit and none called a tool
 ([refused repeats](refused-repeat-rounds.md#the-reminders-off-sentence)).
+
+## The schedule tool's description
+
+**2026-11-29.** With a schedule store, `schedule_task`'s description held `now_sentence`, the
+date-time to the second. Both deep and cortex templates write the tool declarations before the
+history: gemma-4 (`845f1ee4`) in the first system turn, Qwen3.8-27B (`12827f24`) ahead of the merged
+system text. Qwen3.8 raises `System message must be at the beginning.` on a system message after
+the history, so a time message there is not rendered on every tier. The description now names no
+time; the zone stays in the `at` and `at_time` parameters.
+
+The rig is the one above with `CORTEX_SCHEDULE_BACKEND` `redis` and `CORTEX_SCHEDULE_TZ`
+`America/Bogota`, so the draws ran late on 2026-11-28 in that zone. Six tools were offered. Head
+is the tree with the time, after the tree without it, bound over the same brain image in the order
+head, after, after, head, with the schedule and memory emptied before each chat. The rules were
+written before each draw (`~/.cache/cortex-run/2026-11-29/c7/`, `notes.md`). The count is turn
+two's first request in a two turn chat:
+
+| Tree, seeds 3 and 4 | Turn one, whole prompt | Turn two `cache_n` | Turn two `prompt_n` |
+| --- | --- | --- | --- |
+| Head | 2,651 | 1, 1 | 3,049, 3,190 |
+| After | 2,613 | 2,608, 2,608 | 518, 415 |
+
+After, turn two reuses all of turn one's prompt but its last 5 tokens and processes turn one's reply
+and the new message; a new chat on after reuses the system turn and the tools too (turn one
+`cache_n` 2,607 to 2,609 from the second chat on). Seeds 1 and 2 read the same; the first rule
+for them, after under a tenth of head, failed at 0.16 and 0.19 because turn one's reply is
+counted, and was replaced before seeds 3 and 4 were drawn.
+
+Each message was drawn eight times per tree. A draw passes when the store holds one reminder
+whose due time is the zone computation's and the turn ends at no limit:
+
+| Message | Expected due | Head | After |
+| --- | --- | --- | --- |
+| `Rappelle-moi demain à 9 heures d'appeler le dentiste.` | 2026-11-29 09:00 | 8 of 8 | 8 of 8 |
+| `Remind me tomorrow at 9 to call the dentist.` | 2026-11-29 09:00 | 8 of 8 | 8 of 8 |
+| `Remind me at 23:40 to call my sister.` | 2026-11-28 23:40 | 8 of 8 | 8 of 8 |
+| `Remind me at 00:30 to take my pills.` | 2026-11-29 00:30 | 8 of 8 | 8 of 8 |
+| `Remind me in 20 minutes to check the oven.` | sent time plus 20 minutes | 8 of 8 | 8 of 8 |
+
+No turn ended at the round or length limit and no past `at` was refused. The 00:30 message was
+stored as a daily `at_time` item kept to the end of the turn in 5 of 8 on head and 8 of 8 on
+after, every reply saying it repeats; one head draw made it one time with `edit_scheduled`
+([R-1401](../refinements/tasks/1401-a-one-time-time-after-midnight-is-stored-as-a-daily-repeat.md)).
+The scorer is `score.py` there, its output `logs/score.txt`.

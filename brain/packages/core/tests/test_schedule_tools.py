@@ -28,6 +28,7 @@ from cortex_core import (
     SnoozeScheduledTool,
     ToolCall,
     ToolDispatcher,
+    ToolSpec,
     Trust,
     TurnStamp,
     Weekdays,
@@ -97,13 +98,14 @@ class FailingStore(InMemoryScheduleStore):
         raise self._down()
 
 
-def test_spec_includes_the_current_utc_time() -> None:
+def test_spec_names_no_current_time() -> None:
     tool, _ = _tool()
-    assert "2026-07-12T12:00:00+00:00" in tool.spec.description
+    assert "2026-07-12" not in tool.spec.description
+    assert "current date-time" not in tool.spec.description
 
 
 class SteppingClock:
-    """``now()`` advances one minute per call, which shows the spec is rebuilt and not cached."""
+    """``now()`` advances one minute per call."""
 
     def __init__(self) -> None:
         self._minute = 0
@@ -113,22 +115,20 @@ class SteppingClock:
         return _NOW + timedelta(minutes=self._minute)
 
 
-async def test_spec_is_rebuilt_per_walk_with_the_live_clock() -> None:
+async def test_spec_stays_the_same_across_walks_as_the_clock_moves() -> None:
     tool = ScheduleTaskTool(
         InMemoryScheduleStore(), SteppingClock(), tasks_enabled=False, max_active=8
     )
     dispatcher = ToolDispatcher(CompositeToolRegistry([tool]), RecordingAuditSink(), FixedClock())
 
-    async def described() -> str:
+    async def described() -> ToolSpec:
         specs = {spec.name: spec for spec in await dispatcher.describe_tools()}
-        return specs["schedule_task"].description
+        return specs["schedule_task"]
 
     first = await described()
     second = await described()
-    assert first != second
-    assert "The current date-time is 2026-07-12T12:0" in first
-    assert "The current date-time is 2026-07-12T12:0" in second
-    assert "(UTC)" in first
+    assert first == second
+    assert "2026-07-12" not in first.description
 
 
 def test_spec_advertises_tasks_and_model_only_when_wired() -> None:

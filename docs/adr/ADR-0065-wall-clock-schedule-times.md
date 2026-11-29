@@ -27,7 +27,7 @@ validated through `zoneinfo` when `ScheduleConfig` is built, so a misspelt key s
 ticker share.
 
 - **`render` is the one rendering of a model-facing time**, and the tool descriptions name the zone
-  (`schedule_task` states the current time in it, `list_scheduled` labels due times with it). A
+  (`schedule_task` reads a naive time in it, `list_scheduled` labels due times with it). A
   label left as `UTC` over local numbers would state a false fact.
 - **A naive `at` means wall time in the display zone.** Once the model reads local times it writes
   them back, and a refusal costs a round trip it may not recover from. An `at` with an offset is
@@ -48,7 +48,7 @@ ticker share.
   security preamble and before any recalled memories (`today_sentence`, `turn_context.py`), so a
   model without the schedule tool knows which day it is and which daylight-saving offset applies.
   It is the weekday and date, not the time. The engine reuses its cached prompt only up to the
-  first token that changed, and this message comes before the tools and the whole history: a time
+  first token that changed, and this message comes before the whole history: a time
   to the minute made the second turn of a twelve exchange session process 1,264 prompt tokens
   again where the date processed 25, while the date costs one such turn a day
   ([readings](../readings/today-in-the-request.md)). With no schedule store the message goes on
@@ -56,6 +56,13 @@ ticker share.
   the date alone a reminder turn more often ended at the round limit, the cortex repeating its one
   tool, and with this sentence none of 64 did
   ([readings](../readings/refused-repeat-rounds.md#the-reminders-off-sentence)).
+- **No tool description names the time.** The tool declarations also come before the history on
+  every tier, so a time to the second in `schedule_task`'s description made a second turn reuse 1
+  cached token where the same turn without it reused 2,608 of the first turn's 2,613. The time
+  reaches the model in results: a refused past `at` and the `list_scheduled` result name the
+  current date-time, a confirmation names the due time and its day, and `in_seconds` needs no clock.
+  Every reminder message drawn kept its due time, 40 of 40 with the time and 40 of 40 without
+  ([readings](../readings/today-in-the-request.md#the-schedule-tools-description)).
 - Stored times, the guarded state transitions and the interval arithmetic stay in UTC instants.
 
 ### 2. Calendar rules recur on the wall clock
@@ -200,7 +207,7 @@ a host in another zone moves every bare time by the offset and nothing the perso
   until the brain is recreated
   ([R-884](../refinements/tasks/884-follow-a-zone-change-without-restarting-the-stack.md)).
 - The zone in use is read with `docker exec cortex-brain-1 printenv CORTEX_SCHEDULE_TZ`, and the
-  `schedule_task` description states it, so the brain writes no startup line for it.
+  `schedule_task` parameters state it, so the brain writes no startup line for it.
 
 ## Consequences
 

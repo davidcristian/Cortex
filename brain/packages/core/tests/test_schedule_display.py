@@ -45,10 +45,11 @@ def _schedule_tool(store: InMemoryScheduleStore) -> ScheduleTaskTool:
     )
 
 
-def test_the_creation_spec_names_the_zone_and_renders_local() -> None:
-    description = _schedule_tool(InMemoryScheduleStore()).spec.description
-    assert "The current date-time is 2026-07-12T15:00:00+03:00 (Europe/Bucharest)." in description
-    assert "UTC" not in description
+def test_the_creation_spec_names_the_zone_and_no_time() -> None:
+    spec = _schedule_tool(InMemoryScheduleStore()).spec
+    assert "2026-07-12" not in spec.description
+    assert "UTC" not in spec.description
+    assert "Europe/Bucharest" in spec.parameters["properties"]["at_time"]["description"]
 
 
 def test_the_at_parameter_advertises_the_fold() -> None:
