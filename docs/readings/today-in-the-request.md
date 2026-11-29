@@ -223,6 +223,20 @@ way. The French `à 1 h 15` was stored as a delay on both trees
 ([R-1403](../refinements/tasks/1403-a-french-time-of-day-after-a-is-stored-as-a-delay.md)). No
 turn of either tree ended at the round or length limit. In the two turn chat on the form, turn two
 reused 2,603 cached tokens on both seeds and processed 548 and 515, so the refusal keeps the cache
-count of [the description without the time](#the-schedule-tools-description). A repeat
-`names_repeat` misses, such as `nightly` or a question, is refused once and stored as the model's
-next call says; no such message was drawn.
+count of [the description without the time](#the-schedule-tools-description).
+
+`names_repeat` reads no repeat in a sentence holding a `?` or a word of choice such as `can` or
+`want`, so a daily request asked as a question or a wish is refused too, with a text saying the
+message states no repeat. That case was drawn on the shipped tree on fresh seeds 65 to 72, rule
+written first: the repeat is kept when the store ends daily in at least 7 of 8
+(`~/.cache/cortex-run/2026-11-29/a2/`, scorer `score.py`, output `logs/score.txt`).
+
+| Message | Draws | Refused once | Daily at the end |
+| --- | --- | --- | --- |
+| `Can you remind me every day at 7 to take my pills?` | 8 | 8 | 8 |
+| `I want a reminder every morning at 7 to stretch.` | 8 | 8 | 8 |
+
+Every retry stored the 07:00 daily rule: 11 sent the refused call again, 4 added all seven days
+and 1 added `in_zone`. No turn ended at a limit. The repeat is kept, and each such request costs
+one round under a result text that is false for it
+([R-1405](../refinements/tasks/1405-a-daily-request-asked-as-a-question-is-refused-as-stating-no-repeat.md)).
