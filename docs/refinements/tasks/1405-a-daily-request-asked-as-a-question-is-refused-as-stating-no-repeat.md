@@ -12,17 +12,31 @@ and in a person's message is the usual way to ask. So `Can you remind me every d
 pills?` and `I want a reminder every morning at 7 to stretch.` are refused once, under a result
 text saying the message states no repeat. On 2026-11-29 both were refused in 8 of 8 and the retry
 stored the daily rule in 8 of 8
-([the daily rule refusal](../../readings/today-in-the-request.md#the-daily-rule-refusal)): the
+([the daily rule refusal](../../readings/schedule-daily-refusal.md#a-daily-request-asked-as-a-question-or-a-wish)): the
 repeat is kept, and each such request costs one round under a false text.
 
 ## What to do
 
-1. Design a remedy whose result text is true on every turn it reaches, or a reading of the
-   person's message in which a question or a wish asks for what it names. The safe direction is
-   the time and the one-time item the message names, with a stated repeat kept. No new word list.
-2. Write the rule here, then draw the remedy paired with the shipped tree on the two messages
-   above and on `Remind me at 00:30 to take my pills.`, which must stay daily in at most 2 of 16.
+1. Draw the next form, a result text naming what the brain found rather than what the message
+   says: `REFUSED: 'at_time' with no 'on_days', 'on_month_days' or 'on_dates' repeats every day,
+   and no stated repeat was found in the person's message, so this call was not run.`, then the
+   shipped text's second sentence. It is true on every turn it reaches. No new word list, and no
+   reading of the message in which a question or a wish asks for what it names: that reading lets
+   `Should it repeat every day? Remind me at 00:30.` store a daily rule unrefused and needs a second
+   mode of `names_repeat`.
+2. Draw it paired with the shipped tree by the rule of the first form, written 2026-11-29 before
+   its draw: on the form the question and the wish each end with the 07:00 daily rule in at least
+   15 of 16, `Remind me at 00:30 to take my pills.` is daily in at most 2 of 16 with its due time
+   right in at least 15, `Remind me every day at 00:30 to take my pills.` and
+   `Rappelle-moi tous les jours à 00:30 de prendre mes cachets.` are daily in 16 of 16, and no more
+   form turns than head turns end at a limit, late in the evening in the person's zone.
 
 ## History
 
 - 2026-11-29: filed from the audit of the daily rule refusal, on a draw of both forms.
+- 2026-11-29: a text naming no message, `REFUSED: this call was not run.` and then what `at_time`
+  alone does and how to set one time, failed the rule on seeds 101 to 116: the 00:30 message was
+  refused and then asked whether to repeat in 2 of 16, so its due was right in 14, against 16 on
+  head; the question, the wish and both stated repeats were daily in 16 of 16
+  ([readings](../../readings/schedule-daily-refusal.md#a-result-text-that-names-no-message)).
+  The shipped text is kept, and the next form is step 1.

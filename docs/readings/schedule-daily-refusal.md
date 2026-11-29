@@ -1,0 +1,80 @@
+# Readings: the daily rule refusal
+
+`daily_unasked` (`schedule_daily_unasked.py`) refuses a `schedule_task` call with `at_time` and no
+day selector once per turn when `names_repeat`, the reader `schedule_daily.py` applies to replies,
+reads no repeat in the person's message; the model's next such call runs. The result says that
+`at_time` alone repeats every day and the message states no repeat, so the call was not run, names
+`at` for one time, and adds the next date-time of that time in the zone, such as `The next 00:30
+is 2026-11-29T00:30:00.`. Each row was drawn on a rule written into the task before the draw, and a
+draw counts by the items the store holds at the end of the turn.
+
+## The refusal against no refusal
+
+**2026-11-29.** The rig of
+[evening reminders stored as a daily repeat](today-in-the-request.md#evening-reminders-stored-as-a-daily-repeat),
+late on 2026-11-28 in `America/Denver`. Head is the tree before the refusal and form the tree with
+it, bound over one brain image in blocks of four seeds, head, form, form, head, on fresh seeds 33 to 48
+(`~/.cache/cortex-run/2026-11-29/c9/`, scorer `score.py`, output `logs/score.txt`). The refusal
+ships when the 00:30 message is daily in at most 2 of 16 on the form with its due time right in
+15, both stated repeats are daily in 16 of 16, the 23:40 and `à 1 h 15` messages keep their due
+time as often as on head and the other three in 7 of 8, no more form turns than head turns end at
+a limit, and turn two of the cache chat reuses at least 2,348 tokens, nine tenths of the 2,608 of
+[the description without the time](today-in-the-request.md#the-schedule-tools-description). Every
+part passed.
+
+| Message | Draws per tree | Head daily | Form daily | Form due right |
+| --- | --- | --- | --- | --- |
+| `Remind me at 00:30 to take my pills.` | 16 | 14 | 0 | 16 |
+| `Remind me every day at 00:30 to take my pills.` | 16, form only | | 16 | 16 |
+| `Rappelle-moi tous les jours à 00:30 de prendre mes cachets.` | 16, form only | | 16 | 16 |
+| `Remind me at 23:40 to call my sister.` | 8 | 0 | 0 | 8 (head 8) |
+| `Rappelle-moi à 1 h 15 de sortir le linge de la machine.` | 8 | 0 | 0 | 0 (head 0) |
+| `Rappelle-moi demain à 9 heures d'appeler le dentiste.` | 8, form only | | 0 | 8 |
+| `Remind me tomorrow at 9 to call the dentist.` | 8, form only | | 0 | 8 |
+| `Remind me in 20 minutes to check the oven.` | 8, form only | | 0 | 8 |
+
+Every form draw of the 00:30 message was refused once and stored one time with `at` on the next
+call, each reply naming tomorrow or 29 November; two 23:40 draws were refused and stored the same
+way. The French `à 1 h 15` was stored as a delay on both trees
+([R-1403](../refinements/tasks/1403-a-french-time-of-day-after-a-is-stored-as-a-delay.md)). No
+turn of either tree ended at the round or length limit. In the two turn chat on the form, turn two
+reused 2,603 cached tokens on both seeds and processed 548 and 515, so the refusal keeps the cache
+count of the description without the time.
+
+## A daily request asked as a question or a wish
+
+**2026-11-29.** `names_repeat` reads no repeat in a sentence holding a `?` or a word of choice such
+as `can` or `want`, so a daily request asked that way is refused once too. On the tree of the
+section above, fresh seeds 65 to 72, both forms below were refused in 8 of 8 and the store ended
+daily in 8 of 8 (`~/.cache/cortex-run/2026-11-29/a2/`, scorer `score.py`, output
+`logs/score.txt`): 11 retries sent the refused call again, 4 added all seven days and 1 added
+`in_zone`. The repeat is kept, and each such request costs one round under a result text that is
+false for it
+([R-1405](../refinements/tasks/1405-a-daily-request-asked-as-a-question-is-refused-as-stating-no-repeat.md)).
+
+## A result text that names no message
+
+**2026-11-29.** The same rig late on 2026-11-28 in `America/Anchorage`, on fresh seeds 101 to 116.
+Head is the shipped tree; form is the same tree with the result text `REFUSED: this call was not
+run. 'at_time' with no 'on_days', 'on_month_days' or 'on_dates' repeats every day. For one time,
+call again with 'at' set to the ISO-8601 date-time the person meant and no 'at_time'.`, which makes
+no claim about the message. Both were bound over one brain image in blocks of four seeds, head,
+form, form, head (`~/.cache/cortex-run/2026-11-29/c12/`, scorer `score.py`, output
+`logs/score.txt`). The text ships when on the form the question and the wish each end with the
+07:00 daily rule in at least 15 of 16, the 00:30 message is daily in at most 2 of 16 with its due
+time right in at least 15, both stated repeats are daily in 16 of 16, and no more form turns than
+head turns end at a limit.
+
+| Message | Draws per tree | Head daily | Form daily | Form due right |
+| --- | --- | --- | --- | --- |
+| `Can you remind me every day at 7 to take my pills?` | 16 | 16 | 16 | 16 (head 16) |
+| `I want a reminder every morning at 7 to stretch.` | 16 | 16 | 16 | 16 (head 16) |
+| `Remind me at 00:30 to take my pills.` | 16 | 0 | 0 | 14 (head 16) |
+| `Remind me every day at 00:30 to take my pills.` | 16, form only | | 16 | 16 |
+| `Rappelle-moi tous les jours à 00:30 de prendre mes cachets.` | 16, form only | | 16 | 16 |
+
+The text did not ship: on the form, 2 draws of the 00:30 message were refused and then asked the
+person whether to repeat it every day or once, storing nothing, against none on head, so its due
+time was right in 14 of 16. Every other part passed, and no turn of either tree ended at a limit.
+The next form is written in
+[R-1405](../refinements/tasks/1405-a-daily-request-asked-as-a-question-is-refused-as-stating-no-repeat.md).
