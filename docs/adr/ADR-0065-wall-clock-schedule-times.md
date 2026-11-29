@@ -51,7 +51,11 @@ ticker share.
   first token that changed, and this message comes before the tools and the whole history: a time
   to the minute made the second turn of a twelve exchange session process 1,264 prompt tokens
   again where the date processed 25, while the date costs one such turn a day
-  ([readings](../readings/today-in-the-request.md)).
+  ([readings](../readings/today-in-the-request.md)). With no schedule store the message goes on
+  with `REMINDERS_OFF_SENTENCE` (`schedule_off.py`), which says no tool can set a reminder: with
+  the date alone a reminder turn more often ended at the round limit, the cortex repeating its one
+  tool, and with this sentence none of 64 did
+  ([readings](../readings/refused-repeat-rounds.md#the-reminders-off-sentence)).
 - Stored times, the guarded state transitions and the interval arithmetic stay in UTC instants.
 
 ### 2. Calendar rules recur on the wall clock

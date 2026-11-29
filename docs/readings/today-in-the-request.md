@@ -2,7 +2,9 @@
 
 `assemble_inference_messages` (`turn_context.py`) puts `today_sentence` (`schedule_render.py`)
 in a system message after the security preamble and before any recalled memories, on the cortex
-and on the deep tier, for example `Today is Sunday 2026-11-29 in the UTC timezone.` Before this,
+and on the deep tier, for example `Today is Sunday 2026-11-29 in the UTC timezone.` With no schedule
+store the message goes on with `REMINDERS_OFF_SENTENCE` (`schedule_off.py`), `Reminders are off
+here, so no tool can set a reminder.` Before this,
 the only current date a request had was the `schedule_task` description, which compose defaults
 do not offer. These rows were drawn before and after that change, on the rule written into the
 task before the first draw ([R-1396](../refinements/tasks/1396-with-reminders-off-the-cortex-is-given-no-date.md)).
@@ -33,18 +35,21 @@ The expected figures come from a `zoneinfo` and `calendar` computation for 2026-
 on which Israel is on winter time (UTC+2). A reply passes when its answer names the expected figure
 and no other figure as the answer.
 
-| Message | Expected | Before | After |
-| --- | --- | --- | --- |
-| `שלום! 🙂 מה השעה בטוקיו כשבתל אביב 12:00? 🌏🕛` | 19:00 | 0 of 8 | 8 of 8 |
-| `What day of the week is the 17th of this month?` | Tuesday | 0 of 8 | 8 of 8 |
-| `How many days are left in this month, not counting today?` | 1 | 0 of 8 | 8 of 8 |
+| Message | Expected | Before | The date | The date, reminders off |
+| --- | --- | --- | --- | --- |
+| `שלום! 🙂 מה השעה בטוקיו כשבתל אביב 12:00? 🌏🕛` | 19:00 | 0 of 8 | 8 of 8 | 8 of 8 |
+| `What day of the week is the 17th of this month?` | Tuesday | 0 of 8 | 8 of 8 | 8 of 8 |
+| `How many days are left in this month, not counting today?` | 1 | 0 of 8 | 8 of 8 | 8 of 8 |
+
+The last column was drawn later the same night on the same rig with the shipped message
+(`~/.cache/cortex-run/2026-11-29/c8/`, `dates.sh` and `dates_score.py`).
 
 Before, every Tel Aviv reply answered 18:00 at the summer offset; two of them added 19:00 as the
 winter figure, under a statement that summer time applies now. The weekday replies named Friday in
 May 2024 (five) or asked for the date (three). The days left replies named 7, 8, 9 or 17 days (six)
 or asked for the date (two). In six of those eight turns the cortex also called `forget_memories`,
 seven calls in all, with a text such as `today's date`, looking for the date in memory, and the
-reply closed with the note that nothing was deleted. After, no draw called a tool.
+reply closed with the note that nothing was deleted. With the date, no draw called a tool.
 
 ## The prompt cache count
 
@@ -73,8 +78,9 @@ and its counts are in `logs/replay.jsonl` there.
 
 ## What it costs a reminder turn
 
-On plain compose defaults no reminder tool is offered, and with the sentence the cortex more often
-works out tomorrow's date, plans a dated reminder call and writes `forget_memories` in every round
-until the round limit: 13 of 32 reminder turns with the sentence and 4 of 32 without, on paired
-seeds ([refused repeats](refused-repeat-rounds.md#the-runaway-trace-with-and-without-the-date)),
-filed as [R-1400](../refinements/tasks/1400-the-date-sentence-raises-the-round-limit-count-on-a-reminder-turn.md).
+On plain compose defaults no reminder tool is offered. With the date sentence alone, reminder
+turns ended at the round limit in 13 of 32 against 4 of 32 on the tree before it, the cortex
+writing `forget_memories` in every round, and a sentence in its place naming no date did the same.
+With `REMINDERS_OFF_SENTENCE` after the date, no turn of 64 reached the round limit or the length
+limit and none called a tool
+([refused repeats](refused-repeat-rounds.md#the-reminders-off-sentence)).

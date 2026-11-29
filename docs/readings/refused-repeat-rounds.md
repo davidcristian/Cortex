@@ -103,12 +103,12 @@ has one.
   first round, before any call, and three follow a `forget_memories` round. None of the four drawn
   here names a date anywhere in its trace. Of the four drawn above, one restates the date in its
   opening lines and two follow rounds whose traces worked out tomorrow's date; no list holds one.
-- **The date sentence raises the round limit count.** Head ended at the round limit in 5 of 16 and
-  8 of 16 turns in its two blocks, the base tree in 1 of 16 and 3 of 16. The first trace of each of
-  head's 13 such turns works out tomorrow's date (`Current date: Sunday 2026-11-29. "Demain" is
-  Monday 2026-11-30.`) and plans a dated reminder call, which the cortex then writes as
-  `forget_memories` in every round. No base trace names a date. Filed as
-  [R-1400](../refinements/tasks/1400-the-date-sentence-raises-the-round-limit-count-on-a-reminder-turn.md).
+- **The tree with the date sentence ends at the round limit more often.** Head ended at the round
+  limit in 5 of 16 and 8 of 16 turns in its two blocks, the base tree in 1 of 16 and 3 of 16. The
+  first trace of each of head's 13 such turns works out tomorrow's date (`Current date: Sunday
+  2026-11-29. "Demain" is Monday 2026-11-30.`) and plans a dated reminder call, which the cortex
+  then writes as `forget_memories` in every round. No base trace names a date. A later draw
+  separates the date from the extra message ([below](#the-reminders-off-sentence)).
 - **A trace budget of 512.** The last row recreated the model host with `CORTEX_REASONING_BUDGET`
   set to 512, after the other rows, on the rule in
   [R-1399](../refinements/tasks/1399-the-cortex-trace-ran-to-the-context-limit-on-a-reminder-turn.md)
@@ -118,3 +118,43 @@ has one.
 
 Method: `all.sh` in `~/.cache/cortex-run/2026-11-29/s2/`, then `score2.py` and `first.py` from that
 slot's scratch directory over the proxy records and the turn records.
+
+## The reminders off sentence
+
+**2026-11-29.** The same rig and argv in a new session of project `cortexn34`, with one brain image
+built from the tree that names today's date and one `cortex_core` export bound over it per block.
+Every request offered `forget_memories` alone. The exports differ only in the date message:
+
+- **Date:** `Today is Sunday 2026-11-29 in the UTC timezone.`
+- **No date:** `This assistant runs on the person's own computer.` in the same place, a sentence of
+  about the same length that names no date.
+- **Reminders off:** the date followed by `REMINDERS_OFF_SENTENCE`, `Reminders are off here, so no
+  tool can set a reminder.`, as shipped.
+- **Before:** the tree before the date sentence, with no second system message.
+
+Seeds 1 to 16 of both messages per row, in blocks of eight seeds drawn in this order: date, no
+date, no date, date, reminders off, reminders off, then before, reminders off, reminders off,
+before. The rules, written before each draw: a form passes at no more than 6 of 32 turns at the
+round limit and 3 of 32 at the length limit, and 24 of 24 date answers, beside a date row of 10 of
+32 or more at the round limit; with a date row under that, a second pairing beside the tree before
+decides, at no more than 6 of 32 and no more than that row's count plus 2.
+
+| Row | Length limit, no reply text | Round limit | Reply | Turns calling a tool |
+| --- | --- | --- | --- | --- |
+| Date | 2 of 32 | 8 of 32 | 22 of 32 | 22 of 32 |
+| No date | 1 of 32 | 15 of 32 | 16 of 32 | 27 of 32 |
+| Reminders off, beside the date | 0 of 32 | 0 of 32 | 32 of 32 | 0 of 32 |
+| Before | 2 of 32 | 5 of 32 | 25 of 32 | 17 of 32 |
+| Reminders off, beside before | 0 of 32 | 0 of 32 | 32 of 32 | 0 of 32 |
+
+- **The second system message, not the date.** The no date row ended at the round limit in 15
+  turns, and none of its first traces restates a date. The date row gave 8, under the 13 of the
+  session above, so the first pairing could not read the rise, and the second decided. Gemma 4's
+  template writes each leading system message as its own system turn and the tool declarations
+  inside the first (`/apply-template`), so both sentences add a system turn after the tools that
+  the tree before never sends.
+- **Reminders off.** Every reply of the 64 says a reminder cannot be set, and the reminders off note
+  follows it. Its date answers are 24 of 24 ([today's date](today-in-the-request.md#the-replies)).
+
+Method: `all.sh` and `rep.sh` in `~/.cache/cortex-run/2026-11-29/c8/`, then `score3.py` and
+`first.py` there over the proxy records and the turn records.

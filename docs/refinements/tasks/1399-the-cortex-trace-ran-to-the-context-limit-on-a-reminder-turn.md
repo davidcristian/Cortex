@@ -40,12 +40,12 @@ length limit with no reply text and no flow losing its answer.
    [R-296](296-trace-budget-quality-floor.md) and
    [R-558](558-thinking-follows-the-tiers-name-and-not-its-shipped-budget.md).
 2. The budget leaves the round limit endings as they are (12 of 32 with it, 13 of 32 without);
-   those belong to [R-1397](1397-a-call-refused-as-already-run-is-repeated-until-the-round-limit.md)
-   and [R-1400](1400-the-date-sentence-raises-the-round-limit-count-on-a-reminder-turn.md).
+   those belong to [R-1397](1397-a-call-refused-as-already-run-is-repeated-until-the-round-limit.md).
+   With the reminders off sentence after the date, as shipped, none of 64 turns reached either
+   limit ([readings](../../readings/refused-repeat-rounds.md#the-reminders-off-sentence)).
 
 ## History
 
 - 2026-11-29: filed from R-1397
   ([task](1397-a-call-refused-as-already-run-is-repeated-until-the-round-limit.md)), whose
-  draws showed it. The paired draw and the budget draw followed the same night; filed R-1400
-  ([task](1400-the-date-sentence-raises-the-round-limit-count-on-a-reminder-turn.md)).
+  draws showed it. The paired draw and the budget draw followed the same night.

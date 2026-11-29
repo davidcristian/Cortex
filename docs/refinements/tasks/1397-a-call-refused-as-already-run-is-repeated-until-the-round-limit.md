@@ -20,8 +20,10 @@ On 2026-11-29, on the tree that names today's date in every request, the same dr
 round limit in four turns of sixteen: three on refused repeats and one, English seed 8, whose every
 call ran with a new text ([readings](../../readings/refused-repeat-rounds.md)). The second identical
 run is the count `RepeatSalience` intends, two identical dispatches per loop. A paired draw the same
-night ended at the round limit in 13 of 32 turns with the date sentence and 4 of 32 without it,
-filed as [R-1400](1400-the-date-sentence-raises-the-round-limit-count-on-a-reminder-turn.md).
+night ended at the round limit in 13 of 32 turns with the date sentence alone and 4 of 32 without
+it. With the reminders off sentence after the date, as shipped, no turn of 64 called a tool, so
+these messages no longer show the repeats on plain defaults
+([readings](../../readings/refused-repeat-rounds.md#the-reminders-off-sentence)).
 
 Nothing was lost, since memory was empty and the call matched nothing. The cost is a turn with no
 answer to a plain request. The forget readers are frozen, so the remedy is not a wider forget
@@ -53,5 +55,5 @@ that asks for a reply in text left six turns of sixteen at the round limit. What
   ([task](1399-the-cortex-trace-ran-to-the-context-limit-on-a-reminder-turn.md)) for the four
   turns that stopped at the length limit.
 - 2026-11-29: a paired draw with and without the date sentence counted 13 and 4 of 32 turns at the
-  round limit; filed R-1400
-  ([task](1400-the-date-sentence-raises-the-round-limit-count-on-a-reminder-turn.md)).
+  round limit; with the reminders off sentence after the date no turn of 64 called a tool, so a
+  later draw needs a message that still reaches the tool loop on plain defaults.
