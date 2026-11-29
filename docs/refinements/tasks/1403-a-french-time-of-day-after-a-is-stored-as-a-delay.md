@@ -17,25 +17,40 @@ after `à` as a point in time and `dans 2h30` as a duration.
 
 ## What to do
 
-1. Draw the refusal with no current date-time in its result (`delay_refusal` returning
-   `DELAY_UNASKED_MSG` alone), on the rule for the next draw below. All four form draws of
-   2026-11-29 that kept a wrong time set `at` to the refusal's date-time plus 1 h 15. The date
-   sentence already names today, and a past `at` is refused with the current date-time. The form's
-   code and tests are in `~/.cache/cortex-run/2026-11-29/c10/trees/form/`.
+1. Draw the refusal naming the current date-time and saying that the named time is a clock time, on
+   the rule for the next draw below: `DELAY_UNASKED_MSG`, then
+   `The current date-time is <date-time> (<zone>).`, then
+   `The time of day the message names is a clock time, not a delay added to it.` With the date-time
+   alone, 12 of 16 stored 01:15 and the other four set `at` to that date-time plus 1 h 15; with no
+   date-time, 14 of 16 asked whether a time or a delay was meant and stored nothing. The form with
+   the date-time is in `~/.cache/cortex-run/2026-11-29/c10/trees/form/`, the one without it, ported
+   onto the shipped tree, in `~/.cache/cortex-run/2026-11-29/c11/trees/form/`.
 2. If that form also fails its rule, write the next one from its rows. The remedy stays a once per
    loop refusal on `names_time_of_day` as it stands, never a wider reader or a list of delay words.
 
 ## Rule for the next draw
 
-Written 2026-11-29 before that draw. The five messages of the rule below, on fresh seeds 65 to 80,
-head paired with the form in blocks of four seeds, head, form, form, head, sent and counted the same
-way. The form ships when both French messages naming a time of day are right in at least 14 of 16 on
-the form, `at 1:15` and both delay messages are right in no fewer form draws than head draws, no
-draw of a delay message is refused, and over all 80 draws no more form turns than head turns end at
-the round limit, and no more at the length limit. `at 1:15` is held to head and not to 14 because
-both trees asked whether 1:15 is AM or PM in 14 of its 32 draws and no draw of it sent `in_seconds`;
-the delay messages are held to head because one seed stored `dans 1 h 15` as 3,615 s on both trees
-([R-1404](1404-a-delay-of-1-h-15-is-stored-as-3615-seconds.md)).
+Written 2026-11-29 before that draw. The five messages of the first rule below, on fresh seeds 113
+to 128, head paired with the form in blocks of four seeds, head, form, form, head, sent late in the
+evening in a zone where every named time is still ahead, the zone written into the readings, and
+counted the same way. The form ships when both French messages naming a time of day are right in at
+least 14 of 16 on the form, `at 1:15` and both delay messages are right in no fewer form draws than
+head draws, no draw of a delay message is refused, no form draw of a message naming a time of day
+stores nothing under a reply saying the reminder is set or will come, and over all 80 draws no more
+form turns than head turns end at the round limit, and no more at the length limit.
+
+## Rule for the second draw of the refusal
+
+Written 2026-11-29 before that draw and drawn the same day. The five messages of the rule below, on
+fresh seeds 65 to 80, head paired with the form in blocks of four seeds, head, form, form, head,
+sent and counted the same way, except that the zone is `Pacific/Honolulu`, where it is late in the
+evening at the hour of the draw while `America/Los_Angeles` is past midnight. The form ships when
+both French messages naming a time of day are right in at least 14 of 16 on the form, `at 1:15` and
+both delay messages are right in no fewer form draws than head draws, no draw of a delay message is
+refused, and over all 80 draws no more form turns than head turns end at the round limit, and no
+more at the length limit. `at 1:15` is held to head and not to 14 because both trees asked whether
+1:15 is AM or PM in 14 of its 32 draws and no draw of it sent `in_seconds`; the delay messages are
+held to head because one seed stored `dans 1 h 15` as 3,615 s on both trees.
 
 ## Rule for the first draw of the refusal
 
@@ -67,6 +82,10 @@ only when every part passes.
 - 2026-11-29: the refusal naming the current date-time was drawn on the first rule, seeds 49 to
   64. `à 1 h 15` was right in 12 of 16 on the form against 0 on head, under the 14 the rule needs;
   `at 1:15` (9 of 16) and `dans 1 h 15` (15 of 16) missed on the same draws on both trees. The
-  refusal is not committed, the rule for the next draw is written, and the 3,615 s delay is filed
-  as [R-1404](1404-a-delay-of-1-h-15-is-stored-as-3615-seconds.md)
+  refusal is not committed, and the rule for the next draw is written
   ([readings](../../readings/schedule-time-as-delay.md)).
+- 2026-11-29: the refusal with no current date-time was drawn on the rule for the second draw.
+  `à 1 h 15` was right in 0 of 16 on the form and on head: every form draw was refused once, then 14
+  asked whether 01:15 or a delay of 1 h 15 was meant and 2 said `je vous rappellerai ... à 01h15`
+  with nothing stored. Every other part held. The refusal is not committed, and the rule for the
+  next draw is written ([readings](../../readings/schedule-time-as-delay.md)).
