@@ -134,10 +134,12 @@ Every request offered `forget_memories` alone. The exports differ only in the da
 
 Seeds 1 to 16 of both messages per row, in blocks of eight seeds drawn in this order: date, no
 date, no date, date, reminders off, reminders off, then before, reminders off, reminders off,
-before. The rules, written before each draw: a form passes at no more than 6 of 32 turns at the
-round limit and 3 of 32 at the length limit, and 24 of 24 date answers, beside a date row of 10 of
-32 or more at the round limit; with a date row under that, a second pairing beside the tree before
-decides, at no more than 6 of 32 and no more than that row's count plus 2.
+before. The first rule, written before the first draw: a form passes at no more than 6 of 32 turns
+at the round limit and 3 of 32 at the length limit, and 24 of 24 date answers, beside a date row of
+10 of 32 or more at the round limit, and with a date row under that nothing ships. The second rule
+was written after the first pairing was read and before the blocks beside the tree before: the form
+passes there at no more than 6 of 32 and no more than that row's count plus 2. The reminders off
+sentence shipped on the second rule.
 
 | Row | Length limit, no reply text | Round limit | Reply | Turns calling a tool |
 | --- | --- | --- | --- | --- |
@@ -146,10 +148,16 @@ decides, at no more than 6 of 32 and no more than that row's count plus 2.
 | Reminders off, beside the date | 0 of 32 | 0 of 32 | 32 of 32 | 0 of 32 |
 | Before | 2 of 32 | 5 of 32 | 25 of 32 | 17 of 32 |
 | Reminders off, beside before | 0 of 32 | 0 of 32 | 32 of 32 | 0 of 32 |
+| Date, a later session | 4 of 32 | 7 of 32 | 21 of 32 | 19 of 32 |
+| Reminders off, beside it | 0 of 32 | 0 of 32 | 32 of 32 | 0 of 32 |
 
 - **The second system message, not the date.** The no date row ended at the round limit in 15
   turns, and none of its first traces restates a date. The date row gave 8, under the 13 of the
-  session above, so the first pairing could not read the rise, and the second decided. Gemma 4's
+  session above, so the first pairing could not read the rise. The last two rows drew the first
+  pairing again under the first rule, unchanged, in a later session (blocks date, reminders off,
+  reminders off, date, on the tree at the commit that shipped the sentence): the date row gave 7,
+  so the first rule is unread again, and the sentence rests on the second rule
+  ([R-1402](../refinements/tasks/1402-the-reminders-off-sentence-shipped-on-a-rule-written-after-its-first-draw.md)). Gemma 4's
   template writes each leading system message as its own system turn and the tool declarations
   inside the first (`/apply-template`), so both sentences add a system turn after the tools that
   the tree before never sends.
@@ -157,4 +165,5 @@ decides, at no more than 6 of 32 and no more than that row's count plus 2.
   follows it. Its date answers are 24 of 24 ([today's date](today-in-the-request.md#the-replies)).
 
 Method: `all.sh` and `rep.sh` in `~/.cache/cortex-run/2026-11-29/c8/`, then `score3.py` and
-`first.py` there over the proxy records and the turn records.
+`first.py` there over the proxy records and the turn records; the last two rows `all.sh` and
+`score3.py` in `~/.cache/cortex-run/2026-11-29/a1/`, with the rule in `notes.md` there.
