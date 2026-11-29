@@ -4,7 +4,7 @@
 **Area:** scheduling
 **Origin:** [ADR-0025](../../adr/ADR-0025-scheduling-reminders.md)
 **Trigger:** a reminder that no message of its chat asked for is reported from a real chat
-**Verified:** 2026-11-27
+**Verified:** 2026-11-29
 
 Asked "Write a one-line message I can send to my team saying that I have scheduled the design
 review for Friday at 10.", the cortex sometimes calls `schedule_task` and stores a reminder "Design
@@ -44,3 +44,5 @@ calls `schedule_task` in 4 or more of 40 chains.
   compound request flows recorded since are driver chats.
 - 2026-11-27: checked again and not fired: no reminder that no message of its chat asked for is
   reported from a real chat.
+- 2026-11-29: checked again and not fired: the reminder draws recorded since 2026-11-27 are driver
+  chats, and no reminder that no message of its chat asked for is reported from a real chat.

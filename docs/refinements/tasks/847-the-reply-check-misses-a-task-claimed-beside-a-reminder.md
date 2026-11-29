@@ -3,7 +3,7 @@
 **Status:** open, waiting for its trigger
 **Area:** scheduling
 **Origin:** [ADR-0074](../../adr/ADR-0074-replayed-tool-runs.md)
-**Verified:** 2026-11-27
+**Verified:** 2026-11-29
 **Trigger:** a third turn of the R-834 rows whose reminder call succeeded and whose reply says the task was scheduled
 
 The reply check ([ADR-0074](../../adr/ADR-0074-replayed-tool-runs.md) decision 7) reads a turn's
@@ -35,3 +35,6 @@ under the earlier refusal text, 1 of 3 such turns made the reminder call
   2026-10-25, and `ToolRun` still has only `name` and `ok`.
 - 2026-11-27: checked again and not fired: the last commit to `task-claimed-without-call.md` is
   still 2026-10-15, and `ToolRun` still has only `name` and `ok`.
+- 2026-11-29: checked again and not fired: `ToolRun` still has only `name` and `ok`, and no draw
+  since 2026-11-27 repeats the R-834 rows, whose record `task-claimed-without-call.md` last changed
+  on 2026-10-15.

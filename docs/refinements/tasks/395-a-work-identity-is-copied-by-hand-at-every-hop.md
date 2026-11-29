@@ -3,7 +3,7 @@
 **Status:** open, waiting for its trigger
 **Area:** tools-mcp
 **Origin:** [ADR-0009](../../adr/ADR-0009-tools-mcp.md)
-**Verified:** 2026-11-27
+**Verified:** 2026-11-29
 **Trigger:** a fifth work identity arriving on `TurnStamp`, or a step found dropping one of the
 four that are there.
 
@@ -93,3 +93,6 @@ nobody wrote a case for.
   `turn_id`, `task_id` and `item_id`.
 - 2026-11-27: checked again and not fired: `TurnStamp` still has four work identities: `session_id`,
   `turn_id`, `task_id` and `item_id`.
+- 2026-11-29: checked again and not fired: `TurnStamp` still has four work identities, and the
+  `daily_refused` field added to `ToolLoopContext` on 2026-11-29 holds refused calls, not an
+  identity.
