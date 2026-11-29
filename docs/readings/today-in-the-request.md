@@ -70,3 +70,11 @@ processes only the new reply and message; with a time to the minute, it processe
 after the sentence, which grows with the history. The date changes once a day, so a session pays
 that once, on its first turn after midnight in the zone. The script is `replay.py` in the run log,
 and its counts are in `logs/replay.jsonl` there.
+
+## What it costs a reminder turn
+
+On plain compose defaults no reminder tool is offered, and with the sentence the cortex more often
+works out tomorrow's date, plans a dated reminder call and writes `forget_memories` in every round
+until the round limit: 13 of 32 reminder turns with the sentence and 4 of 32 without, on paired
+seeds ([refused repeats](refused-repeat-rounds.md#the-runaway-trace-with-and-without-the-date)),
+filed as [R-1400](../refinements/tasks/1400-the-date-sentence-raises-the-round-limit-count-on-a-reminder-turn.md).

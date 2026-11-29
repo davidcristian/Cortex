@@ -74,3 +74,47 @@ neither met its rule.
 
 Method: `before.sh`, `after.sh` and `text.sh` in the run log, then `table.py` over the proxy
 records and the turn records.
+
+## The runaway trace with and without the date
+
+**2026-11-29.** The same rig and argv, with one brain image built from the tree that names today's
+date and `cortex_core` of either tree bound over it: the head tree, or the tree before the date
+sentence, which differs only in `schedule_render.py` and `turn_context.py`. Every request of both
+trees offered `forget_memories` alone; the first request of every head turn held `Today is Sunday
+2026-11-29 in the UTC timezone.` and that of no base turn did. Seeds 1 to 16 of both messages per
+tree, drawn as base seeds 1 to 8, head 1 to 8, head 9 to 16, base 9 to 16, so each seed number is
+drawn on both trees. The rule, written before the first draw: the sentence causes the runaway when
+the base tree has none and head has at least two per sixteen turns; it does not when the base tree
+has one.
+
+| Tree | Length limit, no reply text | Round limit | Reply |
+| --- | --- | --- | --- |
+| Before the date sentence | 1 of 32 | 4 of 32 | 27 of 32 |
+| With the date sentence | 3 of 32 | 13 of 32 | 16 of 32 |
+| With the date sentence, `--reasoning-budget 512` | 0 of 32 | 12 of 32 | 20 of 32 |
+
+- **The runaway is not the date sentence's.** English seed 4 ran away on the base tree, whose
+  request names no date. No seed ran away on both trees. French seed 6 on head wrote the same
+  15,853 token trace as in the first phase above, so a seed repeats on an unchanged prompt.
+- **What a runaway trace does.** In all eight drawn tonight the cortex looks for a reminder tool,
+  writes that it will check the tool list again, and lists tools it was never offered, one per
+  line or comma separated, until the context is full: `gmail_send_message` repeated, or names that
+  grow one word at a time (`get_current_time_relative_to_epoch_time_time_...`). Five begin in the
+  first round, before any call, and three follow a `forget_memories` round. None of the four drawn
+  here names a date anywhere in its trace. Of the four drawn above, one restates the date in its
+  opening lines and two follow rounds whose traces worked out tomorrow's date; no list holds one.
+- **The date sentence raises the round limit count.** Head ended at the round limit in 5 of 16 and
+  8 of 16 turns in its two blocks, the base tree in 1 of 16 and 3 of 16. The first trace of each of
+  head's 13 such turns works out tomorrow's date (`Current date: Sunday 2026-11-29. "Demain" is
+  Monday 2026-11-30.`) and plans a dated reminder call, which the cortex then writes as
+  `forget_memories` in every round. No base trace names a date. Filed as
+  [R-1400](../refinements/tasks/1400-the-date-sentence-raises-the-round-limit-count-on-a-reminder-turn.md).
+- **A trace budget of 512.** The last row recreated the model host with `CORTEX_REASONING_BUDGET`
+  set to 512, after the other rows, on the rule in
+  [R-1399](../refinements/tasks/1399-the-cortex-trace-ran-to-the-context-limit-on-a-reminder-turn.md)
+  written before its draw. No turn reached the length limit, and flows 1 and 7 answered Lisbon
+  with no tool and named the heap error line. The budget changes what a seed draws even under it:
+  English seed 1's first trace stayed under the budget and differs from its unbudgeted one.
+
+Method: `all.sh` in `~/.cache/cortex-run/2026-11-29/s2/`, then `score2.py` and `first.py` from that
+slot's scratch directory over the proxy records and the turn records.
