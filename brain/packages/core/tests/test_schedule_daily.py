@@ -34,6 +34,7 @@ from cortex_core.tool_loop import ToolLoopContext, stream_tool_loop
 
 _AT = datetime(2026, 11, 7, 4, 0, 0, tzinfo=UTC)
 _WASH = "Erinnere mich um 17:30 Uhr an die Wäsche."
+_EVERY_WASH = "Erinnere mich jeden Tag um 17:30 Uhr an die Wäsche."
 _DAILY = f"scheduled reminder abc: due 2026-11-07T17:30:00+01:00 (today), every day{DAILY_NOTE}"
 _HELD = (
     "already scheduled reminder abc: due 2026-11-07T17:30:00+01:00 (today), every day; it was on "
@@ -328,9 +329,9 @@ async def _loop(calls: list[ToolCall]) -> TaintLedger:
         taint=taint,
         nonce="n",
         session_id="s",
-        query=_WASH,
+        query=_EVERY_WASH,
     )
-    working = [Message(role=Role.USER, text=_WASH, at=_AT, turn_id="t")]
+    working = [Message(role=Role.USER, text=_EVERY_WASH, at=_AT, turn_id="t")]
     backend = ScriptedBrainBackend(chunks=("done",), tool_calls=calls)
     _ = [event async for event in stream_tool_loop(backend, "m", working, context)]
     return taint

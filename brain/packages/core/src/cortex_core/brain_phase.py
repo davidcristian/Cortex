@@ -13,6 +13,7 @@ from cortex_core.forget_refused_held import hold_stored_values
 from cortex_core.handoff import HandoffRecord
 from cortex_core.handoff_view import (
     cortex_runs,
+    daily_refused_calls,
     declined_calls,
     deep_history,
     deep_tail,
@@ -114,6 +115,7 @@ class BrainPhase:
             yearly_refused=tuple(yearly_refused_calls(record)),
             midnight_refused=tuple(midnight_refused_calls(record)),
             weekly_refused=tuple(weekly_refused_calls(record)),
+            daily_refused=tuple(daily_refused_calls(record)),
             offset_refused=tuple(offset_refused_calls(record)),
             results_spent=sum(len(m.text) for m in tail if m.role is Role.TOOL),
             query=query,

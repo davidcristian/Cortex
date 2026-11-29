@@ -21,6 +21,7 @@ from cortex_core.provenance import SourceKind, as_source
 from cortex_core.schedule_cancelled import cancelled_after
 from cortex_core.schedule_claim import stored_time
 from cortex_core.schedule_daily import daily_after
+from cortex_core.schedule_daily_unasked import daily_refusal, daily_unasked
 from cortex_core.schedule_first_fire import early_first_fire_after
 from cortex_core.schedule_made_repeating import made_repeating_after
 from cortex_core.schedule_midnight import midnight_unasked
@@ -77,10 +78,10 @@ class ToolLoopContext:
     yearly_refused: tuple[ToolCall, ...] = ()
     # The 00:00 schedule calls refused in a loop this one continues; the next one runs.
     midnight_refused: tuple[ToolCall, ...] = ()
-    # The yearly schedule calls refused for a wrong date in a loop this one continues.
+    # The wrong-date, weekly and daily schedule calls refused in a loop this one continues.
     offset_refused: tuple[ToolCall, ...] = ()
-    # The weekly schedule calls refused for one named weekday in a loop this one continues.
     weekly_refused: tuple[ToolCall, ...] = ()
+    daily_refused: tuple[ToolCall, ...] = ()
     # The person's zone, in which a refusal counts the date it names from today.
     zone: DisplayZone = UTC_DISPLAY
     # Whether memory stores a tainted turn, so a forget result note says only what is true.
@@ -106,12 +107,11 @@ class LoopRecord:
     reads_words: bool = False
     # The monthly schedule calls refused for a yearly date; a retry on the same days runs.
     yearly_refused: list[ToolCall] = field(default_factory=list[ToolCall])
-    # The 00:00 schedule calls refused once in this turn; a second one runs.
+    # The 00:00, wrong-date and weekly calls refused once in this turn, daily once per time of day.
     midnight_refused: list[ToolCall] = field(default_factory=list[ToolCall])
-    # The yearly schedule calls refused once in this turn for a wrong date; a second one runs.
     offset_refused: list[ToolCall] = field(default_factory=list[ToolCall])
-    # The weekly schedule calls refused once in this turn for one named weekday; a second one runs.
     weekly_refused: list[ToolCall] = field(default_factory=list[ToolCall])
+    daily_refused: list[ToolCall] = field(default_factory=list[ToolCall])
     # The forgets of a value the message lacks, refused once after a delete left that value held.
     value_refused: list[ToolCall] = field(default_factory=list[ToolCall])
 
@@ -146,7 +146,10 @@ def _unasked_refusal(
         if not refused and wrong:
             refused.append(call)
             return refusal
-    return None
+    daily = daily_unasked(call, query, record.daily_refused)
+    if daily:
+        record.daily_refused.append(call)
+    return DispatchRefusal.DAILY_UNASKED if daily else None
 
 
 def _refused_by(
@@ -182,6 +185,8 @@ def _told(
     if refusal is DispatchRefusal.WEEKLY_DAY:
         said = weekly_refusal(call, query, context.clock.now(), context.zone)
         return replace(result, content=said)
+    if refusal is DispatchRefusal.DAILY_UNASKED:
+        return replace(result, content=daily_refusal(call, context.clock.now(), context.zone))
     return result
 
 

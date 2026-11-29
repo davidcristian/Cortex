@@ -6,6 +6,7 @@ from dataclasses import replace
 from cortex_core.conversation import Message, Role, ToolRun
 from cortex_core.escalate import ESCALATION_QUEUED_MSG
 from cortex_core.handoff import HandoffRecord
+from cortex_core.schedule_daily_unasked import DAILY_UNASKED_MSG
 from cortex_core.schedule_midnight import MIDNIGHT_TIME_MSG
 from cortex_core.schedule_offset import OFFSET_DATE_MSG
 from cortex_core.schedule_weekly import WEEKLY_DAY_MSG
@@ -70,6 +71,11 @@ def midnight_refused_calls(record: HandoffRecord) -> list[ToolCall]:
 def weekly_refused_calls(record: HandoffRecord) -> list[ToolCall]:
     """The schedule calls refused for an unasked weekly rule before the handoff, from the tail."""
     return _refused_calls(record, WEEKLY_DAY_MSG)
+
+
+def daily_refused_calls(record: HandoffRecord) -> list[ToolCall]:
+    """The schedule calls refused for an unstated daily repeat before the handoff, from the tail."""
+    return _refused_calls(record, DAILY_UNASKED_MSG)
 
 
 def offset_refused_calls(record: HandoffRecord) -> list[ToolCall]:

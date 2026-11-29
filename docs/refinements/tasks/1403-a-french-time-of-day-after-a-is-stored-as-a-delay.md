@@ -28,4 +28,4 @@ after `à` as a point in time and `dans 2h30` as a duration.
 ## History
 
 - 2026-11-29: filed from the draw that replicated the evening reminders stored as a daily repeat
-  ([R-1401](1401-a-one-time-time-after-midnight-is-stored-as-a-daily-repeat.md)).
+  ([readings](../../readings/today-in-the-request.md#evening-reminders-stored-as-a-daily-repeat)).

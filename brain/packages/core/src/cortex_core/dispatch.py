@@ -15,6 +15,7 @@ from cortex_core.forget_value_unasked import FORGET_VALUE_MSG
 from cortex_core.log_secrets import REDACTED
 from cortex_core.ports import Clock, Confirmer, ToolAuditSink, ToolRegistry
 from cortex_core.progress import hold_wait
+from cortex_core.schedule_daily_unasked import DAILY_UNASKED_MSG
 from cortex_core.schedule_midnight import MIDNIGHT_TIME_MSG
 from cortex_core.schedule_offset import OFFSET_DATE_MSG
 from cortex_core.schedule_weekly import WEEKLY_DAY_MSG
@@ -88,6 +89,7 @@ class DispatchRefusal(Enum):
     """Why the caller refused a call before it could run, and what the model is told."""
 
     BUDGET = BUDGET_EXHAUSTED_MSG
+    DAILY_UNASKED = DAILY_UNASKED_MSG
     DECLINED = ALREADY_DECLINED_MSG
     FORGET_UNREQUESTED = FORGET_UNREQUESTED_MSG
     FORGET_UNSAID = FORGET_UNSAID_MSG

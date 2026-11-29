@@ -280,10 +280,9 @@ async def test_the_loop_keeps_a_store_first_firing_before_the_named_day_and_runs
     )
     working = [Message(role=Role.USER, text=query, at=_NOW, turn_id="t")]
     arguments = {"kind": "reminder", "text": "call Anna", "at_time": "15:00"}
-    backend = ScriptedBrainBackend(
-        chunks=("done",),
-        tool_calls=[ToolCall(id="c1", name=SCHEDULE_TOOL_NAME, arguments=arguments)],
-    )
+    # The first call is refused once as a daily rule the message does not state; the retry runs.
+    calls = [ToolCall(id=each, name=SCHEDULE_TOOL_NAME, arguments=arguments) for each in "ab"]
+    backend = ScriptedBrainBackend(chunks=("done",), tool_calls=calls)
     _ = [event async for event in stream_tool_loop(backend, "m", working, context)]
     assert ran == [arguments]
     assert taint.early_first_fire == (("abc", "2026-07-25T15:00", 0),)

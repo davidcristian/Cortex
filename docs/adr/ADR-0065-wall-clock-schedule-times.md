@@ -1,6 +1,6 @@
 # ADR-0065: Wall-clock schedule times
 
-**Status:** Accepted (2026-07-15)
+**Status:** Accepted (2026-11-29)
 
 ## Context
 
@@ -61,9 +61,8 @@ ticker share.
   cached token where the same turn without it reused 2,608 of the first turn's 2,613. The time
   reaches the model in results: a refused past `at` and the `list_scheduled` result name the
   current date-time, a confirmation names the due time and its day, and `in_seconds` needs no clock.
-  Every reminder drawn kept its due time, 40 of 40 either way ([readings](../readings/today-in-the-request.md#the-schedule-tools-description)), though without the time
-  a one-time time after midnight was stored as a daily repeat in 30 of 32 draws against 13 of 32
-  ([R-1401](../refinements/tasks/1401-a-one-time-time-after-midnight-is-stored-as-a-daily-repeat.md)).
+  Every reminder drawn kept its due time, 40 of 40 either way ([readings](../readings/today-in-the-request.md#the-schedule-tools-description)), and the
+  refusal of a daily rule in decision 2 keeps a one-time time after midnight from repeating.
 - Stored times, the guarded state transitions and the interval arithmetic stay in UTC instants.
 
 ### 2. Calendar rules recur on the wall clock
@@ -101,6 +100,10 @@ decision 2).
   time's day counted from today in the zone it renders in (`relative_day`), such as `(tomorrow)`:
   without it, a reply near midnight repeated the person's "today" over an item due tomorrow
   ([readings](../readings/schedule-time-edges.md#t6-results)).
+- **A daily rule the message does not state is refused once.** A `schedule_task` call with
+  `at_time` and no day selector is refused once per turn when `names_repeat` reads no repeat in the
+  person's message (`schedule_daily_unasked.py`); the result names `at` and the next date-time of
+  that time, and the next such call runs ([readings](../readings/today-in-the-request.md#the-daily-rule-refusal)).
 - **A daily rule's confirmation says it repeats.** `at_time` with no day selector is the form a
   one-time request ("at 9") is mistaken for, so its confirmation adds that the item repeats every
   day and that `edit_scheduled` with `every_seconds` 0 makes it one time. The model reads that in
@@ -158,8 +161,7 @@ months. `MonthDay` sorts chronologically within a year, which the search and the
   JSON-schema properties for both `schedule_task` and `edit_scheduled`, so the two verbs cannot
   describe it differently. `at_time` stays with each caller, whose meaning differs between them.
 - **The codec tells variants apart by key**: `days`, `month_days` or `year_dates` (pairs as
-  two-element arrays). A record without either newer key reads as weekly, and a weekly rule encodes
-  as it always did.
+  two-element arrays), and a record without either newer key reads as weekly.
 
 The union is closed over the three cycles a wall-clock rule names. An nth-weekday rule ("the second
 Tuesday") would be a different kind of selector.
@@ -237,11 +239,9 @@ a host in another zone moves every bare time by the offset and nothing the perso
 - **A zone required on every rule**: the common single-zone case would write a key for nothing, and
   rules that should follow the user would stay behind.
 - **The body reports its zone over the gRPC interface**, used when `CORTEX_SCHEDULE_TZ` is unset.
-  It would follow the person's machine without a restart, but the zone becomes state the brain
-  receives per connection: it must live in the store, the ticker, which runs with no body
-  connected, and every built-in must read it on each use instead of once at startup, and Windows
-  needs a zone name lookup checked only on a real desktop. It stays the follow-up for a zone that
-  changes while the stack runs.
+  The zone would become per connection state that the store, the ticker (which runs with no body
+  connected) and every built-in read on each use, and Windows needs a zone name lookup checked
+  only on a real desktop. It stays the follow-up for a zone that changes while the stack runs.
 
 ## Related
 
