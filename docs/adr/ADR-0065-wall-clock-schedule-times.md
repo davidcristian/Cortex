@@ -54,7 +54,7 @@ ticker share.
   ([readings](../readings/today-in-the-request.md)). With no schedule store the message goes on
   with `REMINDERS_OFF_SENTENCE` (`schedule_off.py`), which says no tool can set a reminder: with
   the date alone a reminder turn more often ended at the round limit, the cortex repeating its one
-  tool, and with this sentence none of 64 did
+  tool, and with this sentence none of 128 did, against 4 to 7 of 32 per draw with no date message
   ([readings](../readings/refused-repeat-rounds.md#the-reminders-off-sentence)).
 - **No tool description names the time.** The tool declarations also come before the history on
   every tier, so a time to the second in `schedule_task`'s description made a second turn reuse 1

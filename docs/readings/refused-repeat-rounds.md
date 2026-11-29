@@ -139,7 +139,8 @@ at the round limit and 3 of 32 at the length limit, and 24 of 24 date answers, b
 10 of 32 or more at the round limit, and with a date row under that nothing ships. The second rule
 was written after the first pairing was read and before the blocks beside the tree before: the form
 passes there at no more than 6 of 32 and no more than that row's count plus 2. The reminders off
-sentence shipped on the second rule.
+sentence shipped on the second rule and rests on a third, written before its draw
+([below](#the-decision-draw)).
 
 | Row | Length limit, no reply text | Round limit | Reply | Turns calling a tool |
 | --- | --- | --- | --- | --- |
@@ -156,14 +157,41 @@ sentence shipped on the second rule.
   session above, so the first pairing could not read the rise. The last two rows drew the first
   pairing again under the first rule, unchanged, in a later session (blocks date, reminders off,
   reminders off, date, on the tree at the commit that shipped the sentence): the date row gave 7,
-  so the first rule is unread again, and the sentence rests on the second rule
-  ([R-1402](../refinements/tasks/1402-the-reminders-off-sentence-shipped-on-a-rule-written-after-its-first-draw.md)). Gemma 4's
-  template writes each leading system message as its own system turn and the tool declarations
-  inside the first (`/apply-template`), so both sentences add a system turn after the tools that
-  the tree before never sends.
+  so the first rule is unread again. Gemma 4's template writes each leading system message as its
+  own system turn and the tool declarations inside the first (`/apply-template`), so both
+  sentences add a system turn after the tools that the tree before never sends.
 - **Reminders off.** Every reply of the 64 says a reminder cannot be set, and the reminders off note
   follows it. Its date answers are 24 of 24 ([today's date](today-in-the-request.md#the-replies)).
 
 Method: `all.sh` and `rep.sh` in `~/.cache/cortex-run/2026-11-29/c8/`, then `score3.py` and
 `first.py` there over the proxy records and the turn records; the last two rows `all.sh` and
 `score3.py` in `~/.cache/cortex-run/2026-11-29/a1/`, with the rule in `notes.md` there.
+
+### The decision draw
+
+**2026-11-29.** The same rig and argv in a new session, the brain image built from the tree that
+refuses an unasked daily rule, with the `cortex_core` of either tree bound over it: the tree before
+the date sentence, or the shipped tree. Seeds 17 to 32 of both messages, in blocks of eight seeds
+drawn before, shipped, shipped, before. Each turn is counted once: round limit (the rounds note in
+the reply), length limit (the length note, or a last completion that stopped at `length` with no
+content), or reply. The rule, written before the draw: the sentence stays when the shipped tree
+ends at the round limit in no more than 6 of 32 turns and in no more than the tree before's count,
+and at the length limit in no more than 3 of 32; otherwise it is removed from the date message.
+
+| Tree | Length limit | Round limit | Reply | Turns calling a tool |
+| --- | --- | --- | --- | --- |
+| Before the date sentence | 2 of 32 | 7 of 32 | 23 of 32 | 19 of 32 |
+| Shipped, the date and the reminders off sentence | 0 of 32 | 0 of 32 | 32 of 32 | 0 of 32 |
+
+- **The sentence stays, and rests on this rule.** The tree before ended at the round limit in 5
+  and 2 of 16 turns in its two blocks, the shipped tree in none of either.
+- **The requests.** Every first request of the shipped tree held the date and the sentence as its
+  second system message, and none of the tree before held a second one; both offered
+  `forget_memories` alone. The trees also differ in the schedule tool's description and the
+  refusal of an unasked daily rule, which only a schedule tool call reaches, and these defaults
+  offer none.
+- **The replies.** Every shipped reply says a reminder cannot be set, and the reminders off note
+  follows each. Both length limit turns of the tree before are English seeds, 26 and 32.
+
+Method: `all.sh` in `~/.cache/cortex-run/2026-11-29/s4/`, then `score4.py` there over the proxy
+records and the turn records, with the rule in `notes.md` there; `score3.py` gives the same counts.

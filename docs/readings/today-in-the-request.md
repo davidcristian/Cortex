@@ -102,7 +102,7 @@ and its output `render.log` in `~/.cache/cortex-run/2026-11-29/a1/logs/`.
 On plain compose defaults no reminder tool is offered. With the date sentence alone, reminder
 turns ended at the round limit in 13 of 32 against 4 of 32 on the tree before it, the cortex
 writing `forget_memories` in every round, and a sentence in its place naming no date did the same.
-With `REMINDERS_OFF_SENTENCE` after the date, no turn of 64 reached the round limit or the length
+With `REMINDERS_OFF_SENTENCE` after the date, no turn of 128 reached the round limit or the length
 limit and none called a tool
 ([refused repeats](refused-repeat-rounds.md#the-reminders-off-sentence)).
 
