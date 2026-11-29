@@ -21,16 +21,16 @@ from cortex_core.provenance import SourceKind, as_source
 from cortex_core.schedule_cancelled import cancelled_after
 from cortex_core.schedule_claim import stored_time
 from cortex_core.schedule_daily import daily_after
-from cortex_core.schedule_daily_unasked import daily_refusal, daily_unasked
+from cortex_core.schedule_daily_unasked import daily_refusal
 from cortex_core.schedule_first_fire import early_first_fire_after
 from cortex_core.schedule_made_repeating import made_repeating_after
-from cortex_core.schedule_midnight import midnight_unasked
-from cortex_core.schedule_offset import offset_date_wrong, offset_refusal
+from cortex_core.schedule_offset import offset_refusal
+from cortex_core.schedule_refusals import schedule_refusal
 from cortex_core.schedule_time import UTC_DISPLAY, DisplayZone
 from cortex_core.schedule_weekday import weekday_off_after
-from cortex_core.schedule_weekly import stores_once, weekly_refusal, weekly_unasked
+from cortex_core.schedule_weekly import stores_once, weekly_refusal
 from cortex_core.schedule_weekly_stored import weekly_after
-from cortex_core.schedule_yearly import monthly_for_yearly, same_month_days, stores_monthly
+from cortex_core.schedule_yearly import stores_monthly
 from cortex_core.stops import StopLedger
 from cortex_core.tool_budget import DispatchBudget
 from cortex_core.tool_cut import RESULT_ROOM_CHARS, ResultRoom
@@ -114,6 +114,8 @@ class LoopRecord:
     daily_refused: list[ToolCall] = field(default_factory=list[ToolCall])
     # The forgets of a value the message lacks, refused once after a delete left that value held.
     value_refused: list[ToolCall] = field(default_factory=list[ToolCall])
+    # The schedule calls refused in the current round, which no call of that round retries.
+    round_refused: list[ToolCall] = field(default_factory=list[ToolCall])
 
 
 def _unasked_refusal(
@@ -126,30 +128,11 @@ def _unasked_refusal(
         return DispatchRefusal.UNASKED
     if record.reads_words and forget_unsaid(call, context.query):
         return DispatchRefusal.FORGET_UNSAID
-    retried = any(same_month_days(call, refused) for refused in record.yearly_refused)
-    if not retried and monthly_for_yearly(call, context.query):
-        record.yearly_refused.append(call)
-        return DispatchRefusal.YEARLY_DATE
-    query = context.query
-    checks = (
-        (record.offset_refused, offset_date_wrong(call, query), DispatchRefusal.OFFSET_DATE),
-        (record.midnight_refused, midnight_unasked(call, query), DispatchRefusal.MIDNIGHT_TIME),
-        (record.weekly_refused, weekly_unasked(call, query), DispatchRefusal.WEEKLY_DAY),
-        (
-            record.value_refused,
-            value_unasked(call, query, left=context.taint.forget_numbers_left),
-            DispatchRefusal.FORGET_VALUE,
-        ),
-    )
-    # Each of these refuses once per turn, so the model's retry always runs.
-    for refused, wrong, refusal in checks:
-        if not refused and wrong:
-            refused.append(call)
-            return refusal
-    daily = daily_unasked(call, query, record.daily_refused)
-    if daily:
-        record.daily_refused.append(call)
-    return DispatchRefusal.DAILY_UNASKED if daily else None
+    left = context.taint.forget_numbers_left
+    if not record.value_refused and value_unasked(call, context.query, left=left):
+        record.value_refused.append(call)
+        return DispatchRefusal.FORGET_VALUE
+    return schedule_refusal(call, context.query, record)
 
 
 def _refused_by(
@@ -221,6 +204,7 @@ async def run_round(
     """Dispatch every call one planned round answers, appending each result to ``working``."""
     this_round: list[ToolCall] = []
     record.dispatched.append(this_round)
+    record.round_refused.clear()
     for index, (call, oversized) in enumerate(plan.answered()):
         spec = spec_by_name.get(call.name)
         refusal = _refused_by(call, dispatcher, record, context, oversized=oversized)

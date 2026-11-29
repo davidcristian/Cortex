@@ -188,7 +188,7 @@ def test_a_monthly_call_on_a_day_named_beside_a_birthday_is_not_read_as_yearly(
 
 
 class _Backend:
-    """Asks for ``calls`` in its first round and replies with text after."""
+    """Asks for one of ``calls`` per round and replies with text after."""
 
     def __init__(self, calls: Sequence[ToolCall]) -> None:
         self.seen: list[Sequence[Message]] = []
@@ -205,11 +205,10 @@ class _Backend:
     ) -> AsyncIterator[InferenceEvent]:
         del model, tools, schema, bounds
         self.seen.append(tuple(messages))
-        calls, self._calls = self._calls, []
-        for call in calls:
-            yield call
-        if not calls:
+        if not self._calls:
             yield TextChunk("done")
+            return
+        yield self._calls.pop(0)
 
 
 async def _loop(

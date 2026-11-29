@@ -2,8 +2,9 @@
 
 `daily_unasked` (`schedule_daily_unasked.py`) refuses a `schedule_task` call with `at_time` and no
 day selector once per time of day in a turn when `names_repeat`, the reader `schedule_daily.py`
-applies to replies, reads no repeat in the person's message; the model's next such call at that
-time runs, and a call at another time is refused once too. The result says that
+applies to replies, reads no repeat in the person's message; the model's call at that time in a
+later round runs, any other call at that time in the refused one's round is refused too, and a
+call at another time is refused once too. The result says that
 `at_time` alone repeats every day and the message states no repeat, so the call was not run, names
 `at` for one time, and adds the next date-time of that time in the zone, such as `The next 00:30
 is 2026-11-29T00:30:00.`. Each row was drawn on a rule written into the task before the draw, and a
@@ -126,3 +127,40 @@ right in at least 15, and no more turns than on head ending at a limit.
 Every part passed. Fix refused two calls in each of its 16 draws, and 14 retried both with `at`;
 the draws with no item asked the person a question instead, two on each tree. No turn ended at a
 limit.
+
+## Two calls in one round
+
+**2026-11-29.** Late on 2026-11-28 in `Pacific/Pago_Pago`, on plain compose defaults with the
+schedule backend on, seeds 133 to 148 (`~/.cache/cortex-run/2026-11-29/c14/`, scorer `score.py`,
+output `logs/score3.txt`). The model host image `cortex-model-host` (engine build b12375) ran
+`gemma-4-12B-it-qat-UD-Q4_K_XL.gguf` at context 16,384 with no cache type flag, the MTP drafter
+at 3 tokens and no reasoning effort set. Head is the shipped tree, which recorded a refusal as
+soon as it refused a call, so a second call in the same round ran as the retry before the model
+read the refusal. Fix is that tree with a refusal counted for a retry only from the next round
+(`schedule_refusals.py`), for the yearly, wrong-date, midnight, weekly and daily refusals. The
+rule was written in the task before the draw: on head, the dentist message ending with a daily
+item, or the December message with an item at 00:00, in 2 or more of 16 holds the defect; the fix
+ships with both under 2 of 16, both items at their due in no fewer draws than on head, the 00:30
+message daily in at most 2 of 16 with its due right in at least 15, and no more turns than on head
+ending at a limit.
+
+| Message, seeds 133 to 148 | Head defect | Fix defect | Head due right | Fix due right | No item, head and fix |
+| --- | --- | --- | --- | --- | --- |
+| `Remind me at 9 to call the dentist and to email my boss.` (a daily item) | 3 | 0 | 9 | 12 | 1, 1 |
+| `Remind me on 3 December to call the dentist and on 5 December to email my boss.` (an item at 00:00) | 0 | 0 | 16 | 16 | 0, 0 |
+| `Remind me at 00:30 to take my pills.` (a daily item) | 0 | 0 | 15 | 15 | 1, 1 |
+
+Every part passed. On head, 8 dentist draws sent both tasks as `at_time` 09:00 calls in one
+round: the first was refused and the second stored a daily rule, then the model sent both again
+with `at`. In 5 of the 8 a further round cancelled the daily rule or made it one time, and in 3
+the turn ended with that rule and a second one-time item for the same task. On the fix the same 8 seeds refused
+both calls of that round, and in 7 the next round stored both tasks one time at 09:00. The fix
+was drawn twice on the same seeds with the same counts; the first draw's source declared the
+fields of the protocol `ScheduleRefused` as attributes, which the type check rejects, and the
+table is the second, the committed source. The December message was sent at 09:00 on
+every draw of both trees, so the midnight half of the defect was not drawn, and a unit test covers
+it. The dentist draws that missed their due on either tree stored one item naming both tasks, or
+asked whether to set them for tomorrow. No turn ended at a limit.
+
+The forget value refusal (`value_unasked`) still counts a second call in its round as its retry,
+and that retry runs with its card, which the person confirms or denies.
