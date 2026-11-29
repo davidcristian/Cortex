@@ -76,6 +76,27 @@ after the sentence, which grows with the history. The date changes once a day, s
 that once, on its first turn after midnight in the zone. The script is `replay.py` in the run log,
 and its counts are in `logs/replay.jsonl` there.
 
+## How each tier's template renders it
+
+**2026-11-29.** The date message reaches the cortex and the deep tier, and no subagent request.
+Each file the two tiers name answered `POST /apply-template` on the CPU (engine `b12375`, `-ngl 0
+--ctx-size 4096 --parallel 1 --jinja --cache-ram 0 --no-warmup --no-repack`). The requests were
+built with the tree's `security_preamble_message`, `today_sentence` in `America/Bogota`,
+`REMINDERS_OFF_SENTENCE` and `build_payload`, each with two tools and with none: two leading
+system messages with and without the reminders off sentence, three with a memory, four with a
+stored recap after one earlier exchange, and three followed by an escalation call and its result.
+
+| File | Template, `GET /props` | Every shape, with and without tools | Probe at 2, 3 and 4 |
+| --- | --- | --- | --- |
+| Qwen3.8-27B | `12827f24` | every system text in order, the date and the tool result rendered | renders |
+| gemma-4-31B | `aa3185df` | the same | renders |
+| gemma-4-12B | `aa3185df` | the same | renders |
+
+The probe sends no tools; with tools the render kept every system text too, so the adapter sends
+these requests unjoined on all three. [System message templates](system-message-templates.md)
+names the gemma files by the hash of the template in the GGUF header. The script is `render.py`
+and its output `render.log` in `~/.cache/cortex-run/2026-11-29/a1/logs/`.
+
 ## What it costs a reminder turn
 
 On plain compose defaults no reminder tool is offered. With the date sentence alone, reminder
