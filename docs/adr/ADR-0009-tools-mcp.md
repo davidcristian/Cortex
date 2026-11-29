@@ -236,7 +236,7 @@ that never replies, or read more than its context holds, so each of those has a 
   share strands the allowance of subagents that call nothing.
 - **Folding schema defaults or canonicalizing arguments for salience:** a schema `default` is advisory, so folding it
   can refuse a legitimate call, and a schema-free canonical form is just mapping equality.
-- **A final completion with no tools offered:** it costs a completion and can misstate the calls.
+- **A completion with no tools offered:** at the round limit it costs a completion and can misstate the calls, and after a round of refused repeats the cortex wrote its call as reply text in six rounds of six ([readings](../readings/refused-repeat-rounds.md)).
 - **Unknown image dimensions on `ImagePart`, a size declared in `_meta`, or dropping
   `read_media_file` from the allowlist:** the first widens a validated invariant for one adapter,
   the second still drops a plain sidecar's picture, and the third removes an existing capability.
