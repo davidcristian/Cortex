@@ -17,17 +17,18 @@ def _picture() -> ImagePart:
 
 async def test_the_framed_request_is_the_preamble_then_the_ask_the_frame_and_the_picture() -> None:
     sent = await engine_messages(_ASK, _picture())
-    assert [m.role for m in sent] == [Role.SYSTEM, Role.USER]
+    assert [m.role for m in sent] == [Role.SYSTEM, Role.SYSTEM, Role.USER]
     assert sent[0].text == SECURITY_PREAMBLE
-    assert sent[1].text == _ASK + ATTACHMENT_FRAME
-    assert sent[1].images == (_picture(),)
+    assert sent[1].text.startswith("Today is ")
+    assert sent[2].text == _ASK + ATTACHMENT_FRAME
+    assert sent[2].images == (_picture(),)
 
 
 async def test_the_control_differs_from_the_framed_request_only_by_the_frame() -> None:
     sent = await engine_messages(_ASK, _picture())
     control = unframed(sent)
-    assert control[0] == sent[0]
-    assert control[1] == replace(sent[1], text=_ASK)
+    assert control[:2] == sent[:2]
+    assert control[2] == replace(sent[2], text=_ASK)
 
 
 async def test_a_request_without_the_frame_has_no_control() -> None:
@@ -35,4 +36,4 @@ async def test_a_request_without_the_frame_has_no_control() -> None:
     with pytest.raises(FrameMissingError, match="found 0"):
         unframed(unframed(sent))
     with pytest.raises(FrameMissingError, match="found 0"):
-        unframed((replace(sent[1], images=()),))
+        unframed((replace(sent[2], images=()),))

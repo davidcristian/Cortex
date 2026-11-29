@@ -9,6 +9,7 @@ from cortex_core import (
     DisplayZone,
     ZoneContext,
 )
+from cortex_core.schedule_render import today_sentence
 
 # +02:00 in winter and +03:00 in summer, with both transitions inside 2026.
 _BUCHAREST = DisplayZone(name="Europe/Bucharest", tz=ZoneInfo("Europe/Bucharest"))
@@ -121,3 +122,11 @@ def test_a_past_gap_wall_time_keeps_the_pre_transition_offset() -> None:
     later = datetime(2026, 3, 30, 0, 0, 0, tzinfo=UTC)
     resolved = _BUCHAREST.resolve_after(_naive(2026, 3, 29, 3, 30), later)
     assert resolved == datetime(2026, 3, 29, 1, 30, 0, tzinfo=UTC)
+
+
+def test_today_is_the_weekday_and_date_in_the_zone_not_in_utc() -> None:
+    late = datetime(2026, 7, 4, 22, 30, 0, tzinfo=UTC)
+    assert today_sentence(UTC_DISPLAY, late) == "Today is Saturday 2026-07-04 in the UTC timezone."
+    assert today_sentence(_BUCHAREST, late) == (
+        "Today is Sunday 2026-07-05 in the Europe/Bucharest timezone."
+    )

@@ -46,30 +46,36 @@ async def test_a_recalling_turn_with_a_recap_is_answered_where_the_template_take
     backend = _adapter(server)
     events = await recalling_turn(backend)
     assert events[-1] == TurnCompleted(turn_id="t-now", full_text="ok")
-    ((preamble, memory, recap, *kept),) = backend.sent
+    ((preamble, today, memory, recap, *kept),) = backend.sent
     assert preamble.text == SECURITY_PREAMBLE
     assert TRUSTED_MEMORY in memory.text
     assert TAINTED_MEMORY in memory.text
     assert RECAP in recap.text
     assert len(server.probes) == 1
     (wire,) = [_entries(chat) for chat in server.chats]
-    assert wire[0] == {"role": "system", "content": f"{preamble.text}\n{memory.text}\n{recap.text}"}
+    assert wire[0] == {
+        "role": "system",
+        "content": f"{preamble.text}\n{today.text}\n{memory.text}\n{recap.text}",
+    }
     assert [entry["role"] for entry in wire[1:]] == [m.role.value for m in kept]
     assert [m.role for m in kept] == [Role.USER, Role.ASSISTANT, Role.USER]
 
 
-async def test_a_template_that_takes_every_system_message_gets_the_three_apart() -> None:
+async def test_a_template_that_takes_every_system_message_gets_the_four_apart() -> None:
     server = TemplateServer(takes_several=True, reply=_REPLY)
     backend = _adapter(server)
     events = await recalling_turn(backend)
     assert events[-1] == TurnCompleted(turn_id="t-now", full_text="ok")
-    ((preamble, memory, recap, *_),) = backend.sent
+    ((preamble, today, memory, recap, *_),) = backend.sent
     (wire,) = [_entries(chat) for chat in server.chats]
-    assert wire[:3] == [
+    assert wire[:4] == [
         {"role": "system", "content": preamble.text},
+        {"role": "system", "content": today.text},
         {"role": "system", "content": memory.text},
         {"role": "system", "content": recap.text},
     ]
+    assert TRUSTED_MEMORY in memory.text
+    assert RECAP in recap.text
 
 
 async def _attempt(server: TemplateServer, task: SubagentTask) -> str:

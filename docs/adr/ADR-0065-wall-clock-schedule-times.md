@@ -44,6 +44,14 @@ ticker share.
   unchanged when the zone already matches, so a freshly resolved gap time rendered as a wall time
   that never occurs, while the same instant read back from the store rendered correctly. The
   creation confirmation and a later listing would have disagreed about one item.
+- **Every cortex and deep request names today's date in the zone**, as a system message after the
+  security preamble and before any recalled memories (`today_sentence`, `turn_context.py`), so a
+  model without the schedule tool knows which day it is and which daylight-saving offset applies.
+  It is the weekday and date, not the time. The engine reuses its cached prompt only up to the
+  first token that changed, and this message comes before the tools and the whole history: a time
+  to the minute made the second turn of a twelve exchange session process 1,264 prompt tokens
+  again where the date processed 25, while the date costs one such turn a day
+  ([readings](../readings/today-in-the-request.md)).
 - Stored times, the guarded state transitions and the interval arithmetic stay in UTC instants.
 
 ### 2. Calendar rules recur on the wall clock

@@ -7,6 +7,8 @@ from cortex_core.note_language import in_language
 from cortex_core.schedule_claim import unscheduled_claim_note
 from cortex_core.unasked_tools import asks_reminder
 
+REMINDERS_OFF_SENTENCE = "Reminders are off here, so no tool can set a reminder."
+
 REMINDERS_OFF_NOTE = "\n\n(Reminders are off here, so nothing in this turn was scheduled.)"
 REMINDERS_OFF_NOTES = {
     "fr": "\n\n(Les rappels sont désactivés ici, donc rien n'a été programmé.)",

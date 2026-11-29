@@ -180,16 +180,17 @@ async def test_a_later_turn_reads_that_an_earlier_one_ran_a_tool(outcome: str) -
     later = backend.seen[-1]
     assert [m.role for m in later] == [
         Role.SYSTEM,
+        Role.SYSTEM,
         Role.USER,
         Role.ASSISTANT,
         Role.TOOL,
         Role.ASSISTANT,
         Role.USER,
     ]
-    assert later[2].tool_calls[0].name == "read"
-    assert later[2].tool_calls[0].arguments == {}
-    assert later[3].text == outcome
-    assert later[4].text == "done"
+    assert later[3].tool_calls[0].name == "read"
+    assert later[3].tool_calls[0].arguments == {}
+    assert later[4].text == outcome
+    assert later[5].text == "done"
     assert all(_RAW_RESULT not in m.text for m in later)
 
 
@@ -226,7 +227,7 @@ async def test_another_chat_recalls_the_run_under_a_note_that_it_ran_there_only(
     engine = TurnEngine(InMemorySessionStore(), backend, SystemClock(), capabilities=caps)
     await _drain(engine.handle_turn("first", "read my notes", turn_id="t-1"))
     await _drain(engine.handle_turn("second", "read my notes", turn_id="t-2"))
-    recalled = backend.seen[-1][1]
+    recalled = backend.seen[-1][2]
     assert recalled.role is Role.SYSTEM
     assert recalled.text == (
         f"{MEMORY_HEADER} {RECALLED_RUNS_NOTE}\n"

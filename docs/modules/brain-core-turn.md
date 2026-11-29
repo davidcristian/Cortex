@@ -68,7 +68,7 @@ when only the newest turn was left, else `CONTEXT_OVERFLOW_NOTE`, never followed
 `TurnCapabilities(memory=None, tools=None, window=None, guardrail=None, record_tainted_memory=False,
 generate_titles=False, progress=None, escalation=None, bounds=None, residency=None, zone=UTC_DISPLAY, reminders_off=False)`
 (`turn_context.py`, with the context assembly `assemble_inference_messages`) is the frozen bundle of
-everything optional about a turn. With the bare default the turn is plain streamed inference. The
+everything optional about a turn. With the bare default the turn is plain streamed inference after the preamble and `today_sentence` (`schedule_render.py`), today's weekday and date in `zone`, followed with `reminders_off` by `REMINDERS_OFF_SENTENCE` (`schedule_off.py`) (ADR-0065 decision 1). The
 reply stores its turn's `ToolOutcome`s as `runs`, replayed before it as calls with fixed texts
 after the window, one saying a handoff's deep reply is not stored (`tool_replay.py`, ADR-0074).
 

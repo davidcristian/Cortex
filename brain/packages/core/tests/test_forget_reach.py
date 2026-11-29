@@ -110,7 +110,7 @@ def _context(taint: TaintLedger | None = None) -> ToolLoopContext:
 
 async def _memory_text(caps: TurnCapabilities, query: str, taint: TaintLedger | None = None) -> str:
     messages = await assemble_inference_messages(query, [], caps, _context(taint), SystemClock())
-    return "\n".join(message.text for message in messages[1:])
+    return "\n".join(message.text for message in messages[2:])
 
 
 @pytest.mark.parametrize(

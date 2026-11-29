@@ -147,6 +147,8 @@ async def test_a_kept_call_with_unreadable_arguments_still_fails_as_one() -> Non
 
 def _turn_backend(run: _CallRun, reply: str, sent: list[bytes]) -> LlamaCppBackend:
     def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/apply-template":
+            return httpx.Response(500)
         sent.append(request.content)
         if len(sent) == 1:
             return httpx.Response(200, stream=run)

@@ -3,6 +3,7 @@ import re
 from collections.abc import AsyncGenerator, Mapping, Sequence
 from dataclasses import replace
 from datetime import UTC, datetime
+from zoneinfo import ZoneInfo
 
 import pytest
 import swap_harness as harness
@@ -34,6 +35,7 @@ from cortex_core import (
     DecodeStop,
     DispatchBudget,
     DispatchPolicy,
+    DisplayZone,
     EmbedRole,
     GenerationBounds,
     ImagePart,
@@ -145,6 +147,23 @@ async def test_the_deep_model_sees_the_history_and_the_tool_loop_tail_it_never_p
     assert [message.role for message in backend.seen[-2:]] == [Role.ASSISTANT, Role.TOOL]
     assert backend.seen[-2].tool_calls[0].arguments == {"brief": "go"}
     assert backend.seen[-1].text == "queued", "only the escalation's own result is rewritten"
+
+
+async def test_the_deep_model_is_told_todays_date_in_the_deployments_zone() -> None:
+    zone = DisplayZone(name="Pacific/Kiritimati", tz=ZoneInfo("Pacific/Kiritimati"))
+    _phase, backend, _sessions, _deltas = await _drive(capabilities=TurnCapabilities(zone=zone))
+    system = [message.text for message in backend.seen if message.role is Role.SYSTEM]
+    assert system[1] == "Today is Sunday 2026-07-26 in the Pacific/Kiritimati timezone."
+
+
+async def test_with_reminders_off_the_deep_model_is_told_no_tool_can_set_a_reminder() -> None:
+    caps = TurnCapabilities(reminders_off=True)
+    _phase, backend, _sessions, _deltas = await _drive(capabilities=caps)
+    system = [message.text for message in backend.seen if message.role is Role.SYSTEM]
+    assert system[1] == (
+        "Today is Saturday 2026-07-25 in the UTC timezone. "
+        "Reminders are off here, so no tool can set a reminder."
+    )
 
 
 async def test_the_deep_model_reads_earlier_replies_but_not_the_cortexs_reply_to_this_turn() -> (

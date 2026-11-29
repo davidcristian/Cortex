@@ -28,6 +28,15 @@ def now_sentence(zone: DisplayZone, now: datetime) -> str:
     return f"The current date-time is {zone.render(now)} ({zone.name})."
 
 
+_WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+
+def today_sentence(zone: DisplayZone, now: datetime) -> str:
+    """The sentence that tells the model today's weekday and date in ``zone``."""
+    day = _local_day(now, zone)
+    return f"Today is {_WEEKDAYS[day.weekday()]} {day.isoformat()} in the {zone.name} timezone."
+
+
 def _local_day(moment: datetime, zone: DisplayZone) -> date:
     return moment.astimezone(zone.tz).date()
 

@@ -21,6 +21,8 @@ from cortex_core.progress import ProgressSink
 from cortex_core.provenance import SourceKind, as_source
 from cortex_core.recall import MemoryRecaller
 from cortex_core.recall_budget import fit_recalled
+from cortex_core.schedule_off import REMINDERS_OFF_SENTENCE
+from cortex_core.schedule_render import today_sentence
 from cortex_core.schedule_time import UTC_DISPLAY, DisplayZone
 from cortex_core.sighted import VisionProbe
 from cortex_core.tool_replay import RECALLED_RUNS_NOTE, replay_runs
@@ -130,6 +132,12 @@ async def assemble_inference_messages(
         if tool_shaped
         else plain_security_preamble_message(at, context.turn_id)
     )
+    # The date and not the time: the engine reuses the cached prompt up to the first changed token,
+    # and this message comes before the whole history.
+    today = today_sentence(caps.zone, at)
+    if caps.reminders_off:
+        today = f"{today} {REMINDERS_OFF_SENTENCE}"
+    prefix.append(Message(role=Role.SYSTEM, text=today, at=at, turn_id=context.turn_id))
     if memory is not None:
         prefix.append(memory)
     return [*prefix, *replay_runs(history)]
