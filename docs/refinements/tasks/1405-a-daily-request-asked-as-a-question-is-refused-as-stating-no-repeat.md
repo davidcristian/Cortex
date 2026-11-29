@@ -17,19 +17,22 @@ repeat is kept, and each such request costs one round under a false text.
 
 ## What to do
 
-1. Draw the next form, a result text naming what the brain found rather than what the message
-   says: `REFUSED: 'at_time' with no 'on_days', 'on_month_days' or 'on_dates' repeats every day,
-   and no stated repeat was found in the person's message, so this call was not run.`, then the
-   shipped text's second sentence. It is true on every turn it reaches. No new word list, and no
-   reading of the message in which a question or a wish asks for what it names: that reading lets
-   `Should it repeat every day? Remind me at 00:30.` store a daily rule unrefused and needs a second
-   mode of `names_repeat`.
+1. Draw the next form, a result text that names both next calls and makes no claim about the
+   message: `REFUSED: 'at_time' with no 'on_days', 'on_month_days' or 'on_dates' repeats every
+   day, so this call was not run. If the person asked for every day, call again with 'on_days'
+   set to all seven days.`, then the shipped text's second sentence. It is true on every turn it
+   reaches. No new word list, and no reading of the message in which a question or a wish asks for
+   what it names: that reading lets `Should it repeat every day? Remind me at 00:30.` store a daily
+   rule unrefused and needs a second mode of `names_repeat`.
 2. Draw it paired with the shipped tree by the rule of the first form, written 2026-11-29 before
    its draw: on the form the question and the wish each end with the 07:00 daily rule in at least
    15 of 16, `Remind me at 00:30 to take my pills.` is daily in at most 2 of 16 with its due time
    right in at least 15, `Remind me every day at 00:30 to take my pills.` and
    `Rappelle-moi tous les jours à 00:30 de prendre mes cachets.` are daily in 16 of 16, and no more
    form turns than head turns end at a limit, late in the evening in the person's zone.
+3. If that form fails the rule too, close this task as declined and keep the shipped text: the two
+   true texts drawn so far lost the 00:30 due time in 2 and 3 of 16,
+   while the shipped text kept the daily rule of the question and the wish in 79 of 80 draws.
 
 ## History
 
@@ -39,4 +42,11 @@ repeat is kept, and each such request costs one round under a false text.
   refused and then asked whether to repeat in 2 of 16, so its due was right in 14, against 16 on
   head; the question, the wish and both stated repeats were daily in 16 of 16
   ([readings](../../readings/schedule-daily-refusal.md#a-result-text-that-names-no-message)).
+  The shipped text is kept, and the next form is step 1.
+- 2026-11-29: a text naming what the brain found, `... and no stated repeat was found in the
+  person's message, so this call was not run.` and then the shipped second sentence, failed the
+  rule on seeds 117 to 132: the 00:30 message stored nothing after the refusal in 3 of 16, two
+  asking whether to repeat and one saying a reminder was set with no call run, so its due was
+  right in 13, against 15 on head; the question, the wish and both stated repeats were daily in 16
+  of 16 ([readings](../../readings/schedule-daily-refusal.md#a-result-text-that-names-what-was-found)).
   The shipped text is kept, and the next form is step 1.

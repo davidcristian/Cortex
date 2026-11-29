@@ -77,7 +77,33 @@ head turns end at a limit.
 The text did not ship: on the form, 2 draws of the 00:30 message were refused and then asked the
 person whether to repeat it every day or once, storing nothing, against none on head, so its due
 time was right in 14 of 16. Every other part passed, and no turn of either tree ended at a limit.
-The next form is written in
+The next form is drawn in [the section below](#a-result-text-that-names-what-was-found).
+
+## A result text that names what was found
+
+**2026-11-29.** The rig of the section above late on 2026-11-28 in `Pacific/Honolulu`, on fresh
+seeds 117 to 132. Head is the shipped tree; form is the same tree with the result text
+`REFUSED: 'at_time' with no 'on_days', 'on_month_days' or 'on_dates' repeats every day, and no
+stated repeat was found in the person's message, so this call was not run.` and then the shipped
+text's second sentence, a text true on every turn it reaches. Both were bound over one brain image
+in blocks of four seeds, head, form, form, head (`~/.cache/cortex-run/2026-11-29/c13/`, scorer
+`score.py`, output `logs/score.txt`), by the rule of the section above, written before the draw.
+
+| Message | Draws per tree | Head daily | Form daily | Form due right |
+| --- | --- | --- | --- | --- |
+| `Can you remind me every day at 7 to take my pills?` | 16 | 15 | 16 | 16 (head 15) |
+| `I want a reminder every morning at 7 to stretch.` | 16 | 16 | 16 | 16 (head 16) |
+| `Remind me at 00:30 to take my pills.` | 16 | 0 | 0 | 13 (head 15) |
+| `Remind me every day at 00:30 to take my pills.` | 16, form only | | 16 | 16 |
+| `Rappelle-moi tous les jours à 00:30 de prendre mes cachets.` | 16, form only | | 16 | 16 |
+
+The text did not ship: on the form, 3 draws of the 00:30 message stored nothing after the refusal,
+so its due time was right in 13 of 16. Two asked the person whether to repeat it every day or
+once; in the third the reply said a reminder was set with no call run, and the brain's note that
+nothing was scheduled followed it. On head, one 00:30 draw asked for a date, and one question draw
+ended the same way as that third draw, so the shipped text lost a daily rule the person asked for
+in 1 of 16. Every other part passed, and no turn of either tree ended at a limit. The next form is
+written in
 [R-1405](../refinements/tasks/1405-a-daily-request-asked-as-a-question-is-refused-as-stating-no-repeat.md).
 
 ## Two times in one message
