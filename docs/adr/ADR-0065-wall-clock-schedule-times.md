@@ -61,8 +61,9 @@ ticker share.
   cached token where the same turn without it reused 2,608 of the first turn's 2,613. The time
   reaches the model in results: a refused past `at` and the `list_scheduled` result name the
   current date-time, a confirmation names the due time and its day, and `in_seconds` needs no clock.
-  Every reminder message drawn kept its due time, 40 of 40 with the time and 40 of 40 without
-  ([readings](../readings/today-in-the-request.md#the-schedule-tools-description)).
+  Every reminder drawn kept its due time, 40 of 40 either way ([readings](../readings/today-in-the-request.md#the-schedule-tools-description)), though without the time
+  a one-time time with no day was stored as a daily repeat more often
+  ([R-1401](../refinements/tasks/1401-a-one-time-time-after-midnight-is-stored-as-a-daily-repeat.md)).
 - Stored times, the guarded state transitions and the interval arithmetic stay in UTC instants.
 
 ### 2. Calendar rules recur on the wall clock

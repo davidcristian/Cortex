@@ -146,6 +146,10 @@ whose due time is the zone computation's and the turn ends at no limit:
 
 No turn ended at the round or length limit and no past `at` was refused. The 00:30 message was
 stored as a daily `at_time` item kept to the end of the turn in 5 of 8 on head and 8 of 8 on
-after, every reply saying it repeats; one head draw made it one time with `edit_scheduled`
+after, every reply saying it repeats; one head draw made it one time with `edit_scheduled`. The
+23:40 message was first stored as a daily `at_time` item in 0 of 8 on head and 5 of 8 on after.
+Four of those were made one time with `edit_scheduled`; in the fifth the edit was refused for
+combining `at` with `every_seconds`, so the daily item stayed under a reply that says `today` and
+the note that it repeats
 ([R-1401](../refinements/tasks/1401-a-one-time-time-after-midnight-is-stored-as-a-daily-repeat.md)).
 The scorer is `score.py` there, its output `logs/score.txt`.
