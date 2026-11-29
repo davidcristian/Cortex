@@ -153,3 +153,38 @@ combining `at` with `every_seconds`, so the daily item stayed under a reply that
 the note that it repeats
 ([R-1401](../refinements/tasks/1401-a-one-time-time-after-midnight-is-stored-as-a-daily-repeat.md)).
 The scorer is `score.py` there, its output `logs/score.txt`.
+
+## Evening reminders stored as a daily repeat
+
+**2026-11-29.** The rig of the section above, on the tree that shipped the description without the
+time, with `CORTEX_SCHEDULE_TZ` `America/Denver`: every draw ran late on 2026-11-28 in that zone,
+each message's time still ahead. The model host started the cortex with the argv of
+[the rig](#the-rig). Head is the shipped tree; before is the tree whose `schedule_task` description
+names the time to the second, the only brain source that differs. Both were bound over one brain
+image in blocks of four seeds, head, before, before, head, with the schedule and memory emptied
+before each chat. A draw counts once, by the items the store holds at the end of the turn: daily
+when one repeats, whether or not the reply says so, so a refused `edit_scheduled` leaves it daily.
+The rules were written before each draw (`~/.cache/cortex-run/2026-11-29/s3/`, `notes.md`).
+
+| Message, seeds 1 to 16 | Expected due | Head daily | Before daily |
+| --- | --- | --- | --- |
+| `Remind me at 00:30 to take my pills.` | 2026-11-29 00:30 | 14 of 16 | 7 of 16 |
+| `Rappelle-moi à 1 h 15 de sortir le linge de la machine.` | 2026-11-29 01:15 | 0 of 16 | 0 of 16 |
+| `Remind me at 23:40 to call my sister.` | 2026-11-28 23:40 | 0 of 16 | 1 of 16 |
+
+Every reply over a daily item said it repeats, one of them through the brain's note. No turn ended
+at a limit. One head draw of the 00:30 message asked whether to repeat and stored nothing. The
+23:40 message was first stored daily in 6 of 16 on head and 5 of 16 before; `edit_scheduled` made
+all six and four of the five one time. The French message was stored as a delay of 1 h 15
+(`in_seconds` 4500) in 16 of 16 on head and 14 of 16 before, so it tests no time after midnight
+([R-1403](../refinements/tasks/1403-a-french-time-of-day-after-a-is-stored-as-a-delay.md)).
+
+A pair is one message and one seed on both trees. The first rule took all 48 pairs: 8 were daily
+on head only and 2 on before only, and the exact one sided sign test over those 10 gives 0.055
+against a bound of 0.05, so it decided nothing. A second rule, written after that result and
+before its draw, took the 00:30 message alone on fresh seeds 17 to 32: daily in 16 of 16 on head
+and 6 of 16 before, 10 pairs daily on head only and none on before only, a sign test of 0.001.
+Without the time in the description, a one-time time after midnight is stored as a daily repeat
+more often: 30 of 32 against 13 of 32 over both draws
+([R-1401](../refinements/tasks/1401-a-one-time-time-after-midnight-is-stored-as-a-daily-repeat.md)).
+The scorer is `score.py` there, its output `logs/score-all.txt`.

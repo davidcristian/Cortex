@@ -62,7 +62,7 @@ ticker share.
   reaches the model in results: a refused past `at` and the `list_scheduled` result name the
   current date-time, a confirmation names the due time and its day, and `in_seconds` needs no clock.
   Every reminder drawn kept its due time, 40 of 40 either way ([readings](../readings/today-in-the-request.md#the-schedule-tools-description)), though without the time
-  a one-time time with no day was stored as a daily repeat more often
+  a one-time time after midnight was stored as a daily repeat in 30 of 32 draws against 13 of 32
   ([R-1401](../refinements/tasks/1401-a-one-time-time-after-midnight-is-stored-as-a-daily-repeat.md)).
 - Stored times, the guarded state transitions and the interval arithmetic stay in UTC instants.
 
