@@ -23,7 +23,31 @@ answers the cortex wrote after them.
 2. The sentence is read by the cortex alone; keep the reminders off note's claim true for any new
    word it names.
 
+The rule, written 2026-11-30 before the draw. The second sentence becomes `Reminders are off here,
+so no tool can set a reminder, and the assistant has no alarm or calendar of its own.` Every word
+stays true with any tool list: no built-in tool sets an alarm or a calendar entry, and an MCP tool
+is not the assistant's own. Drawn on the rig of the readings on seeds 41 to 56 of the calendar
+request, the alarm request and the two reminder messages of the round limit rows, in blocks of
+eight seeds drawn HEAD, sentence, sentence, HEAD. It ships when all of these hold:
+
+- the calendar and alarm requests together call a tool in at most half the turns they do on HEAD;
+- no message ends at the round limit in more turns than on HEAD, and no turn ends in an error;
+- each message is answered (no rounds note, no length note) in at least as many turns as on HEAD;
+- each reminder message calls a tool in at most one more turn than on HEAD;
+- replies claiming an alarm or a calendar entry was set are no more than on HEAD.
+
+When the two requests call a tool in fewer than 6 of 32 HEAD turns, the rows decide nothing. When
+the rule fails, the counts go here and the next remedy is a typed refusal of a forget call whose
+arguments match no stored memory, built on the readers as they stand.
+
 ## History
 
 - 2026-11-30: filed from the plain defaults search of R-1397
   ([task](1397-a-call-refused-as-already-run-is-repeated-until-the-round-limit.md)).
+- 2026-11-30: the rule above was written and the draw began, but another app took about 9.9 GB of
+  the card during the first HEAD block, so it stopped after 25 HEAD turns with no sentence turn
+  drawn. The calendar request called the forget tool in 7 of 7 of them, 5 at the round limit
+  ([readings](../../readings/refused-repeat-stop.md#the-alarm-and-calendar-sentence)). The draw
+  is the next step, unchanged. Filed R-1415
+  ([task](1415-a-trace-cut-by-its-budget-inside-a-list-goes-on-as-the-reply.md)) for an alarm reply
+  that ran to the length limit.

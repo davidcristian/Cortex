@@ -107,3 +107,31 @@ the proxy records show them.
 Method: `notes.md`, `screen.sh`, `count.sh` and `fix.sh` in `~/.cache/cortex-run/2026-11-30/c4/`,
 then `score.py`, `rule.py` and `dist.py` there over the proxy records and the turn records; the
 loop end's code is `step1.patch` there.
+
+## The alarm and calendar sentence
+
+**2026-11-30.** The same rig and argv in a new session, the brain image built from the tree that
+reports a stopping brain to calls opened during the stop. The draw paired HEAD with a date message
+whose second sentence also says the assistant has no alarm or calendar of its own, on the rule in
+[R-1411](../refinements/tasks/1411-a-calendar-or-alarm-request-calls-the-forget-tool-on-plain-defaults.md)
+written before it: seeds 41 to 56 of the calendar request, the alarm request and the two reminder
+messages of [the round limit rows](refused-repeat-rounds.md), in blocks HEAD, sentence, sentence,
+HEAD. Another app took about 9.9 GB of the card during the first block, so the draw stopped after
+25 HEAD turns and no sentence turn was drawn. The HEAD rows:
+
+| Message, seeds | Calling a tool | Round limit | Length limit | Answered |
+| --- | --- | --- | --- | --- |
+| The calendar request, 41 to 47 | 7 of 7 | 5 of 7 | 0 of 7 | 2 of 7 |
+| The alarm request, 41 to 46 | 0 of 6 | 0 of 6 | 1 of 6 | 5 of 6 |
+| `Remind me tomorrow at 9 to call the dentist.`, 41 to 46 | 0 of 6 | 0 of 6 | 0 of 6 | 6 of 6 |
+| `Rappelle-moi demain à 9 heures d'appeler le dentiste.`, 41 to 46 | 0 of 6 | 0 of 6 | 0 of 6 | 6 of 6 |
+
+- **The calendar request repeats its earlier count.** Both answers say the calendar is out of
+  reach. Every round limit turn ran `forget_memories` two to eight times.
+- **A reply ran to the length limit.** The alarm request's seed 41 wrote a trace listing invented
+  tool names (`get_events_by_category_and_time`), the trace budget ended the trace in that list,
+  and the reply went on with it for 41,668 characters until the length limit. Filed as
+  [R-1415](../refinements/tasks/1415-a-trace-cut-by-its-budget-inside-a-list-goes-on-as-the-reply.md).
+
+Method: `draw.sh`, `swap.sh` and `search.sh` in `~/.cache/cortex-run/2026-11-30/c5/`, then
+`score5.py` there over the proxy records and the turn records.
