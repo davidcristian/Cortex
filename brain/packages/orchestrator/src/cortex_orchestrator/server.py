@@ -27,7 +27,11 @@ from cortex_orchestrator.converse import (
     DEFAULT_MAX_BUFFERED_EVENTS,
     EngineFactory,
 )
-from cortex_orchestrator.converse_stream import ConverseStream
+from cortex_orchestrator.converse_stream import (
+    BRAIN_STOPPING_MESSAGE,
+    ERROR_CODE_BRAIN_STOPPING,
+    ConverseStream,
+)
 from cortex_orchestrator.preference_servicer import PreferenceRpcMixin
 from cortex_orchestrator.reminders import ReminderView, ack_reminder, list_due_reminders
 from cortex_orchestrator.session_rpc import DEFAULT_SESSION_LIST_LIMIT, MAX_SESSION_LIST_LIMIT
@@ -42,6 +46,7 @@ from cortex_seam import (
     HealthRequest,
     ListDueRemindersReply,
     ListDueRemindersRequest,
+    SeamError,
     ServerEvent,
     add_BrainServiceServicer_to_server,
 )
@@ -105,10 +110,27 @@ class BrainService(SessionRpcMixin, PreferenceRpcMixin, BrainServiceServicer):
         self._max_buffered_events = max_buffered_events
         self._confirm_timeout_s = confirm_timeout_s
         self._streams: set[ConverseStream] = set()
+        self._calls: set[asyncio.Future[None]] = set()
+        self._stopping = False
 
     async def end_turns(self) -> None:
         """End every open `Converse` stream as a stopping brain does."""
         await asyncio.gather(*(stream.shut_down() for stream in tuple(self._streams)))
+
+    async def end_streams(self, drain_s: float, grace_s: float) -> None:
+        """Refuse new streams, give the turns `drain_s` to finish, then end every stream.
+
+        Returns once every `Converse` call has sent its status, or after `grace_s`.
+        """
+        self._stopping = True
+        turns = [asyncio.ensure_future(stream.drain_turns()) for stream in tuple(self._streams)]
+        if turns:
+            _, late = await asyncio.wait(turns, timeout=drain_s)
+            for waiter in late:
+                waiter.cancel()
+        await self.end_turns()
+        if self._calls:
+            await asyncio.wait(tuple(self._calls), timeout=grace_s)
 
     async def Health(  # noqa: N802 - method name is fixed by the gRPC codegen interface
         self,
@@ -138,7 +160,16 @@ class BrainService(SessionRpcMixin, PreferenceRpcMixin, BrainServiceServicer):
         context: aio.ServicerContext[ClientEvent, ServerEvent],
     ) -> AsyncGenerator[ServerEvent, None]:
         """Stream the conversation loop; contract and cancel semantics: `converse.py`."""
-        del context  # RPC cancellation and disconnect arrive as a generator close, not here
+        if self._stopping:
+            yield ServerEvent(
+                error=SeamError(code=ERROR_CODE_BRAIN_STOPPING, message=BRAIN_STOPPING_MESSAGE)
+            )
+            return
+        ended: asyncio.Future[None] = asyncio.get_running_loop().create_future()
+        self._calls.add(ended)
+        ended.add_done_callback(self._calls.discard)
+        # grpc-stubs declares the callback as a class, which no function matches.
+        context.add_done_callback(lambda _context: ended.set_result(None))  # pyright: ignore[reportArgumentType]
         stream = ConverseStream(
             self._make_engine,
             max_buffered_events=self._max_buffered_events,
@@ -243,9 +274,10 @@ async def serve(
 
 
 async def _stop(server: aio.Server, service: BrainService, drain_s: float) -> None:
-    """Refuse new calls, let the turns in flight finish within `drain_s`, then end the rest."""
-    stopping = asyncio.create_task(server.stop(grace=_SHUTDOWN_GRACE_SECONDS))
-    done, _ = await asyncio.wait([stopping], timeout=drain_s)
-    if not done:
-        await service.end_turns()
-    await stopping
+    """End the streams within `drain_s`, then stop the server within the rest of the grace."""
+    loop = asyncio.get_running_loop()
+    ends_by = loop.time() + drain_s + _SHUTDOWN_GRACE_SECONDS
+    # gRPC closes a connection once its last call ends after a stop began, and a reset from that
+    # close can reach the client before the call's last frames. Stopping later puts a ping between.
+    await service.end_streams(drain_s, _SHUTDOWN_GRACE_SECONDS)
+    await server.stop(grace=max(0.0, ends_by - loop.time()))

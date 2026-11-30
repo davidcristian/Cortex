@@ -19,7 +19,7 @@ mid-turn.
 `Cancel cancel = 3`, round-tripped by `test_client_event_oneof_holds_a_cancel`. The server
 supports multiple turns per stream and handles `Cancel` end to end: a `UserTurn` arriving mid-turn
 is queued and starts when the running turn finishes (`_enqueue_turn`, `_start_next_turn`,
-`_drain_turns` in `converse_stream.py`), and a `Cancel` stops the in-flight turn and drops the
+`drain_turns` in `converse_stream.py`), and a `Cancel` stops the in-flight turn and drops the
 queue while the stream stays open (`_cancel_turn`). Two tests assert it:
 `test_cancel_behind_a_queued_turn_stops_current_and_drops_queued` and
 `test_cancel_mid_confirm_drops_the_turn_and_the_stream_stays_open`.

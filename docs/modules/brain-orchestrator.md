@@ -69,10 +69,10 @@ is what the wire serves beyond a turn, each absent when its capability is off.
   unary-unary behaviour passes through untouched, which is how `Converse` stays unwatched.
 - `serve(config, make_engine, store, ports=RpcPorts(), *, drain_s=SHUTDOWN_DRAIN_SECONDS)` starts
   the server and blocks until SIGTERM, SIGINT or cancellation; both signal handlers are installed
-  on the running loop for the server's lifetime and trigger the same graceful stop. It refuses new
-  calls, gives the turns in flight `drain_s` (3 s) to finish, then calls `BrainService.end_turns()`,
-  and gRPC cancels any call still open 5 s after the stop began. The brain's compose
-  `stop_grace_period` (10 s) covers that and the teardown after it.
+  on the running loop for the server's lifetime and trigger the same graceful stop. A `Converse`
+  opened after the signal gets `brain_stopping`, turns in flight get `drain_s` (3 s), `end_turns()`
+  ends every stream, and gRPC stops once their calls sent a status, so its close cannot overtake a
+  call's last frames. Calls open 8 s after the signal are cancelled, inside compose's 10 s grace.
 
 ## The Converse stream
 

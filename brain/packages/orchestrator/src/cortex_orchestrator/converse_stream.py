@@ -168,7 +168,7 @@ class ConverseStream:
             # denied at once. The only place that closes the confirmer: on teardown the
             # in-flight turn is cancelled instead, so a disconnect audits no spurious decline.
             self._confirmer.close()
-            await self._drain_turns()
+            await self.drain_turns()
         except Exception as err:  # deliberately broad: nothing may escape this stream unhandled
             _logger.exception("Converse client stream failed")
             self._fail(ERROR_CODE_INTERNAL, str(err))
@@ -188,8 +188,8 @@ class ConverseStream:
         self._running = {"session_id": turn[0], "turn_id": self._new_turn_id()}
         self._turn = asyncio.create_task(self._turn_task(turn, self._running))
 
-    async def _drain_turns(self) -> None:
-        """Client input ended: wait until the in-flight turn and the queue are done."""
+    async def drain_turns(self) -> None:
+        """Wait until the in-flight turn and the queued ones are done."""
         while (turn := self._turn) is not None:
             await asyncio.wait([turn])
 

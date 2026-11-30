@@ -4,8 +4,9 @@ import logging
 import os
 import signal
 import socket
+import struct
 import weakref
-from collections.abc import AsyncIterator, Sequence
+from collections.abc import AsyncIterator, Callable, Sequence
 from typing import cast
 
 import grpc
@@ -139,6 +140,78 @@ async def test_a_turn_that_ends_within_the_drain_is_stored_whole() -> None:
     ]
 
 
+async def _forward(source: asyncio.StreamReader, sink: asyncio.StreamWriter) -> None:
+    try:
+        while data := await source.read(65536):
+            sink.write(data)
+            await sink.drain()
+    except ConnectionError:
+        pass
+
+
+async def _deliver(queue: "asyncio.Queue[tuple[float, bytes]]", sink: asyncio.StreamWriter) -> None:
+    loop = asyncio.get_running_loop()
+    while True:
+        due, data = await queue.get()
+        await asyncio.sleep(due - loop.time())
+        sink.write(data)
+
+
+async def _forward_late(
+    source: asyncio.StreamReader, sink: asyncio.StreamWriter, delay_s: float
+) -> None:
+    loop = asyncio.get_running_loop()
+    queue: asyncio.Queue[tuple[float, bytes]] = asyncio.Queue()
+    delivering = asyncio.create_task(_deliver(queue, sink))
+    try:
+        while data := await source.read(65536):
+            queue.put_nowait((loop.time() + delay_s, data))
+    except ConnectionError:
+        pass
+    delivering.cancel()
+    sock = cast("socket.socket", sink.get_extra_info("socket"))
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
+    sink.transport.abort()
+
+
+async def _late_proxy(address: str, delay_s: float) -> tuple[asyncio.Server, str]:
+    """A proxy that delays what the brain sends, and resets the client when the brain closes."""
+    upstream = int(address.rsplit(":", 1)[1])
+
+    async def connect(client_in: asyncio.StreamReader, client_out: asyncio.StreamWriter) -> None:
+        brain_in, brain_out = await asyncio.open_connection("127.0.0.1", upstream)
+        await asyncio.gather(
+            _forward(client_in, brain_out), _forward_late(brain_in, client_out, delay_s)
+        )
+
+    proxy = await asyncio.start_server(connect, "127.0.0.1", 0)
+    port: int = proxy.sockets[0].getsockname()[1]
+    return proxy, f"127.0.0.1:{port}"
+
+
+async def test_the_end_of_a_turn_reaches_a_client_whose_link_is_slower_than_a_reset() -> None:
+    store = InMemorySessionStore()
+    engine = TurnEngine(store, _PausingBackend(0.5), SystemClock())
+    task, address = await _serving(engine, store, 60.0)
+    proxy, late_address = await _late_proxy(address, 0.2)
+    try:
+        async with aio.insecure_channel(late_address) as channel:
+            call = _open_converse(BrainServiceStub(channel))
+            await call.write(ClientEvent(session_id="s", user_turn=UserTurn(text="hello")))
+            await call.done_writing()
+            responses = aiter(call)
+            await anext(responses)
+            os.kill(os.getpid(), signal.SIGTERM)
+            events = [event async for event in responses]
+            code = await call.code()
+        await asyncio.wait_for(task, timeout=10)
+    finally:
+        task.cancel()
+        proxy.close()
+    assert _kinds(events) == ["text_delta", "turn_complete"]
+    assert code is grpc.StatusCode.OK
+
+
 async def test_an_open_stream_with_no_turn_ends_without_an_error() -> None:
     store = InMemorySessionStore()
     engine = TurnEngine(store, EchoInferenceBackend(), SystemClock())
@@ -192,6 +265,24 @@ async def test_shut_down_ends_the_turn_before_it_sends_the_reason(
     assert record.__dict__["turn_id"] == "t-1"
 
 
+class _EndingContext:
+    """Stands in for a servicer context: keeps the done callbacks and runs them on `end`."""
+
+    def __init__(self) -> None:
+        self._callbacks: list[Callable[[object], None]] = []
+
+    def add_done_callback(self, callback: Callable[[object], None]) -> None:
+        self._callbacks.append(callback)
+
+    def end(self) -> None:
+        for callback in self._callbacks:
+            callback(self)
+
+
+def _context(fake: _EndingContext) -> aio.ServicerContext[ClientEvent, ServerEvent]:
+    return cast("aio.ServicerContext[ClientEvent, ServerEvent]", fake)
+
+
 def _live_streams() -> list[ConverseStream]:
     return [item for item in gc.get_objects() if isinstance(item, ConverseStream)]
 
@@ -204,9 +295,8 @@ async def test_the_service_keeps_no_stream_that_ended() -> None:
     store = InMemorySessionStore()
     engine = TurnEngine(store, EchoInferenceBackend(), SystemClock())
     service = BrainService(lambda _c, _p: engine, store)
-    context = cast("aio.ServicerContext[ClientEvent, ServerEvent]", None)
     known = _live_streams()
-    events = service.Converse(_one_turn(), context)
+    events = service.Converse(_one_turn(), _context(_EndingContext()))
     first = await anext(events)
     (stream,) = [item for item in _live_streams() if all(item is not old for old in known)]
     ended = weakref.ref(stream)
@@ -215,3 +305,40 @@ async def test_the_service_keeps_no_stream_that_ended() -> None:
     gc.collect()
     assert _kinds([first, *rest])[-1] == "turn_complete"
     assert ended() is None
+
+
+async def test_a_stream_opened_while_the_brain_stops_gets_the_reason_at_once() -> None:
+    store = InMemorySessionStore()
+    engine = TurnEngine(store, EchoInferenceBackend(), SystemClock())
+    service = BrainService(lambda _c, _p: engine, store)
+    await service.end_streams(0.0, 0.0)
+    events = [event async for event in service.Converse(_one_turn(), _context(_EndingContext()))]
+    assert _kinds(events) == ["error"]
+    assert events[0].error.code == ERROR_CODE_BRAIN_STOPPING
+    assert not await store.history("s")
+
+
+async def test_ending_the_streams_waits_for_a_call_that_never_ends_only_for_the_grace() -> None:
+    store = InMemorySessionStore()
+    engine = TurnEngine(store, EchoInferenceBackend(), SystemClock())
+    service = BrainService(lambda _c, _p: engine, store)
+    events = [event async for event in service.Converse(_one_turn(), _context(_EndingContext()))]
+    loop = asyncio.get_running_loop()
+    began = loop.time()
+    await asyncio.wait_for(service.end_streams(0.0, 0.3), timeout=10)
+    assert loop.time() - began >= 0.3
+    assert _kinds(events)[-1] == "turn_complete"
+
+
+async def test_ending_the_streams_returns_once_the_last_call_has_ended() -> None:
+    store = InMemorySessionStore()
+    engine = TurnEngine(store, EchoInferenceBackend(), SystemClock())
+    service = BrainService(lambda _c, _p: engine, store)
+    context = _EndingContext()
+    events = [event async for event in service.Converse(_one_turn(), _context(context))]
+    loop = asyncio.get_running_loop()
+    loop.call_later(0.1, context.end)
+    began = loop.time()
+    await asyncio.wait_for(service.end_streams(0.0, 3600.0), timeout=10)
+    assert loop.time() - began >= 0.1
+    assert _kinds(events)[-1] == "turn_complete"
