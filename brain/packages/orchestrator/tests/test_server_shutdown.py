@@ -32,8 +32,20 @@ from cortex_orchestrator import (
     RpcServerConfig,
     serve,
 )
-from cortex_orchestrator.converse_stream import ConverseStream
-from cortex_seam import BrainServiceStub, ClientEvent, ServerEvent, UserTurn
+from cortex_orchestrator.converse_stream import (
+    BRAIN_STOPPING_MESSAGE,
+    BRAIN_STOPPING_REFUSED_MESSAGE,
+    ConverseStream,
+)
+from cortex_orchestrator.server import BRAIN_STOPPING_DETAIL
+from cortex_seam import (
+    BrainServiceStub,
+    ClientEvent,
+    HealthReply,
+    HealthRequest,
+    ServerEvent,
+    UserTurn,
+)
 
 _STREAM_LOGGER = "cortex_orchestrator.converse_stream"
 
@@ -315,7 +327,21 @@ async def test_a_stream_opened_while_the_brain_stops_gets_the_reason_at_once() -
     events = [event async for event in service.Converse(_one_turn(), _context(_EndingContext()))]
     assert _kinds(events) == ["error"]
     assert events[0].error.code == ERROR_CODE_BRAIN_STOPPING
+    assert events[0].error.message == BRAIN_STOPPING_REFUSED_MESSAGE
+    assert events[0].error.message != BRAIN_STOPPING_MESSAGE
     assert not await store.history("s")
+
+
+async def test_health_is_not_ready_once_the_brain_stops() -> None:
+    store = InMemorySessionStore()
+    engine = TurnEngine(store, EchoInferenceBackend(), SystemClock())
+    service = BrainService(lambda _c, _p: engine, store)
+    context = cast("aio.ServicerContext[HealthRequest, HealthReply]", None)
+    before = await service.Health(HealthRequest(), context)
+    await service.end_streams(0.0, 0.0)
+    after = await service.Health(HealthRequest(), context)
+    assert before.ready
+    assert (after.ready, after.detail) == (False, BRAIN_STOPPING_DETAIL)
 
 
 async def test_ending_the_streams_waits_for_a_call_that_never_ends_only_for_the_grace() -> None:

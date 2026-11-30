@@ -43,6 +43,9 @@ ERROR_CODE_BRAIN_STOPPING = "brain_stopping"
 BRAIN_STOPPING_MESSAGE = (
     "the brain is shutting down, so this reply was cut short; ask again once it is back"
 )
+BRAIN_STOPPING_REFUSED_MESSAGE = (
+    "the brain is shutting down, so it did not start a reply to this; ask again once it is back"
+)
 
 DEFAULT_MAX_BUFFERED_EVENTS = 256
 

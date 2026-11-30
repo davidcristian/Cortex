@@ -70,9 +70,9 @@ is what the wire serves beyond a turn, each absent when its capability is off.
 - `serve(config, make_engine, store, ports=RpcPorts(), *, drain_s=SHUTDOWN_DRAIN_SECONDS)` starts
   the server and blocks until SIGTERM, SIGINT or cancellation; both signal handlers are installed
   on the running loop for the server's lifetime and trigger the same graceful stop. A `Converse`
-  opened after the signal gets `brain_stopping`, turns in flight get `drain_s` (3 s), `end_turns()`
-  ends every stream, and gRPC stops once their calls sent a status, so its close cannot overtake a
-  call's last frames. Calls open 8 s after the signal are cancelled, inside compose's 10 s grace.
+  opened after the signal gets `brain_stopping` saying no reply was started, turns in flight get `drain_s` (3 s), `end_turns()`
+  ends every stream, and gRPC stops once their calls sent a status, so its close cannot overtake a call's last frames. Unary
+  calls are served until then, `Health` as `ready=False` with `BRAIN_STOPPING_DETAIL`. Calls open 8 s after the signal, plus the time `end_turns()` takes, are cancelled, inside compose's 10 s grace.
 
 ## The Converse stream
 

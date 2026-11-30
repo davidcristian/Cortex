@@ -28,7 +28,7 @@ from cortex_orchestrator.converse import (
     EngineFactory,
 )
 from cortex_orchestrator.converse_stream import (
-    BRAIN_STOPPING_MESSAGE,
+    BRAIN_STOPPING_REFUSED_MESSAGE,
     ERROR_CODE_BRAIN_STOPPING,
     ConverseStream,
 )
@@ -52,6 +52,7 @@ from cortex_seam import (
 )
 
 ORCHESTRATOR_VERSION = "0.0.0"
+BRAIN_STOPPING_DETAIL = "the brain is shutting down"
 # A stopping brain lets turns finish for the drain, then ends the rest within the grace. The
 # brain's compose `stop_grace_period` must cover the grace plus the teardown after it.
 SHUTDOWN_DRAIN_SECONDS = 3.0
@@ -61,6 +62,7 @@ _HANDLED_SIGNALS = (signal.SIGTERM, signal.SIGINT)
 _logger = logging.getLogger(__name__)
 
 __all__ = [
+    "BRAIN_STOPPING_DETAIL",
     "DEFAULT_SESSION_LIST_LIMIT",
     "MAX_SESSION_LIST_LIMIT",
     "ORCHESTRATOR_VERSION",
@@ -139,6 +141,8 @@ class BrainService(SessionRpcMixin, PreferenceRpcMixin, BrainServiceServicer):
     ) -> HealthReply:
         """Report readiness so the overlay can display connection state."""
         del request, context
+        if self._stopping:
+            return HealthReply(ready=False, detail=BRAIN_STOPPING_DETAIL)
         report = None if self._residency is None else self._residency.residency()
         if report is not None and not report.serving:
             return HealthReply(ready=False, detail=report.detail)
@@ -162,7 +166,9 @@ class BrainService(SessionRpcMixin, PreferenceRpcMixin, BrainServiceServicer):
         """Stream the conversation loop; contract and cancel semantics: `converse.py`."""
         if self._stopping:
             yield ServerEvent(
-                error=SeamError(code=ERROR_CODE_BRAIN_STOPPING, message=BRAIN_STOPPING_MESSAGE)
+                error=SeamError(
+                    code=ERROR_CODE_BRAIN_STOPPING, message=BRAIN_STOPPING_REFUSED_MESSAGE
+                )
             )
             return
         ended: asyncio.Future[None] = asyncio.get_running_loop().create_future()
