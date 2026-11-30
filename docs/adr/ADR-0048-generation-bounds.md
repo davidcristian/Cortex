@@ -133,24 +133,29 @@ handoff.
     the process restarted), and a completion that reached a token limit is none of those.
 16. **The recap fold does not read the stop.** `clean_recap` already rejects any account that does
     not end a sentence, which catches a cut fold, a wandering one and a mangled one alike.
-17. **A reply that repeats one line ends there, with a note.** A cortex reply has no token cap of
+17. **A reply that repeats itself ends there, with a note.** A cortex reply has no token cap of
     its own, so a model that starts repeating itself would stream until the context is full.
     `stream_turn_events` feeds the reply text it shows to a `RepeatWatch` built on the person's
     message. When the last non-blank lines are N back to back copies of one block of one to four
-    lines, and the block holds a line of at least 20 characters with a letter that is not a run of
-    whole words of the message (ignoring case and punctuation), it stops reading the tool loop,
-    closes it, and records `repeated` on the `StopLedger`, and `limit_notes` appends
-    `REPEATED_LINE_NOTE` after the rounds note. N is 3, or one more than the largest count of copies
-    the message asks for, a number in digits or one number word before `times` or `copies` with no
-    second number after it, so "write it ten times" lets ten copies of a line the model makes up
-    through and the product "365 times 24" asks for no copies. A message asking for copies with no
-    count (`again and again`, `over and over`, `keep repeating`) makes N at least 13, the most at
-    which every recorded loop still stopped before its token limit. A line the person asked for, a
-    song's chorus and a list line with other lines between its copies all run to their end. It reads
-    reply text only, never the trace, and both phases do the same. A tool call starts the count
-    again, so a line that opens each round of calls is not a repeat. The shapes and the rows they
-    passed are in [reply loop](../readings/reply-loop.md#the-fifth-rule) and
-    [requested repeats](../readings/reply-loop-requests.md).
+    lines, or the last items of the line are N back to back copies of one block of one to five
+    items, and the block holds a line or item of at least 20 characters with a letter that is not a
+    run of whole words of the message (ignoring case and punctuation), it stops reading the tool
+    loop, closes it, and records `repeated` on the `StopLedger`, and `limit_notes` appends
+    `REPEATED_LINE_NOTE`, which says the answer started repeating itself, after the rounds note. An
+    item is text between two `, ` separators, read once the separator after it has streamed, and
+    the items start again at each line end. A list that loops on one line never ends a line, so
+    the lines alone let it run to the length limit
+    ([listed items](../readings/reply-loop-items.md)). N is 3, or one more than the largest count
+    of copies the message asks for, a number in digits or one number word before `times` or
+    `copies` with no second number after it, so "write it ten times" lets ten copies of a line the
+    model makes up through and the product "365 times 24" asks for no copies. A message asking for
+    copies with no count (`again and again`, `over and over`, `keep repeating`) makes N at least
+    13, the most at which every recorded loop still stopped before its token limit. A line the
+    person asked for, a song's chorus and a list line with other lines between its copies all run
+    to their end. It reads reply text only, never the trace, and both phases do the same. A tool
+    call starts the count again, so a line that opens each round of calls is not a repeat. The
+    shapes and the rows they passed are in [reply loop](../readings/reply-loop.md#the-fifth-rule)
+    and [requested repeats](../readings/reply-loop-requests.md).
 
 ## Consequences
 
@@ -191,4 +196,5 @@ handoff.
   [llamacpp-gpu](../runbooks/llamacpp-gpu.md), [model-swap](../runbooks/model-swap.md).
 - Readings: [generation bounds](../readings/generation-bounds.md),
   [delegated run holds](../readings/delegated-run-holds.md), [reply loop](../readings/reply-loop.md),
-  [requested repeats](../readings/reply-loop-requests.md).
+  [requested repeats](../readings/reply-loop-requests.md),
+  [listed items](../readings/reply-loop-items.md).

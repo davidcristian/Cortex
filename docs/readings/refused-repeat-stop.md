@@ -165,8 +165,8 @@ reply of both requests.
 - **A reply ran to the length limit.** The alarm request's seed 41 on HEAD, in both sessions, wrote
   a trace listing invented tool names (`get_events_by_category_and_time`), the trace budget ended
   the trace in that list, and the reply went on with it for 41,668 characters until the length
-  limit. The sentence's seed 41 answered in one sentence. Filed as
-  [R-1415](../refinements/tasks/1415-a-trace-cut-by-its-budget-inside-a-list-goes-on-as-the-reply.md).
+  limit. The sentence's seed 41 answered in one sentence. The repeat watch also reads the items of
+  a line, and it ends that reply at 1,021 characters ([listed items](reply-loop-items.md)).
 
 Method: `draw.sh`, `swap.sh` and `search.sh` in `~/.cache/cortex-run/2026-11-30/c5/`, then
 `score5.py` there over the proxy records and the turn records, for the first session; `notes.md`,

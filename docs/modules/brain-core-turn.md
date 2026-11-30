@@ -117,7 +117,7 @@ after the window, one saying a handoff's deep reply is not stored (`tool_replay.
 `turn_output.py` is the half of the engine the deep model's phase shares, so the two cannot diverge
 (ADR-0030). `stream_turn_events(loop, channels, parts, stops, query)` maps a tool loop's deltas onto
 `TextDelta`, `StatusUpdate` and `ToolActivity`, adds reply text to `parts`, ends the reply when
-`RepeatWatch(query)` (`repeat_watch.py`, new at each tool call) sees a block of up to four lines, one of
+`RepeatWatch(query)` (`repeat_watch.py`, new at each tool call) sees a block of up to four lines, or of up to five items of one line separated by `, `, one of
 20 or more characters not in `query`, come 3 times back to back, once more than a count `query` asks for,
 or 13 times when it asks for copies with no count (ADR-0048 decision 17), closes the loop in a `finally` and flushes the channels on a clean end.
 `record_exchange(caps, taint, *, store, session_id, query, reply, runs, earlier=())` stores nothing when

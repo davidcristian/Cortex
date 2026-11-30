@@ -55,6 +55,5 @@ arguments match no stored memory, built on the readers as they stand.
   of 32 on HEAD, where at most 8 passes, and the sentence drew two calendar claims against one. It
   held the rest: round limit turns 4 against 11 on the calendar request and 0 against 1 on the
   alarm request, answers 12 against 5 and 16 against 14, no error, and no reminder turn calling a
-  tool. Not committed. Filed R-1415
-  ([task](1415-a-trace-cut-by-its-budget-inside-a-list-goes-on-as-the-reply.md)) for an alarm reply
-  that ran to the length limit.
+  tool. Not committed. An alarm reply that ran to the length limit, a list on one line, now ends
+  at the repeat watch ([readings](../../readings/reply-loop-items.md)).
