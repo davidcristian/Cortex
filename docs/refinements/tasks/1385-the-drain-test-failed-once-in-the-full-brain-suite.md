@@ -76,3 +76,5 @@ runs the proxy, and the old stop fails it.
   passes on the new one; the brain now ends every stream before the server's stop begins.
 - 2026-11-30: the stop's margin inside the brain's compose grace is
   [R-1413](1413-a-call-that-outlives-its-stream-leaves-a-stopping-brain-little-grace.md).
+- 2026-11-30: a turn the pump reads after the stop begins ends with no event, filed as
+  [R-1414](1414-a-turn-read-after-the-stop-begins-ends-with-no-event.md).
