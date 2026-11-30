@@ -133,6 +133,14 @@ async def test_a_call_at_00_00_for_a_message_naming_no_midnight_is_refused_once(
     assert kept.ok
 
 
+async def test_the_same_call_made_again_after_the_refusal_runs() -> None:
+    first = ToolCall(id="c1", name=SCHEDULE_TOOL_NAME, arguments=_ONE_TIME)
+    again = ToolCall(id="c2", name=SCHEDULE_TOOL_NAME, arguments=_ONE_TIME)
+    ran, audit = await _loop(_PARCEL, [first, again])
+    assert ran == [_ONE_TIME]
+    assert [record.ok for record in audit.records] == [False, True]
+
+
 async def test_a_retry_with_the_default_time_runs_after_the_refusal() -> None:
     first = ToolCall(id="c1", name=SCHEDULE_TOOL_NAME, arguments=_ONE_TIME)
     again = ToolCall(id="c2", name=SCHEDULE_TOOL_NAME, arguments=_MORNING)

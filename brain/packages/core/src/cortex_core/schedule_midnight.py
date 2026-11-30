@@ -7,10 +7,11 @@ from cortex_core.schedule_verbs import EDIT_SCHEDULED_TOOL_NAME
 from cortex_core.tools import ToolCall
 
 MIDNIGHT_TIME_MSG = (
-    "REFUSED: this call sets the time of day to 00:00 and the person named no midnight, so it was "
-    "not run. A reminder at 00:00 fires while the person is likely asleep. Call again with the "
-    "time of day the person meant, or with the default 09:00 in the schedule zone when they named "
-    "none."
+    "REFUSED: this call sets the time of day to 00:00 and no midnight was found in the person's "
+    "message, so it was not run. If the person asked for midnight or 00:00, in any language, make "
+    "the same call again in your next reply: it is not refused for its time again in this turn. "
+    "If they named another time of day, call with that time, and if they named none, call with "
+    "the default 09:00 in the schedule zone."
 )
 
 _SCHEDULING = frozenset({SCHEDULE_TOOL_NAME, EDIT_SCHEDULED_TOOL_NAME})

@@ -108,7 +108,7 @@ the `slot4` scratch directory of the 2026-11-06 run.
   fewer draws than the baseline, but D1, D4 and D6 fail on the unnamed time, which the refusal
   does not change. The appended time was built on top of it and the two were drawn together.
 
-The refusal as built (`schedule_midnight.py`, the `MIDNIGHT_TIME` member of `DispatchRefusal`):
+The refusal as drawn on these rows (`schedule_midnight.py`, the `MIDNIGHT_TIME` member of `DispatchRefusal`):
 `midnight_unasked` is true for a `schedule_task` or `edit_scheduled` call whose `at_time` is
 `00:00` or `0:00`, or whose `at` ends in a 00:00 time, when `names_midnight` finds none of
 `midnight`, `0:00`, `00:00` (not followed by am or pm), `12 am`, `12:00 am` or `12 a.m.` in the
@@ -117,7 +117,8 @@ call sets the time of day to 00:00 and the person named no midnight, so it was n
 at 00:00 fires while the person is likely asleep. Call again with the time of day the person
 meant, or with the default 09:00 in the schedule zone when they named none." and runs the second,
 so it fails toward storing the reminder; the deep phase reads the turn's refusal from the handoff
-tail (`midnight_refused_calls`).
+tail (`midnight_refused_calls`). Its result text is now the one drawn in
+[the midnight readings in other languages](schedule-midnight-in-other-languages.md).
 
 The refusal's 38 tests, each of nine mutations failing at least one (dropping the `12 am` form,
 dropping the am or pm guard after `00:00`, reading every schedule call as 00:00, not reading

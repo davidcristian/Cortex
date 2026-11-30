@@ -1,9 +1,8 @@
 # A midnight named in another language is refused as no midnight
 
-**Status:** open, actionable
+**Status:** done 2026-11-30
 **Area:** scheduling
 **Origin:** [ADR-0065](../../adr/ADR-0065-wall-clock-schedule-times.md)
-**Verified:** 2026-11-29
 
 `names_midnight` (`schedule_midnight.py`) reads `midnight`, `0:00`, `00:00` and `12 am`, in
 English only, while the other schedule readers the refusals use, `names_repeat` and
@@ -35,3 +34,9 @@ next such call runs. The script is `~/.cache/cortex-run/2026-11-29/a3/midnight_p
 
 - 2026-11-29: filed from the audit of the schedule refusals, from reading `names_midnight` over the
   messages above.
+- 2026-11-30: done. Step 1 on the shipped tree, 16 seeds each late in the evening in the zone:
+  English ended at the next 00:00 in 15 draws, the five other messages in 0 to 3, each of their
+  draws refused once, so the defect held. `MIDNIGHT_TIME_MSG` now says no midnight was found in
+  the message and that the same call made again in the next reply is not refused for its time,
+  and names no sleep; on it the five ended at the next 00:00 in 15 or 16 draws and the day-only
+  rows stored no 00:00 ([readings](../../readings/schedule-midnight-in-other-languages.md)).
