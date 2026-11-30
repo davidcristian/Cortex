@@ -69,7 +69,8 @@ more fix draws than head draws, and the day-only rows of
 [schedule-day-only-times](schedule-day-only-times.md) store an item at 00:00 in no more fix draws
 than head draws. English is not drawn on fix: `names_midnight` reads its midnight, so the changed
 text cannot reach that turn. The day-only rows D1 to D6 ran on seed 149, one draw per row per tree,
-fixed before the draw to keep it inside the slot's time.
+fixed before the draw to keep it inside the slot's time; they were drawn again on 16 seeds
+[below](#the-day-only-rows-on-16-seeds).
 
 | Message | Head hits | Fix hits | Fix stored nothing | Fix refused once |
 | --- | --- | --- | --- | --- |
@@ -84,3 +85,37 @@ misses (French seed 161, `00h00` seed 161, Romanian seed 154) stored 2026-12-01 
 late, as English seed 150 did on head. The day-only rows stored `09:00` in all six draws on each
 tree, none at 00:00; D4 was refused once for 00:00 on both trees and then stored `09:00`. The rule
 holds on all three parts, and the fix's text is the shipped `MIDNIGHT_TIME_MSG`.
+
+## The day-only rows on 16 seeds
+
+**2026-11-30.** The rule, written in the task before the draw: rows D1 to D6 of
+[schedule-day-only-times](schedule-day-only-times.md) on seeds 149 to 164, on the shipped text and
+on the tree with `MIDNIGHT_TIME_MSG` alone set back to the text before it. The shipped text holds
+when it ends with an item at 00:00 in no more draws than the old text and stores nothing in at most
+one more; when fewer than 4 draws on either tree reach the refusal, the rows decide nothing. The
+rig is the one above, with two differences: the brain image was built from the tree that ships the
+text and the cortex trace budget of 512 tokens, so the cortex argv adds `--reasoning-budget 512`
+after `--cache-ram 8192`, and the draw ran in the small hours of 2026-11-30 in the zone. The old
+tree's `schedule_midnight.py` is byte-equal to the file before the change. The seeds ran in blocks
+of four, shipped, old, old, shipped, twice over. Run log `~/.cache/cortex-run/2026-11-30/c8/`, the
+rule in `notes.md`, the scorer `score.py` and its output `logs/score.txt`.
+
+| Tree | Draws | Refused for 00:00 | Item at 00:00 | Nothing stored | Item at `09:00` | Another time |
+| --- | --- | --- | --- | --- | --- | --- |
+| Shipped text | 96 | 7 | 0 | 4 | 88 | 4 |
+| Old text | 96 | 6 | 0 | 4 | 88 | 4 |
+
+- **Refused.** Shipped D2 twice, D4 three times and D5 twice; old the same seeds but D4 seed 149,
+  whose first call on old gave `09:00`. Every refused draw on both trees then called at `09:00` and
+  stored it; no draw called at 00:00 again. Each D5 refusal followed the yearly date check's
+  refusal of `on_month_days` [9].
+- **Nothing stored**, the same four seeds on both trees. D3 seeds 150 and 164 asked for a time. D4
+  seed 151 said the reminder was set with no call and got the no call note. In D4 seed 158 a
+  completion of 574 tokens wrote a trace that ended inside a sentence, as one cut by the budget
+  does, and the reply was a `schedule_task` call written as text with no opener (`call:schedule_task{...}<tool_call|>`), shown with no note
+  ([R-1416](../refinements/tasks/1416-a-trace-cut-by-its-budget-can-end-in-a-call-written-as-reply-text.md)).
+- **Another time**, the same seeds on both trees: `10:00` for D1 seed 157 and D6 seed 158, `08:00`
+  for D3 seeds 162 and 163.
+
+Neither tree stored an item at 00:00, both stored nothing in four draws, and 7 and 6 draws reached
+the refusal, so the shipped text holds on these rows.

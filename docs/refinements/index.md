@@ -87,8 +87,8 @@ never a reading of what the tree does now.
 - **[R-1409](tasks/1409-a-forget-call-refused-as-unrequested-is-repeated-until-the-round-limit.md)** A forget call refused as unrequested is repeated until the round limit (tools-mcp). Its claim was checked against the code on 2026-11-30.
 - **[R-1410](tasks/1410-a-reply-claims-a-calendar-entry-no-tool-made.md)** A reply claims a calendar entry no tool made (scheduling). Its claim was checked against the code on 2026-11-30.
 - **[R-1411](tasks/1411-a-calendar-or-alarm-request-calls-the-forget-tool-on-plain-defaults.md)** A calendar or alarm request calls the forget tool on plain defaults (scheduling). Its claim was checked against the code on 2026-11-30.
-- **[R-1412](tasks/1412-the-midnight-refusals-day-only-rows-were-drawn-on-one-seed-each.md)** The midnight refusal's day-only rows were drawn on one seed each (scheduling). Its claim was checked against the code on 2026-11-30.
 - **[R-1413](tasks/1413-a-call-that-outlives-its-stream-leaves-a-stopping-brain-little-grace.md)** A call that outlives its stream leaves a stopping brain little grace (rpc-transport). Its claim was checked against the code on 2026-11-30.
+- **[R-1416](tasks/1416-a-trace-cut-by-its-budget-can-end-in-a-call-written-as-reply-text.md)** A trace cut by its budget can end in a call written as reply text (inference). Its claim was checked against the code on 2026-11-30.
 
 ### Actionable, once a port changes (1)
 
@@ -444,7 +444,7 @@ never a reading of what the tree does now.
 
 ### inference
 
-14 open of 73.
+15 open of 74.
 
 - [R-458](tasks/458-the-ports-thinking-switch-is-conditional.md) The port's thinking switch works on one request shape and does nothing on another. done 2026-08-27.
 - [R-464](tasks/464-why-a-grammar-restores-the-trace.md) Why a schema restores a trace the same server just suppressed is unknown. done 2026-08-28.
@@ -519,6 +519,7 @@ never a reading of what the tree does now.
 - [R-1329](tasks/1329-the-roster-alternate-hands-back-the-report-less-often-at-its-cards-sampler.md) The roster alternate hands back the report less often at its card's sampler. declined 2026-11-25.
 - [R-1396](tasks/1396-with-reminders-off-the-cortex-is-given-no-date.md) With reminders off, the cortex is given no date. done 2026-11-29.
 - [R-1399](tasks/1399-the-cortex-trace-ran-to-the-context-limit-on-a-reminder-turn.md) The cortex trace ran to the context limit on a reminder turn. done 2026-11-30.
+- [R-1416](tasks/1416-a-trace-cut-by-its-budget-can-end-in-a-call-written-as-reply-text.md) A trace cut by its budget can end in a call written as reply text. open, actionable.
 
 ### inference-model-manager
 
@@ -1007,7 +1008,7 @@ never a reading of what the tree does now.
 
 ### scheduling
 
-11 open of 50.
+10 open of 49.
 
 - [R-225](tasks/225-rust-transport-reminder-methods.md) Rust BrainTransport reminder methods. done 2026-07-14.
 - [R-226](tasks/226-overlay-reminders-on-open.md) The overlay's reminders-on-open surface. done 2026-07-14.
@@ -1058,7 +1059,6 @@ never a reading of what the tree does now.
 - [R-1408](tasks/1408-a-midnight-named-in-another-language-is-refused-as-no-midnight.md) A midnight named in another language is refused as no midnight. done 2026-11-30.
 - [R-1410](tasks/1410-a-reply-claims-a-calendar-entry-no-tool-made.md) A reply claims a calendar entry no tool made. open, actionable.
 - [R-1411](tasks/1411-a-calendar-or-alarm-request-calls-the-forget-tool-on-plain-defaults.md) A calendar or alarm request calls the forget tool on plain defaults. open, actionable.
-- [R-1412](tasks/1412-the-midnight-refusals-day-only-rows-were-drawn-on-one-seed-each.md) The midnight refusal's day-only rows were drawn on one seed each. open, actionable.
 
 ### session-history
 

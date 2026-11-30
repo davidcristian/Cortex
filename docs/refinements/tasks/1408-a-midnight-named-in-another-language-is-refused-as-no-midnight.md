@@ -40,5 +40,9 @@ next such call runs. The script is `~/.cache/cortex-run/2026-11-29/a3/midnight_p
   the message and that the same call made again in the next reply is not refused for its time,
   and names no sleep; on it the five ended at the next 00:00 in 15 or 16 draws and the day-only
   rows stored no 00:00 ([readings](../../readings/schedule-midnight-in-other-languages.md)).
-- 2026-11-30: the day-only part of the rule was drawn on one seed per row; the draw on 16 seeds
-  is [R-1412](1412-the-midnight-refusals-day-only-rows-were-drawn-on-one-seed-each.md).
+- 2026-11-30: the day-only part of the rule, drawn on one seed per row, was drawn again on 16
+  seeds per row on the shipped text and the old one: neither stored an item at 00:00, both stored
+  nothing in four draws, and 7 and 6 draws reached the refusal, so the shipped text holds
+  ([readings](../../readings/schedule-midnight-in-other-languages.md#the-day-only-rows-on-16-seeds)).
+  One reply on both texts was a call written as text, filed as
+  [R-1416](1416-a-trace-cut-by-its-budget-can-end-in-a-call-written-as-reply-text.md).
