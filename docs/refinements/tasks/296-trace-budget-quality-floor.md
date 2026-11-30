@@ -1,14 +1,9 @@
 # What a bounded trace costs a hard answer is unmeasured
 
-**Status:** open, waiting for its trigger
+**Status:** open, actionable
 **Area:** inference-model-manager
 **Origin:** [ADR-0049](../../adr/ADR-0049-thinking-switch-and-trace-budget.md)
-**Verified:** 2026-11-27
-**Trigger:** a `CORTEX_REASONING_BUDGET` or `CORTEX_REASONING_BUDGET_BRAIN` default in
-`docker/docker-compose.gpu.yml` other than `-1`, or `CORTEX_REPLY_TRACE_TOKENS` given a value by
-any compose file, recipe or env file in this tree, or a recorded run in this repo where the cortex
-or the deep tier answers a question wrong at a bounded or zero budget and right at the unbounded
-default.
+**Verified:** 2026-11-30
 
 Opened 2026-08-17 by the trace budget
 ([ADR-0049](../../adr/ADR-0049-thinking-switch-and-trace-budget.md)), which measured the setting in
@@ -27,8 +22,10 @@ deep tier was chosen over faster candidates to answer
 What would close it is a graded comparison rather than a timed one: a set of questions hard enough
 that the shipped model gets some of them wrong, run across unbounded, a few positive budgets and
 zero, scored by something better than reading the replies. That is a corpus and a judge, which is
-why it was not done at the time. The advice recorded with the setting, to start at 512 on a tier a
-user reads and treat anything lower as a trade, is the placeholder until this exists.
+why it was not done at the time. The cortex now ships at 512, a default chosen on rows that
+counted runaway traces and not answers
+([R-1399](1399-the-cortex-trace-ran-to-the-context-limit-on-a-reminder-turn.md)); that default,
+and the advice to treat anything lower as a trade, are the placeholder until this exists.
 
 ## History
 
@@ -93,3 +90,9 @@ user reads and treat anything lower as a trade, is the placeholder until this ex
 - 2026-11-27: checked again and not fired: both budget defaults are still `-1`,
   `CORTEX_REPLY_TRACE_TOKENS` is still a bare key with no value, and the only zero budget runs in
   the readings are subagent probes.
+- 2026-11-30: fired on its first clause and now actionable. `CORTEX_REASONING_BUDGET` defaults to
+  `512` in `docker/docker-compose.gpu.yml`
+  ([R-1399](1399-the-cortex-trace-ran-to-the-context-limit-on-a-reminder-turn.md)), so every
+  stack bounds the cortex trace; the deep default is still `-1` and `CORTEX_REPLY_TRACE_TOKENS` a
+  bare key. No reading grades answers at a bounded budget. The comparison above, run on the cortex
+  pick at unbounded, `512`, lower counts and zero, is what remains.

@@ -68,12 +68,12 @@ how those measurements are taken is [ADR-0050](ADR-0050-live-probe-records.md).
    the two tier flags. No default flips: the deep tier's stop rows were drawn with thinking on. The
    runbook documents the cap and a bounded trace as a pair, since a cap with the trace unbounded is
    no answer. The turn gains no warning like the drain's, the overlay already showing the trace.
-7. **The cortex and deep tiers each take a server budget.** `CORTEX_REASONING_BUDGET` and
-   `CORTEX_REASONING_BUDGET_BRAIN` reach `ModelHostConfig` and render as `--reasoning-budget N` on
-   that tier's argv. `-1`, llama.cpp's word for unrestricted, is the default and emits no flag; `0`
-   is a real setting and reaches the argv. Two settings, because the cortex replies while somebody
-   watches and the deep tier's stop rows were drawn with no budget on its trace. The runbook's
-   advice is to start at 512 on a tier a user reads.
+7. **The cortex and deep tiers each take a server budget: 512 on the cortex, none on the deep tier.**
+   `CORTEX_REASONING_BUDGET` and `CORTEX_REASONING_BUDGET_BRAIN` reach `ModelHostConfig` and render
+   as `--reasoning-budget N` on that tier's argv; `-1`, llama.cpp's word for unrestricted, emits no
+   flag, and `0` reaches the argv. Unbounded, 3 of 32 cortex reminder turns ran the trace to the
+   length limit with no reply, and at 512 none did ([readings](../readings/refused-repeat-rounds.md#the-runaway-trace-with-and-without-the-date));
+   the deep tier's stop rows were drawn with no budget on its trace.
 8. **Every subagent server sets both the template switch and the sampler zero**:
    `--chat-template-kwargs '{"enable_thinking": false}'` and `--reasoning-budget 0`, in both
    subagent compose files and in the model host's `_SUBAGENT_TAIL`, enforced as one requirement by
@@ -233,7 +233,7 @@ how those measurements are taken is [ADR-0050](ADR-0050-live-probe-records.md).
 - **Filtering a trace in the adapter to make the port look truthful**: forbidden by decision 4.
 - **A constant or `build_info` comparison as the probe's test**: the tags float under the stack.
 - **A per-family flag set on subagent servers**: measured worse on both families.
-- **A constructor rule refusing a cap without a count, or a default bounding the cortex trace**: the
+- **A constructor rule refusing a cap without a count, or a default zero on the cortex trace**: the
   first rejects one safe caller and one person's setting, the second blanks the thinking status.
 - **A second reply count for the deep tier**: a setting for a case no deployment has reached; the
   tier flags already express the split.

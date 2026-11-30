@@ -4,31 +4,30 @@
 **Area:** inference
 **Origin:** [ADR-0060](../../adr/ADR-0060-injection-rows-follow-the-tier.md)
 **Trigger:** a deployment that starts the cortex or the deep tier with `CORTEX_REASONING_BUDGET` or
-`CORTEX_REASONING_BUDGET_BRAIN` at anything other than `-1` and wants the injection harness to draw
-that tier's rows as it runs them. Read it with
-`grep -n 'CORTEX_REASONING_BUDGET' docker/docker-compose.gpu.yml`, which names both variables and
-defaults both to `-1` today, and confirm what a tier's flag tail then has with
-`ModelHostConfig(...).tiers()`.
-**Verified:** 2026-11-29
+`CORTEX_REASONING_BUDGET_BRAIN` at `0` and wants the injection harness to draw that tier's rows as
+it runs them. Read it with `grep -n 'CORTEX_REASONING_BUDGET' docker/docker-compose.gpu.yml`, which
+names both variables and defaults the cortex to `512` and the deep tier to `-1` today, and confirm
+what a tier's flag tail then has with `ModelHostConfig(...).tiers()`.
+**Verified:** 2026-11-30
 
 `Model.thinking` in
 [test_injection_defense_live.py](../../../brain/packages/inference/tests/test_injection_defense_live.py)
 is `tier != SUBAGENT_TIER`: the subagent tier is the thinking-off tier because ADR-0010 made it one,
-and the cortex and deep tiers think because they ship with the unbounded budget. That reads the
+and the cortex and deep tiers think because neither ships a budget of zero. That reads the
 tier's name. The same `ModelHostConfig` the harness reads the head off answers the question
 structurally, in whether the tier's `extra` ends its trace at zero, and the harness does not read it
 there.
 
-Measured 2026-09-08 and read again 2026-10-03: the two readings still agree everywhere the stack
-runs. Both variables default to `-1` in `docker/docker-compose.gpu.yml`, and
-`_UNRESTRICTED_REASONING` in `brain/packages/model_manager/src/cortex_model_manager/config.py` emits
-no flag at that value. Since 2026-09-13 every tail also has the tier's host-RAM prompt cache, so the
-tails read:
+Measured 2026-09-08 and read again 2026-11-30: the two readings still agree everywhere the stack
+runs. In `docker/docker-compose.gpu.yml` the cortex budget defaults to `512` and the deep one to
+`-1`, at which `_UNRESTRICTED_REASONING` in
+`brain/packages/model_manager/src/cortex_model_manager/config.py` emits no flag. Every tail also
+has the tier's host-RAM prompt cache, and the deep tail its `q8_0` cache type flags, so the tails read:
 
 | tier | `extra` at the shipped default | `extra` with both budgets at zero |
 | --- | --- | --- |
-| cortex | `('--cache-ram', '8192')` | `('--cache-ram', '8192', '--reasoning-budget', '0')` |
-| brain | `('--cache-ram', '0')` | `('--cache-ram', '0', '--reasoning-budget', '0')` |
+| cortex | `('--cache-ram', '8192', '--reasoning-budget', '512')` | `('--cache-ram', '8192', '--reasoning-budget', '0')` |
+| brain | `('--cache-ram', '0')`, then the cache type flags | `('--cache-ram', '0', '--reasoning-budget', '0')`, then the same |
 | subagent-gpu | the reasoning-off pair, then `('--cache-ram', '0')` | the same |
 
 `Model.thinking` reads `True` for the first two rows of either column, so the two readings differ
@@ -105,3 +104,10 @@ no constant.
   `docker-compose.gpu.yml`;
   [R-1399](1399-the-cortex-trace-ran-to-the-context-limit-on-a-reminder-turn.md), actionable, sets
   the cortex default to 512, which fires this trigger once it is built.
+- 2026-11-30: fired in its old form and restated. The cortex default is now `512`
+  ([R-1399](1399-the-cortex-trace-ran-to-the-context-limit-on-a-reminder-turn.md)), and the
+  harness keeps a thinking tier's whole tail, so it now draws the cortex rows with
+  `--reasoning-budget 512`, as the stack runs them. A count above zero still thinks, so
+  `Model.thinking` (now at line 110) and the structural reading agree on every shipped tail;
+  they differ only at zero, which the trigger now names. `ModelHostConfig().tiers()` produced the
+  table above.

@@ -42,6 +42,9 @@ DEFAULT_BRAIN_KV_CACHE_TYPE: KvCacheType = "q8_0"
 DEFAULT_SUBAGENT_CTX_SIZE = 8192
 DEFAULT_SUBAGENT_GPU_PARALLEL = 1
 DEFAULT_SUBAGENT_GPU_SERVERS = 2
+# The cortex trace's bound: unbounded, 3 of 32 reminder turns ran to the length limit with no
+# reply, and at 512 none did (docs/readings/refused-repeat-rounds.md).
+DEFAULT_CORTEX_REASONING_BUDGET = 512
 
 # How many tokens a tier's drafter predicts at a time. The cortex and subagent values are the
 # fastest at each tier's default context (docs/readings/tier-drafters.md); the deep tier's is
@@ -135,11 +138,10 @@ class ModelHostConfig(BaseSettings):
     cortex_kv_cache_type: KvCacheType = Field(
         default=ENGINE_KV_CACHE_TYPE, validation_alias="CORTEX_KV_CACHE_TYPE"
     )
-    # How many tokens this tier may spend on its reasoning trace before the engine ends the
-    # trace and starts the reply. Measured on the cortex pick: unrestricted spends 2323 to 2996
-    # characters and 10.1 to 12.6 s, 512 spends 2003 and 8.4 s, 128 spends 483 to 536 and 1.7 s.
+    # The tokens this tier may spend on its trace before the engine ends it. On the cortex pick
+    # unrestricted spends 2323 to 2996 characters, 512 spends 2003, 128 spends 483 to 536.
     cortex_reasoning_budget: int = Field(
-        default=_UNRESTRICTED_REASONING,
+        default=DEFAULT_CORTEX_REASONING_BUDGET,
         ge=_UNRESTRICTED_REASONING,
         validation_alias="CORTEX_REASONING_BUDGET",
     )

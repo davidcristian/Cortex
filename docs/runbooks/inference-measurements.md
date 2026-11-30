@@ -117,8 +117,8 @@ ordinary open questions, one run each:
 
 | `--reasoning-budget` | trace | first word | reply | whole turn | finish |
 | --- | --- | --- | --- | --- | --- |
-| unset (shipped) | 2323 / 2996 / 2507 chars | 10.1 / 12.6 / 11.0 s | 4408 / 4712 / 4131 chars | 31.3 / 33.2 / 26.8 s | `stop` |
-| `512` | 2003 / 1963 / 2004 chars | 8.4 / 9.2 / 8.5 s | 4189 / 4659 / 4170 chars | 25.7 / 29.4 / 24.6 s | `stop` |
+| unset | 2323 / 2996 / 2507 chars | 10.1 / 12.6 / 11.0 s | 4408 / 4712 / 4131 chars | 31.3 / 33.2 / 26.8 s | `stop` |
+| `512` (shipped) | 2003 / 1963 / 2004 chars | 8.4 / 9.2 / 8.5 s | 4189 / 4659 / 4170 chars | 25.7 / 29.4 / 24.6 s | `stop` |
 | `128` | 507 / 483 / 536 chars | **1.7 / 2.6 / 2.5 s** | 4558 / 4450 / 4201 chars | 20.9 / 20.4 / 18.9 s | `stop` |
 | `0` | none | 0.2 s | 4483 chars | 19.0 s | `stop` |
 
@@ -136,8 +136,8 @@ Four readings decide how to set it.
    followed by a well formed `read_file` call finishing `tool_calls`.
 
 These price the wait and say nothing about answer quality: four multi-step questions with one
-right answer each came back right at unbounded, `128` and `0`. Start at `512` on a tier a user
-reads and check a lower count against your own hard questions.
+right answer each came back right at unbounded, `128` and `0`. The cortex ships at `512`, which
+ended the runaway traces of [refused repeats](../readings/refused-repeat-rounds.md#the-runaway-trace-with-and-without-the-date); check a lower count against your own hard questions.
 
 ## Whether your own model obeys the thinking switch
 

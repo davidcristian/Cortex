@@ -195,21 +195,19 @@ MODELHOST_COUPLINGS: tuple[Constant, ...] = (
         ),
     ),
     Constant(
-        label="the unbounded reasoning budget both tiers ship with",
+        label="the unbounded reasoning budget the deep tier ships with",
         why=(
-            "llama.cpp's own word for a trace nobody bounds is the default for the cortex and "
-            "for the deep tier, and the override writes it again for each while the runbook and "
-            "the module contract state it as the answer that emits no flag, so a deployment "
-            "given a budget in the config alone would still start both tiers unbounded "
-            "(ADR-0030, and the thinking-budget measurements in the GPU runbook)"
+            "llama.cpp's own word for a trace nobody bounds is the deep tier's default, and the "
+            "override writes it again while the runbook and the module contract state it as the "
+            "answer that emits no flag, so a deployment given a budget in the config alone would "
+            "still start the deep tier unbounded (ADR-0030, and the GPU runbook's measurements)"
         ),
         sites=(Site(MODELHOST_CONFIG, "_UNRESTRICTED_REASONING"),),
         mentions=(
-            Mention(GPU_COMPOSE, "${CORTEX_REASONING_BUDGET:-{value}}"),
             Mention(GPU_COMPOSE, "${CORTEX_REASONING_BUDGET_BRAIN:-{value}}"),
-            Mention(GPU_RUNBOOK, "`{value}` (the default) emits no flag"),
-            Mention(GPU_RUNBOOK, "| `{value}` |", occurrences=2),
-            Mention(MODEL_MANAGER_DOC, "`{value}`, the default, is the engine's own word"),
+            Mention(GPU_RUNBOOK, "`{value}` (its default) emits no flag"),
+            Mention(GPU_RUNBOOK, "| `{value}` |"),
+            Mention(MODEL_MANAGER_DOC, "`{value}`, the deep tier's default, is the engine's own"),
         ),
     ),
     Constant(

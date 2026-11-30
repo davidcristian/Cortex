@@ -116,14 +116,14 @@ compares the two, so retune both or neither. `RosterError` is a boot-time miscon
   conditioned on the projector, so a text-only tier does not pay the micro-batch's VRAM. Costs and
   how to lower them are in [docs/runbooks/llamacpp-gpu.md](../runbooks/llamacpp-gpu.md).
 - `CORTEX_REASONING_BUDGET`, and `CORTEX_REASONING_BUDGET_BRAIN` for the deep tier, adds llama.cpp's
-  `--reasoning-budget N`, which sets how long a thought may be rather than whether one happens.
-  `-1`, the default, is the engine's own word for unrestricted and emits **no flag at all**; `0` is
-  a real setting (thinking ends at once) and does reach the argv, which is why the sentinel cannot
-  be the falsy value the image budget uses. It lives in `_UNRESTRICTED_REASONING`, which
-  `scripts/crosscheck.py` reads under its underscore, and it is per tier because llama.cpp accepts
-  it per server only, measured. The GPU-placed subagent tier has no setting of its own but does get
-  the flag, at a fixed `0` inside `_REASONING_OFF` beside the template argument, which alone was
-  measured not to stop the trace under a `response_format` (ADR-0049).
+  `--reasoning-budget N`, which sets how long a thought may be rather than whether one happens. The
+  cortex default is `512`, at which no reminder turn ran its trace to the length limit ([readings](../readings/refused-repeat-rounds.md#the-runaway-trace-with-and-without-the-date)).
+  `-1`, the deep tier's default, is the engine's own word for unrestricted and emits **no flag at
+  all**; `0` is a real setting (thinking ends at once) and does reach the argv, so the sentinel
+  `_UNRESTRICTED_REASONING`, which `scripts/crosscheck.py` reads under its underscore, is not falsy.
+  It is per tier because llama.cpp accepts it per server only, measured. The GPU-placed subagent
+  tier has no setting of its own but does get the flag, at a fixed `0` inside `_REASONING_OFF` beside
+  the template argument, which alone was measured not to stop the trace under a `response_format` (ADR-0049).
 - `--cache-ram` is set per tier and is not a deployment setting. It sizes the prompt cache the
   engine keeps in host RAM for a conversation whose slot has been taken; because the tiers' weights
   are mmapped in the same cgroup, a cache that grows reclaims the GGUF a server reads from. Each

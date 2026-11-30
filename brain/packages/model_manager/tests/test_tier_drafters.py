@@ -54,7 +54,13 @@ def _argv(model: str, monkeypatch: pytest.MonkeyPatch, **settings: str) -> tuple
 
 def test_the_stock_cortex_ends_with_the_drafter_beside_its_file() -> None:
     argv = ModelHostConfig().roster()["cortex"].argv
-    assert argv[-8:] == ("--cache-ram", "8192", *_drafting(_12B_DRAFTER))
+    assert argv[-10:] == (
+        "--cache-ram",
+        "8192",
+        "--reasoning-budget",
+        "512",
+        *_drafting(_12B_DRAFTER),
+    )
     assert DRAFTERS[DEFAULT_CORTEX_FILE] == _12B_DRAFTER
 
 
@@ -62,7 +68,7 @@ def test_an_empty_cortex_drafter_setting_starts_the_tier_without_one(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     argv = _argv("cortex", monkeypatch, CORTEX_MODEL_FILE_CORTEX_DRAFT="")
-    assert argv[-2:] == ("--cache-ram", "8192")
+    assert argv[-4:] == ("--cache-ram", "8192", "--reasoning-budget", "512")
     assert "--spec-type" not in argv
 
 

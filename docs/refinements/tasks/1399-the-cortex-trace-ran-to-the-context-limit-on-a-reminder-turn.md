@@ -1,9 +1,8 @@
 # The cortex trace ran to the context limit on a reminder turn
 
-**Status:** open, actionable
+**Status:** done 2026-11-30
 **Area:** inference
 **Origin:** [ADR-0049](../../adr/ADR-0049-thinking-switch-and-trace-budget.md)
-**Verified:** 2026-11-29
 
 On plain compose defaults the cortex has no server budget on its trace
 (`CORTEX_REASONING_BUDGET` is `-1`). On 2026-11-29 the reminder messages `Rappelle-moi demain à
@@ -49,3 +48,12 @@ length limit with no reply text and no flow losing its answer.
 - 2026-11-29: filed from R-1397
   ([task](1397-a-call-refused-as-already-run-is-repeated-until-the-round-limit.md)), whose
   draws showed it. The paired draw and the budget draw followed the same night.
+- 2026-11-30: done. The budget draw met the rule this file held before it, so the cortex default
+  is `512` in `docker/docker-compose.gpu.yml`, `DEFAULT_CORTEX_REASONING_BUDGET`, the GPU runbook,
+  decision 7 of [ADR-0049](../../adr/ADR-0049-thinking-switch-and-trace-budget.md) and the model
+  manager doc, with a constant registry entry of its own; the deep tier stays at `-1`. That draw
+  ran on the tree before the reminders off sentence, after which no unbounded reminder turn of 128
+  reached the length limit, so the bound now covers the runaway on turns that sentence does not
+  reach. [R-296](296-trace-budget-quality-floor.md) fired and is actionable;
+  [R-558](558-thinking-follows-the-tiers-name-and-not-its-shipped-budget.md) fired and now waits
+  on a zero budget.

@@ -1,4 +1,4 @@
-"""The coupling around the per-request trace setting: the wire name the brain sends llama.cpp."""
+"""The couplings around the trace budget: its wire name and the cortex tier's default."""
 
 from couplings import Constant, Mention, Site
 
@@ -10,6 +10,9 @@ GPU_RUNBOOK = "docs/runbooks/llamacpp-gpu.md"
 SUBAGENTS_RUNBOOK = "docs/runbooks/subagents-cpu.md"
 INFERENCE_DOC = "docs/modules/brain-inference.md"
 ORCHESTRATOR_DOC = "docs/modules/brain-orchestrator-config.md"
+MODELHOST_CONFIG = "brain/packages/model_manager/src/cortex_model_manager/config.py"
+GPU_COMPOSE = "docker/docker-compose.gpu.yml"
+MODEL_MANAGER_DOC = "docs/modules/brain-model-manager.md"
 
 TRACE_COUPLINGS: tuple[Constant, ...] = (
     Constant(
@@ -34,6 +37,23 @@ TRACE_COUPLINGS: tuple[Constant, ...] = (
             Mention(TRACE_PROBE, "A build that parses ``{value}``"),
             Mention(BACKEND, "does not parse ``{value}`` drops"),
             Mention(INFERENCE_CONFIG, "as llama.cpp's ``{value}``."),
+        ),
+    ),
+    Constant(
+        label="the cortex tier's default trace budget",
+        why=(
+            "the model host starts the cortex with this budget unless a deployment names another, "
+            "and the override writes it again while the runbook and the module contract state it "
+            "as the default, so a bound changed in the config alone would leave every stack on "
+            "the old one (ADR-0049)"
+        ),
+        sites=(Site(MODELHOST_CONFIG, "DEFAULT_CORTEX_REASONING_BUDGET"),),
+        mentions=(
+            Mention(GPU_COMPOSE, "${CORTEX_REASONING_BUDGET:-{value}}"),
+            Mention(GPU_COMPOSE, "{value} is the cortex default"),
+            Mention(GPU_RUNBOOK, "| `{value}` |"),
+            Mention(GPU_RUNBOOK, "and at `{value}` none did"),
+            Mention(MODEL_MANAGER_DOC, "cortex default is `{value}`"),
         ),
     ),
 )

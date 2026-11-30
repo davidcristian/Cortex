@@ -21,6 +21,7 @@ _DRAFT_FLAG = "--model-draft"
 _CORTEX_DRAFT = "CORTEX_MODEL_FILE_CORTEX_DRAFT"
 _DEEP_CACHE = ("--cache-type-k", "q8_0", "--cache-type-v", "q8_0")
 _DEEP_DRAFT_CACHE = ("--cache-type-k-draft", "q8_0", "--cache-type-v-draft", "q8_0")
+_STOCK_BUDGET = ("--reasoning-budget", "512")
 
 
 @pytest.fixture(autouse=True)
@@ -110,7 +111,7 @@ def test_the_stock_deployment_hosts_the_cortex_and_nothing_it_has_no_artifact_fo
         _tier(
             model_path=f"/models/{_CORTEX_GGUF}",
             ctx_size=16384,
-            extra=("--cache-ram", "8192"),
+            extra=("--cache-ram", "8192", *_STOCK_BUDGET),
         ),
     )
 
@@ -252,7 +253,7 @@ def test_the_models_root_is_joined_without_doubling_a_separator(
 def test_naming_a_projector_gives_the_cortex_tier_eyes(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CORTEX_MODEL_FILE_CORTEX_MMPROJ", "google/gemma-4-12B/mmproj.gguf")
     argv = ModelHostConfig().roster()["cortex"].argv
-    assert argv[-6:-4] == ("--mmproj", "/models/google/gemma-4-12B/mmproj.gguf")
+    assert argv[-8:-6] == ("--mmproj", "/models/google/gemma-4-12B/mmproj.gguf")
 
 
 def test_a_deployment_that_names_no_projector_stays_text_only(
@@ -277,7 +278,7 @@ def test_a_raised_image_budget_raises_the_micro_batch_with_it(
     monkeypatch.setenv("CORTEX_MODEL_FILE_CORTEX_MMPROJ", "mmproj.gguf")
     monkeypatch.setenv("CORTEX_IMAGE_MAX_TOKENS", "1024")
     argv = ModelHostConfig().roster()["cortex"].argv
-    assert argv[-4:] == ("--image-max-tokens", "1024", "--ubatch-size", "1024")
+    assert argv[-6:-2] == ("--image-max-tokens", "1024", "--ubatch-size", "1024")
 
 
 def test_a_budget_under_the_engine_default_leaves_the_micro_batch_alone(
@@ -286,7 +287,7 @@ def test_a_budget_under_the_engine_default_leaves_the_micro_batch_alone(
     monkeypatch.setenv("CORTEX_MODEL_FILE_CORTEX_MMPROJ", "mmproj.gguf")
     monkeypatch.setenv("CORTEX_IMAGE_MAX_TOKENS", "128")
     argv = ModelHostConfig().roster()["cortex"].argv
-    assert argv[-4:] == ("--image-max-tokens", "128", "--ubatch-size", "512")
+    assert argv[-6:-2] == ("--image-max-tokens", "128", "--ubatch-size", "512")
 
 
 def test_the_shipped_default_buys_the_measured_resolution_back(
@@ -295,7 +296,7 @@ def test_the_shipped_default_buys_the_measured_resolution_back(
     monkeypatch.setenv("CORTEX_MODEL_FILE_CORTEX_MMPROJ", "mmproj.gguf")
     monkeypatch.delenv("CORTEX_IMAGE_MAX_TOKENS", raising=False)
     argv = ModelHostConfig().roster()["cortex"].argv
-    assert argv[-4:] == ("--image-max-tokens", "1024", "--ubatch-size", "1024")
+    assert argv[-6:-2] == ("--image-max-tokens", "1024", "--ubatch-size", "1024")
 
 
 def test_a_deployment_can_still_hand_the_budget_back_to_the_model(
@@ -306,7 +307,7 @@ def test_a_deployment_can_still_hand_the_budget_back_to_the_model(
     argv = ModelHostConfig().roster()["cortex"].argv
     assert "--image-max-tokens" not in argv
     assert "--ubatch-size" not in argv
-    assert argv[-2:] == ("--mmproj", "/models/mmproj.gguf")
+    assert argv[-4:] == ("--mmproj", "/models/mmproj.gguf", *_STOCK_BUDGET)
 
 
 def test_an_image_budget_without_a_projector_costs_nothing(
@@ -334,8 +335,19 @@ def test_a_thinking_budget_reaches_the_cortex_tier_as_the_engines_own_flag(
 
 
 def test_an_unbudgeted_tier_names_no_flag_at_all(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("CORTEX_REASONING_BUDGET", raising=False)
+    monkeypatch.setenv("CORTEX_REASONING_BUDGET", "-1")
     assert "--reasoning-budget" not in ModelHostConfig().roster()["cortex"].argv
+
+
+def test_the_cortex_bounds_its_trace_by_default_and_the_deep_tier_does_not(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("CORTEX_MODEL_FILE_BRAIN", "deep/brain.gguf")
+    for name in ("CORTEX_REASONING_BUDGET", "CORTEX_REASONING_BUDGET_BRAIN"):
+        monkeypatch.delenv(name, raising=False)
+    roster = ModelHostConfig().roster()
+    assert roster["cortex"].argv[-2:] == _STOCK_BUDGET
+    assert "--reasoning-budget" not in roster["brain"].argv
 
 
 def test_a_zero_budget_is_a_setting_rather_than_an_absent_one(
@@ -351,7 +363,7 @@ def test_the_deep_tier_has_its_own_budget(monkeypatch: pytest.MonkeyPatch) -> No
     monkeypatch.delenv("CORTEX_REASONING_BUDGET", raising=False)
     roster = ModelHostConfig().roster()
     assert roster["brain"].argv[-6:] == ("--reasoning-budget", "1024", *_DEEP_CACHE)
-    assert "--reasoning-budget" not in roster["cortex"].argv
+    assert roster["cortex"].argv[-2:] == _STOCK_BUDGET
 
 
 def test_a_budgeted_seeing_cortex_keeps_both_tails(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -393,7 +405,7 @@ def test_every_tier_states_the_prompt_cache_it_was_measured_at(
     roster = ModelHostConfig().roster()
     assert roster["subagent-gpu"].argv[-2:] == ("--cache-ram", "0")
     assert roster["brain"].argv[-6:] == ("--cache-ram", "0", *_DEEP_CACHE)
-    assert roster["cortex"].argv[-2:] == ("--cache-ram", "8192")
+    assert roster["cortex"].argv[-4:] == ("--cache-ram", "8192", *_STOCK_BUDGET)
 
 
 def test_a_budget_below_the_engines_own_default_is_refused(

@@ -62,9 +62,9 @@ services:
       CORTEX_NGL: "${CORTEX_NGL:-99}"
       CORTEX_CTX_SIZE: "${CORTEX_CTX_SIZE:-16384}"
       # How many tokens a tier may spend thinking before the engine closes the thought and makes
-      # it answer. -1, the default, emits no flag and leaves the trace unbounded; 0 stops thinking
-      # at once; a positive number allows that many. Measured: docs/runbooks/llamacpp-gpu.md.
-      CORTEX_REASONING_BUDGET: "${CORTEX_REASONING_BUDGET:--1}"
+      # it answer. 512 is the cortex default; -1 emits no flag and leaves the trace unbounded; 0
+      # stops thinking at once. Measured: docs/runbooks/llamacpp-gpu.md.
+      CORTEX_REASONING_BUDGET: "${CORTEX_REASONING_BUDGET:-512}"
       # The cortex tier's multi-token-prediction drafter, a path under the models mount, and how
       # many tokens it predicts at a time. Unset, the tier takes the drafter the mount holds
       # beside the cortex file, which the default file has; set empty, it starts without one.

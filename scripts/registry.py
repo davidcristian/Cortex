@@ -20,7 +20,8 @@ the order faults are reported in.
 - `modelhostcouplings` ties the model-host sidecar's tier settings to the override that ships them.
 - `tracecouplings` ties the wire name the brain sends a per-request trace budget under to the
   command an operator asks the same question with, and to every document and comment that writes
-  the name again.
+  the name again, and the cortex tier's default trace budget to the override and documents that
+  state it.
 - `imagecouplings` ties the two llama.cpp images this repo starts servers from to the test setups
   that name one, which is the pair the check over the recorded image rows does not reach.
 - `emailcouplings` ties the email sidecar's shipped answers to the override that writes them again,
