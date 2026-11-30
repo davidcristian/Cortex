@@ -23,11 +23,14 @@ that, and nobody has drawn how long the restore takes on this path.
 
 ## What to do
 
-1. Write the rule first, then stop the brain with `docker compose stop brain` on plain defaults in
-   three cases: a turn in flight on the cortex, a turn in the middle of a handoff (the driver in
-   `~/.cache/cortex-run/2026-11-18/slot11/`), and a `Converse` client that stops reading. Read the
-   exit code and the time from signal 15 to exit from `docker events`. The margin holds when every
-   case exits 0 with no signal 9.
+1. Write the rule first, then stop the brain with `docker compose stop brain` in three cases: a
+   turn in flight on the cortex, on plain defaults; a turn in the middle of a handoff (the driver
+   in `~/.cache/cortex-run/2026-11-18/slot11/`), on defaults plus escalation and the deep tier's
+   file, which plain defaults lack; and a `Converse` client that stops reading, on plain defaults.
+   Read the exit code and the time from signal 15 to exit from `docker events`. The margin holds
+   when every case exits 0 with no signal 9. The first case is drawn. A client that asked only for
+   a small receive window did not hold its call, so the third needs one whose bytes stop on the
+   wire, such as a TCP relay between the client and the brain that stops reading from the brain.
 2. If one gets signal 9, either bound the call wait by the time left before the compose grace or
    raise `stop_grace_period` with its comment, whichever the draw shows costs less.
 
@@ -35,3 +38,7 @@ that, and nobody has drawn how long the restore takes on this path.
 
 - 2026-11-30: filed from the audit of the stop that ends every stream before the server stops
   ([R-1385](1385-the-drain-test-failed-once-in-the-full-brain-suite.md)).
+- 2026-11-30: step 1 drawn in part on plain defaults: a turn in flight on the cortex exited 0
+  4.66 s after signal 15 with no signal 9; a client asking for a 1 KiB receive window that never
+  read did not hold its call, so that case decides nothing; the handoff case was not drawn
+  ([readings](../../readings/store-and-process-restarts.md#a-turn-in-flight-when-the-brain-stops)).

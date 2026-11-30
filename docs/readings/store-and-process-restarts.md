@@ -113,6 +113,14 @@ of a 900-word essay showed, and `docker events` gave the signal times.
   0 0.8 s after that, with no signal 9. The overlay kept the text that had arrived, ending mid-word, and under it
   a red bubble reading `brain_stopping: the brain is shutting down, so this reply was cut short; ask
   again once it is back`; the log followed it to the end. The store held the question alone.
+- **2026-11-30**, plain compose defaults on project `cortexn35`, with the stop that ends every
+  stream before the server stops. `docker compose stop brain` was sent 3 s after an 800-word story
+  was asked, while its trace streamed. The brain logged `ending a turn because the brain is
+  stopping`, the client got `brain_stopping` 6.02 s after it sent, and the brain exited with 0
+  4.66 s after signal 15, with no signal 9. A client that asked for a 1 KiB receive window
+  (`grpc.http2.lookahead_bytes`, BDP probe off) and never read did not hold its call: the brain
+  exited with 0 0.38 s after signal 15, so that case decides nothing. Run log
+  `~/.cache/cortex-run/2026-11-30/c8/stop/`.
 
 ## Following a reply cut by a restart
 
