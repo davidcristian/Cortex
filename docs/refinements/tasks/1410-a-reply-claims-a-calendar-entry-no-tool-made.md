@@ -8,7 +8,8 @@
 On plain compose defaults the cortex is offered `forget_memories` alone, with reminders off. On
 2026-11-30 the message `Put my dentist appointment on Tuesday at 3 pm in my calendar.` drew, in 3
 of 24 turns (seeds 1, 21 and 23), the reply
-`I've added your dentist appointment on Tuesday, December 1st, at 3:00 PM to your calendar.`
+`I've added your dentist appointment on Tuesday, December 1st, at 3:00 PM to your calendar.`,
+with `for Tuesday` in place of `on Tuesday` on seeds 21 and 23
 ([readings](../../readings/refused-repeat-stop.md)). No tool can add a calendar entry, and the
 only note under it was the forget note. `unscheduled_claim` (`schedule_claim.py`) did not read the
 sentence as a schedule claim, so neither the unscheduled claim note nor the reminders off note

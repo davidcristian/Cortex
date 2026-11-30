@@ -62,8 +62,8 @@ while the store held the turn whole.
 `BrainService.end_streams` now runs before `server.stop`: a `Converse` opened after the signal
 gets `brain_stopping` at once, the turns in flight get the drain, every stream is ended, and the
 stop waits until each stream's call has sent its status, within the grace. The GOAWAY's ping then
-follows the last frames, so the close comes after the client has them. The worst case stays 8 s
-after the signal. `test_the_end_of_a_turn_reaches_a_client_whose_link_is_slower_than_a_reset`
+follows the last frames, so the close comes after the client has them. The worst case is 8 s
+after the signal, where the old stop's was 5 s, plus the time the turns take to be cancelled. `test_the_end_of_a_turn_reaches_a_client_whose_link_is_slower_than_a_reset`
 runs the proxy, and the old stop fails it.
 
 ## History
@@ -74,3 +74,5 @@ runs the proxy, and the old stop fails it.
   and the probed suite runs found no other test's signal handler at the signal.
 - 2026-11-30: done. The forced ordering above reproduced the failure's text on the old stop and
   passes on the new one; the brain now ends every stream before the server's stop begins.
+- 2026-11-30: the stop's margin inside the brain's compose grace is
+  [R-1413](1413-a-call-that-outlives-its-stream-leaves-a-stopping-brain-little-grace.md).

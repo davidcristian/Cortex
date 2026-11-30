@@ -1,0 +1,37 @@
+# A call that outlives its stream leaves a stopping brain little grace
+
+**Status:** open, actionable
+**Area:** rpc-transport
+**Origin:** [brain orchestrator](../../modules/brain-orchestrator.md)
+**Verified:** 2026-11-30
+
+`_stop` (`server.py`) waits up to `drain_s` (3 s) for the turns in flight, then `end_turns()`
+cancels the rest and waits for each cancel, then waits up to `_SHUTDOWN_GRACE_SECONDS` (5 s) for
+every `Converse` call to send its status, and only then calls `server.stop` with what is left of
+the 8 s. The brain's `stop_grace_period` in `docker/docker-compose.yml` is 10 s, and the teardown
+after `serve` returns (the closers in `run_from_env`, `wiring.py`) took 0.8 s on 2026-10-10
+([readings](../../readings/store-and-process-restarts.md#a-turn-in-flight-when-the-brain-stops)).
+
+The new stop costs margin only when a call does not end once its stream has, such as a call
+whose client stops reading. The wait then takes the whole 5 s, so the brain exits 8 s after the
+signal plus the time the cancel of the turns takes plus the teardown, which leaves that cancel
+about 1.2 s. The old stop cancelled every call 5 s after the signal and left it about 6 s, and so
+does the new one when every call ends with its stream. A cancel that waits, such as a turn stopped
+in the middle of a handoff waiting for the restore
+([R-024](024-disconnect-mid-handoff-teardown.md)), gets signal 9 on either stop once it passes
+that, and nobody has drawn how long the restore takes on this path.
+
+## What to do
+
+1. Write the rule first, then stop the brain with `docker compose stop brain` on plain defaults in
+   three cases: a turn in flight on the cortex, a turn in the middle of a handoff (the driver in
+   `~/.cache/cortex-run/2026-11-18/slot11/`), and a `Converse` client that stops reading. Read the
+   exit code and the time from signal 15 to exit from `docker events`. The margin holds when every
+   case exits 0 with no signal 9.
+2. If one gets signal 9, either bound the call wait by the time left before the compose grace or
+   raise `stop_grace_period` with its comment, whichever the draw shows costs less.
+
+## History
+
+- 2026-11-30: filed from the audit of the stop that ends every stream before the server stops
+  ([R-1385](1385-the-drain-test-failed-once-in-the-full-brain-suite.md)).
