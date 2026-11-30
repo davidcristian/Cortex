@@ -98,3 +98,8 @@ subagents-cpu and injection-probes runbooks, and the brain-inference-live module
   under an empty client config and removed after, starts `llama-server` with the pair under
   `--network none`, prints the deprecation warning and fails first on the missing model file, and
   its `--help` still lists `--chat-template-kwargs`, `--reasoning` and `--reasoning-budget`.
+- 2026-11-30: the tree half checked again and not fired. That day the cortex tier's default trace
+  budget became 512 (`cortex_reasoning_budget` in `cortex_model_manager/config.py` and
+  `CORTEX_REASONING_BUDGET` in `docker/docker-compose.gpu.yml`), while the subagent pair is
+  unchanged in `_SUBAGENT_TAIL`, both subagent compose files and `scripts/subagentflags.py`. No
+  image was read in this screen, so the reading of 2026-11-27 is still the latest one.

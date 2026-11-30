@@ -4,7 +4,7 @@
 **Area:** inference
 **Origin:** [ADR-0005](../../adr/ADR-0005-llamacpp-engine.md)
 **Trigger:** a cortex turn ends in `sent nothing for model 'cortex'` while the model host's log shows its slot still decoding
-**Verified:** 2026-11-29
+**Verified:** 2026-11-30
 
 On 2026-10-28, on the `cortexn9` stack, a turn asking the cortex to read three 300-line logs with
 `read_multiple_files` and count their `ERROR` lines ended after 144.3 s with the error event
@@ -52,3 +52,7 @@ shipped cut note did, and none of thirty-six host replays of recorded fourth req
 - 2026-11-29: checked again and not fired: the two records of `sent nothing for model 'cortex'` are
   still this task's origin row and the idle and expiry flow, and the long cortex traces drawn on
   2026-11-29 (R-1399) ended at the length limit, not at the stall bound.
+- 2026-11-30: checked again and not fired: the two records of `sent nothing for model 'cortex'`
+  are still this task's origin row and the idle and expiry flow. The cortex trace budget of 512,
+  its default since that day, bounds the trace, which this entry already rules out as the text the
+  server held back, so it does not decide this entry.

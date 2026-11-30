@@ -3,7 +3,7 @@
 **Status:** open, waiting for its trigger
 **Area:** inference
 **Origin:** [ADR-0049](../../adr/ADR-0049-thinking-switch-and-trace-budget.md)
-**Verified:** 2026-11-29
+**Verified:** 2026-11-30
 **Trigger:** a `GenerationBounds` call in `brain/packages/*/src` that writes `thinking=False` and no
 `trace_tokens`, read with `grep -rn 'thinking=False' brain/packages/*/src --include=*.py`. Today
 that grep prints three lines, one for each bound named below; `rank_bounds` writes one keyword a
@@ -83,3 +83,8 @@ that read the tree without importing it. The two readings agree on the three bou
 - 2026-11-29: checked again and not fired: the grep prints the same three lines, in
   `session_title.py`, `rerank_judge.py` and `recap_prompt.py`, and `rank_bounds` still writes
   `trace_tokens=0` on the line after.
+- 2026-11-30: checked again and not fired: the grep prints the same three lines. Since that day
+  the cortex tier is started with `--reasoning-budget 512` by default, so a side call on the cortex
+  naming no `trace_tokens` would trace at most 512 tokens rather than without a bound. A title or
+  recap call sent to the cortex has a cap of 32 or 512 tokens, no larger than that budget, so the
+  zero in the request is still required.

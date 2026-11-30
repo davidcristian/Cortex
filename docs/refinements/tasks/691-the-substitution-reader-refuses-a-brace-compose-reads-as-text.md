@@ -9,7 +9,7 @@ roster's endpoint list in `docker/docker-compose.subagents-roster.yml` and the t
 `enable_thinking` template arguments, all literal
 **Area:** repo-checks
 **Origin:** [ADR-0063](../../adr/ADR-0063-compose-checks.md)
-**Verified:** 2026-11-27
+**Verified:** 2026-11-30
 
 `scripts/composedefaults.py` raises `SubstitutionReadError` on any substitution whose body contains
 a `{`, and a bare `{` in an argument now gets its own message: `${A:-{x}} carries a brace in its
@@ -51,3 +51,7 @@ confirm `bindcheck.py`, whose own pattern reduces a bind source, is unaffected.
 - 2026-11-27: checked again and not fired: no compose change since 2026-11-07 removes a line whose
   value opens with `{`, and the roster's endpoint list and the two `enable_thinking` arguments are
   still literal.
+- 2026-11-30: checked again and not fired: the compose changes since 2026-11-27 add the
+  `CORTEX_REPLY_RESEND_TRACE` pass-through, reword two memory comments and set the default of
+  `CORTEX_REASONING_BUDGET` from `-1` to `512`, and none removes a value that opens with `{`. The
+  roster's endpoint list and the two `enable_thinking` arguments are still literal.

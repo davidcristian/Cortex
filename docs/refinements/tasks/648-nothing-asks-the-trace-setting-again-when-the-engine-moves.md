@@ -3,7 +3,7 @@
 **Status:** open, waiting for its trigger
 **Area:** inference
 **Origin:** [ADR-0049](../../adr/ADR-0049-thinking-switch-and-trace-budget.md)
-**Verified:** 2026-11-29
+**Verified:** 2026-11-30
 **Trigger:** a newer llama.cpp pulled under a brain that keeps running, where the new build answers
 the trace question differently from the answer that brain cached and the documented restart was
 skipped, which shows as the GPU runbook's own `curl` contradicting the brain's boot line, or as a
@@ -92,3 +92,7 @@ to argue against it with a deployment that actually hit the problem.
 - 2026-11-29: checked again and not fired: every draw recorded since 2026-11-27 names engine build
   `b12375`, and no record names a second `model now served by engine build` line for the cortex
   model.
+- 2026-11-30: checked again and not fired: the draws recorded that day name engine build
+  `b12375`, and no record names a second `model now served by engine build` line for the cortex
+  model. The cortex trace budget of 512, its default since that day, is a flag on the tier's argv,
+  not the request key whose support this entry's cached answer is about.
