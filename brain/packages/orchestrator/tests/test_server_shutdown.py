@@ -37,7 +37,11 @@ from cortex_orchestrator.converse_stream import (
     BRAIN_STOPPING_REFUSED_MESSAGE,
     ConverseStream,
 )
-from cortex_orchestrator.server import BRAIN_STOPPING_DETAIL
+from cortex_orchestrator.server import (
+    _SHUTDOWN_GRACE_SECONDS,  # pyright: ignore[reportPrivateUsage] - the stop under test
+    BRAIN_STOPPING_DETAIL,
+    _stop,  # pyright: ignore[reportPrivateUsage] - the stop under test
+)
 from cortex_seam import (
     BrainServiceStub,
     ClientEvent,
@@ -419,3 +423,28 @@ async def test_an_open_stream_that_sends_no_turn_ends_with_no_event_once_the_dra
     events, took = await _stop_while_open(service, _turn_after(3600, turn=False), 0.2)
     assert events == []
     assert took >= 0.2
+
+
+class _StoppingServer:
+    """Stands in for a gRPC server: keeps the grace each stop was given."""
+
+    def __init__(self) -> None:
+        self.graces: list[float | None] = []
+
+    async def stop(self, grace: float | None) -> None:
+        self.graces.append(grace)
+
+
+async def test_the_server_stop_gets_only_what_the_call_wait_left_of_the_grace() -> None:
+    store = InMemorySessionStore()
+    engine = TurnEngine(store, EchoInferenceBackend(), SystemClock())
+    service = BrainService(lambda _c, _p: engine, store)
+    context = _EndingContext()
+    events = [event async for event in service.Converse(_one_turn(), _context(context))]
+    asyncio.get_running_loop().call_later(0.3, context.end)
+    server = _StoppingServer()
+    await asyncio.wait_for(_stop(cast("aio.Server", server), service, 0.0), timeout=10)
+    (grace,) = server.graces
+    assert grace is not None
+    assert 0.0 < grace <= _SHUTDOWN_GRACE_SECONDS - 0.3
+    assert _kinds(events)[-1] == "turn_complete"
