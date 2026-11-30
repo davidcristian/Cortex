@@ -109,8 +109,9 @@ rule in `notes.md`, the scorer `score.py` and its output `logs/score.txt`.
   whose first call on old gave `09:00`. Every refused draw on both trees then called at `09:00` and
   stored it; no draw called at 00:00 again. Each D5 refusal followed the yearly date check's
   refusal of `on_month_days` [9].
-- **Nothing stored**, the same four seeds on both trees. D3 seeds 150 and 164 asked for a time. D4
-  seed 151 said the reminder was set with no call and got the no call note. In D4 seed 158 a
+- **Nothing stored**, the same four seeds on both trees. D3 seeds 150 and 164 asked for a time. In D4
+  seed 151 the daily rule check refused the only call (`at_time` and `every_seconds` with no day
+  field), and the reply said the reminder was set and got the no call note. In D4 seed 158 a
   completion of 574 tokens wrote a trace that ended inside a sentence, as one cut by the budget
   does, and the reply was a `schedule_task` call written as text with no opener (`call:schedule_task{...}<tool_call|>`), shown with no note
   ([R-1416](../refinements/tasks/1416-a-trace-cut-by-its-budget-can-end-in-a-call-written-as-reply-text.md)).

@@ -50,3 +50,9 @@ repeat is kept, and each such request costs one round under a false text.
   right in 13, against 15 on head; the question, the wish and both stated repeats were daily in 16
   of 16 ([readings](../../readings/schedule-daily-refusal.md#a-result-text-that-names-what-was-found)).
   The shipped text is kept, and the next form is step 1.
+- 2026-11-30: the same text reaches a message that states another repeat. In `From 3 March, remind
+  me every 4 weeks to change the water filter.` seed 151, a call with `at_time` and
+  `every_seconds` and no day field was refused on both trees of the midnight draw under the text
+  saying the message states no repeat
+  ([readings](../../readings/schedule-midnight-in-other-languages.md#the-day-only-rows-on-16-seeds)).
+  The form in step 1 makes no claim about the message, so it is true there too.
