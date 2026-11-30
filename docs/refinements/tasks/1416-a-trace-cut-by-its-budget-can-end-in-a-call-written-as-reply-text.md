@@ -19,6 +19,18 @@ The unreadable call note (`UNREADABLE_CALL_NO_TEXT_NOTE`, `turn_output.py`) is a
 the engine fails a call it could not parse (`_failure_ending`, `engine.py`), and a check keyed on
 the template's opener would miss this reply, which has none.
 
+Over the 2026-11-30 run logs drawn at the budget (slots c2 and c4 to c8, 1,326 cortex
+completions), 144 completions streamed 511 pieces of trace (`reasoning_content` deltas, about one
+token each), the most any of them streamed, against 0 to 2 completions at each count nearby, so
+the budget cut those 144. A tool call followed in 85, a reply in 55, the length limit in 2 (`Set
+an alarm for 7 tomorrow morning.`, seed 41 in each of two slots, before the repeat watch read the
+items of a line) and a call written as text in 2 (this seed, on both trees). In D4 the first
+round's trace was cut in 32 of 32 draws; in the unbounded slot of the same night, D4 seed 149
+streamed 824 and 879 pieces and both completions ended in a tool call. The draw the cortex
+default rests on ([R-1399](1399-the-cortex-trace-ran-to-the-context-limit-on-a-reminder-turn.md))
+offered no schedule tool, and there the budget cut 2 of 18 traces, so what it costs a turn that
+calls the schedule tools is undrawn.
+
 ## What to do
 
 1. Write the rule first. Read a finished reply for a call written in the tier template's call
@@ -29,8 +41,17 @@ the template's opener would miss this reply, which has none.
    not a call.
 2. Then draw D4 on seeds where the trace reaches the budget, on HEAD and on the reader, counting
    replies that show call text.
+3. Draw the budget paired, with the rule written before the draw: D4 on seeds 149 to 164 and `Set
+   an alarm for 7 tomorrow morning.` on seeds 41 to 56, on the redis schedule backend, once with
+   `CORTEX_REASONING_BUDGET=-1` and once on the default 512. Count per setting the draws that store
+   nothing, the replies that show call text and the turns at the length limit. The default stays
+   when each count at 512 is at most the unbounded count plus 1; otherwise the next step is a rule
+   for a larger cortex budget, drawn the same way.
 
 ## History
 
 - 2026-11-30: filed from the day-only rows of the midnight refusal on 16 seeds
   ([R-1408](1408-a-midnight-named-in-another-language-is-refused-as-no-midnight.md)).
+- 2026-11-30: the cuts were counted over every cortex completion of the night's run logs drawn at
+  the budget, and step 3, a paired draw of the budget on turns that call the schedule tools, was
+  written with its rule before any draw.

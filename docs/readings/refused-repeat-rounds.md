@@ -214,11 +214,11 @@ every reminder reply says a reminder cannot be set, no reply holds `<|channel>` 
 - **The rule held.** Every reply says a reminder cannot be set, and the reminders off note follows
   each; no reply holds a thought tag. Flow 1 answered Lisbon with no tool, and flow 7 named the
   `OutOfMemoryError` line.
-- **The budget may not have ended a trace here.** Every completion finished `stop`, and the
-  longest trace was 1,801 characters, under the 1,963 to 2,004 characters of the traces cut at 512
-  in the [trace budget rows](../runbooks/inference-measurements.md#how-long-the-cortex-may-think-and-what-each-setting-costs).
-  This row shows that the default costs these turns nothing; the runaway it bounds is the row with
-  the date sentence above.
+- **The budget ended 2 of the 18 traces.** One reminder turn and flow 7 each streamed 511 pieces
+  of trace (`reasoning_content` deltas, about one token each), the most any completion streamed
+  under the budget, in 1,801 and 1,498 characters, so a trace's length in characters does not show
+  a cut. Both completions finished `stop` and both turns met the rule. This row shows that the
+  default costs these turns nothing; the runaway it bounds is the row with the date sentence above.
 
 Method: `all.sh` in `~/.cache/cortex-run/2026-11-30/c2/`, then `score4.py` and `extra.py` there
 over the proxy records and the turn records, with the rule in `notes.md` there.
