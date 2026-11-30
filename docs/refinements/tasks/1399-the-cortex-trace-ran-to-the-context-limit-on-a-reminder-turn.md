@@ -57,3 +57,6 @@ length limit with no reply text and no flow losing its answer.
   reach. [R-296](296-trace-budget-quality-floor.md) fired and is actionable;
   [R-558](558-thinking-follows-the-tiers-name-and-not-its-shipped-budget.md) fired and now waits
   on a zero budget.
+- 2026-11-30: a draw on plain compose defaults, the budget coming from the default alone, met the
+  rule written before it: 16 of 16 reminder turns replied, none at either limit, and flows 1 and 7
+  answered ([readings](../../readings/refused-repeat-rounds.md#the-budget-as-the-shipped-default)).

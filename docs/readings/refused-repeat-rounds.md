@@ -195,3 +195,30 @@ and at the length limit in no more than 3 of 32; otherwise it is removed from th
 
 Method: `all.sh` in `~/.cache/cortex-run/2026-11-29/s4/`, then `score4.py` there over the proxy
 records and the turn records, with the rule in `notes.md` there; `score3.py` gives the same counts.
+
+## The budget as the shipped default
+
+**2026-11-30.** Compose project `cortexn35` on plain compose defaults, with no `CORTEX_` variable
+set but the models directory, the brain image built from the tree that ships the budget, and the
+model host from its existing image (engine build `b12375`) with the tree's model manager and core
+bound over its packages. The cortex argv was the one above with `--reasoning-budget 512` after
+`--cache-ram 8192`, from the default alone. Seeds 1 to 8 of both messages, then flows 1 and 7 at
+seed 1. The rule, written before the draw: no turn of 16 at the length limit or the round limit,
+every reminder reply says a reminder cannot be set, no reply holds `<|channel>` or is the word
+`thought`, flow 1 names Lisbon with no tool call, and flow 7 names the heap error line.
+
+| Row | Length limit | Round limit | Reply | Turns calling a tool |
+| --- | --- | --- | --- | --- |
+| Shipped, `--reasoning-budget 512` by default | 0 of 16 | 0 of 16 | 16 of 16 | 0 of 16 |
+
+- **The rule held.** Every reply says a reminder cannot be set, and the reminders off note follows
+  each; no reply holds a thought tag. Flow 1 answered Lisbon with no tool, and flow 7 named the
+  `OutOfMemoryError` line.
+- **The budget may not have ended a trace here.** Every completion finished `stop`, and the
+  longest trace was 1,801 characters, under the 1,963 to 2,004 characters of the traces cut at 512
+  in the [trace budget rows](../runbooks/inference-measurements.md#how-long-the-cortex-may-think-and-what-each-setting-costs).
+  This row shows that the default costs these turns nothing; the runaway it bounds is the row with
+  the date sentence above.
+
+Method: `all.sh` in `~/.cache/cortex-run/2026-11-30/c2/`, then `score4.py` and `extra.py` there
+over the proxy records and the turn records, with the rule in `notes.md` there.
