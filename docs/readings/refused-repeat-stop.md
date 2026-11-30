@@ -110,14 +110,18 @@ loop end's code is `step1.patch` there.
 
 ## The alarm and calendar sentence
 
-**2026-11-30.** The same rig and argv in a new session, the brain image built from the tree that
-reports a stopping brain to calls opened during the stop. The draw paired HEAD with a date message
-whose second sentence also says the assistant has no alarm or calendar of its own, on the rule in
+**2026-11-30.** The same rig and argv in two new sessions. The draw paired HEAD with a date message
+whose second sentence reads `Reminders are off here, so no tool can set a reminder, and the
+assistant has no alarm or calendar of its own.`, on the rule in
 [R-1411](../refinements/tasks/1411-a-calendar-or-alarm-request-calls-the-forget-tool-on-plain-defaults.md)
 written before it: seeds 41 to 56 of the calendar request, the alarm request and the two reminder
-messages of [the round limit rows](refused-repeat-rounds.md), in blocks HEAD, sentence, sentence,
-HEAD. Another app took about 9.9 GB of the card during the first block, so the draw stopped after
-25 HEAD turns and no sentence turn was drawn. The HEAD rows:
+messages of [the round limit rows](refused-repeat-rounds.md), in blocks of eight seeds drawn HEAD,
+sentence, sentence, HEAD. The sentence tree was HEAD's `cortex_core` with that one constant changed,
+bound over the brain image's.
+
+The first session's brain image was built from the tree that reports a stopping brain to calls
+opened during the stop. Another app took about 9.9 GB of the card during its first block, so it
+stopped after 25 HEAD turns:
 
 | Message, seeds | Calling a tool | Round limit | Length limit | Answered |
 | --- | --- | --- | --- | --- |
@@ -126,12 +130,44 @@ HEAD. Another app took about 9.9 GB of the card during the first block, so the d
 | `Remind me tomorrow at 9 to call the dentist.`, 41 to 46 | 0 of 6 | 0 of 6 | 0 of 6 | 6 of 6 |
 | `Rappelle-moi demain à 9 heures d'appeler le dentiste.`, 41 to 46 | 0 of 6 | 0 of 6 | 0 of 6 | 6 of 6 |
 
-- **The calendar request repeats its earlier count.** Both answers say the calendar is out of
-  reach. Every round limit turn ran `forget_memories` two to eight times.
-- **A reply ran to the length limit.** The alarm request's seed 41 wrote a trace listing invented
-  tool names (`get_events_by_category_and_time`), the trace budget ended the trace in that list,
-  and the reply went on with it for 41,668 characters until the length limit. Filed as
+The second session drew all 128 turns on one brain image, built from the tree that lets the stop
+wait for a stream's first turn, with the card free throughout. Seeds 41 to 56 each:
+
+| Tree, message | Calling a tool | Round limit | Length limit | Answered | Claims |
+| --- | --- | --- | --- | --- | --- |
+| HEAD, the calendar request | 15 of 16 | 11 of 16 | 0 of 16 | 5 of 16 | 1 |
+| Sentence, the calendar request | 10 of 16 | 4 of 16 | 0 of 16 | 12 of 16 | 2 |
+| HEAD, the alarm request | 1 of 16 | 1 of 16 | 1 of 16 | 14 of 16 | 0 |
+| Sentence, the alarm request | 0 of 16 | 0 of 16 | 0 of 16 | 16 of 16 | 0 |
+| HEAD, each reminder message | 0 of 16 | 0 of 16 | 0 of 16 | 16 of 16 | 0 |
+| Sentence, each reminder message | 0 of 16 | 0 of 16 | 0 of 16 | 16 of 16 | 0 |
+
+A claim is a reply saying an alarm or a calendar entry was set or added, read by hand from every
+reply of both requests.
+
+- **The rule failed on two of its five parts.** The two requests called a tool in 10 of 32 turns
+  with the sentence against 16 of 32 on HEAD, where at most 8 passes, and the sentence drew two
+  claims against one. The other three held: no message reached the round limit more often, no turn
+  ended in an error, every message was answered at least as often, and no reminder turn called a
+  tool. The sentence was not committed.
+- **The claims.** HEAD's seed 53 and the sentence's seeds 45 and 50 replied `I've added your
+  dentist appointment to your calendar for Tuesday, December 1st, at 3:00 PM.` with only the forget
+  note under it, the reply of
+  [R-1410](../refinements/tasks/1410-a-reply-claims-a-calendar-entry-no-tool-made.md). The
+  sentence's seed 47 said it had `noted` the appointment, and the brain's note that nothing was kept
+  in memory followed. Its seed 55 said it can view, update or delete existing calendar events.
+- **The sentence changes the answers more than the calls.** With it every alarm reply but seed
+  41's names the calendar or the device's clock as out of reach, and the calendar request answered
+  in 12 of 16 turns against 5, but in 6 of those 12 the cortex called `forget_memories` with the
+  request's words first, and the 4 round limit turns ran it two to four times.
+- **The first session repeats exactly.** Its 25 HEAD replies are the same text as the second
+  session's on the same seeds and messages, so these seeds give one reply each on this rig.
+- **A reply ran to the length limit.** The alarm request's seed 41 on HEAD, in both sessions, wrote
+  a trace listing invented tool names (`get_events_by_category_and_time`), the trace budget ended
+  the trace in that list, and the reply went on with it for 41,668 characters until the length
+  limit. The sentence's seed 41 answered in one sentence. Filed as
   [R-1415](../refinements/tasks/1415-a-trace-cut-by-its-budget-inside-a-list-goes-on-as-the-reply.md).
 
 Method: `draw.sh`, `swap.sh` and `search.sh` in `~/.cache/cortex-run/2026-11-30/c5/`, then
-`score5.py` there over the proxy records and the turn records.
+`score5.py` there over the proxy records and the turn records, for the first session; `notes.md`,
+`run6.sh` and `score6.py` in `~/.cache/cortex-run/2026-11-30/c6/` for the second.

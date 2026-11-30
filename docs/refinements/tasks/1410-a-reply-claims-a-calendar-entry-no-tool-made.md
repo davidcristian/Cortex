@@ -17,8 +17,8 @@ followed it.
 
 ## What to do
 
-1. Count the claim on fresh seeds of this message and of a few other calendar requests before any
-   change; R-1411's sentence may remove the turns that reach it.
+1. Count the claim on fresh seeds, 57 on, of this message and of a few other calendar requests
+   before any change.
 2. If it repeats, prefer a note the brain writes on every turn that offers no scheduling tool and
    names a calendar in the person's message, over a wider claim reader.
 
@@ -26,3 +26,8 @@ followed it.
 
 - 2026-11-30: filed from the plain defaults search of R-1397
   ([task](1397-a-call-refused-as-already-run-is-repeated-until-the-round-limit.md)).
+- 2026-11-30: the reply came back in 1 of 16 HEAD turns on seeds 41 to 56 (seed 53), and in 2 of 16
+  with a date sentence saying the assistant has no alarm or calendar of its own (seeds 45 and 50),
+  which failed its rule and was not committed
+  ([R-1411](1411-a-calendar-or-alarm-request-calls-the-forget-tool-on-plain-defaults.md),
+  [readings](../../readings/refused-repeat-stop.md#the-alarm-and-calendar-sentence)).
