@@ -42,3 +42,9 @@ that, and nobody has drawn how long the restore takes on this path.
   4.66 s after signal 15 with no signal 9; a client asking for a 1 KiB receive window that never
   read did not hold its call, so that case decides nothing; the handoff case was not drawn
   ([readings](../../readings/store-and-process-restarts.md#a-turn-in-flight-when-the-brain-stops)).
+- 2026-11-30: audited by reading the stop. A stream that sends no turn holds the drain until it
+  ends, as a turn in flight does, and adds no time after it, since the drain is one wait over
+  every stream. With the 4.66 s stop above, the slowest order, a turn cut at the end of the drain
+  and a call that holds the whole call wait, comes to about 9.7 s after the signal, inside the
+  10 s grace by about 0.3 s. A test now checks that the server stop gets only what the call wait
+  left of the grace.
