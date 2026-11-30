@@ -125,7 +125,7 @@ class BrainService(SessionRpcMixin, PreferenceRpcMixin, BrainServiceServicer):
         Returns once every `Converse` call has sent its status, or after `grace_s`.
         """
         self._stopping = True
-        turns = [asyncio.ensure_future(stream.drain_turns()) for stream in tuple(self._streams)]
+        turns = [asyncio.ensure_future(stream.drain_for_stop()) for stream in tuple(self._streams)]
         if turns:
             _, late = await asyncio.wait(turns, timeout=drain_s)
             for waiter in late:

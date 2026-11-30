@@ -368,3 +368,54 @@ async def test_ending_the_streams_returns_once_the_last_call_has_ended() -> None
     await asyncio.wait_for(service.end_streams(0.0, 3600.0), timeout=10)
     assert loop.time() - began >= 0.1
     assert _kinds(events)[-1] == "turn_complete"
+
+
+async def _turn_after(delay_s: float, *, turn: bool = True) -> AsyncIterator[ClientEvent]:
+    await asyncio.sleep(delay_s)
+    if turn:
+        yield ClientEvent(session_id="s", user_turn=UserTurn(text="hello"))
+        await asyncio.sleep(3600)
+
+
+async def _stop_while_open(
+    service: BrainService, client_events: AsyncIterator[ClientEvent], drain_s: float
+) -> tuple[list[ServerEvent], float]:
+    async def read() -> list[ServerEvent]:
+        return [
+            event async for event in service.Converse(client_events, _context(_EndingContext()))
+        ]
+
+    reading = asyncio.ensure_future(read())
+    await asyncio.sleep(0.01)
+    loop = asyncio.get_running_loop()
+    began = loop.time()
+    await asyncio.wait_for(service.end_streams(drain_s, 0.0), timeout=10)
+    took = loop.time() - began
+    return await asyncio.wait_for(reading, timeout=10), took
+
+
+async def test_a_turn_read_after_the_stop_begins_completes_before_its_stream_ends() -> None:
+    store = InMemorySessionStore()
+    engine = TurnEngine(store, EchoInferenceBackend(), SystemClock())
+    service = BrainService(lambda _c, _p: engine, store)
+    events, _ = await _stop_while_open(service, _turn_after(0.05), 3600.0)
+    assert _kinds(events)[-1:] == ["turn_complete"]
+    assert [message.text for message in await store.history("s")][:1] == ["hello"]
+
+
+async def test_a_stream_whose_input_ends_with_no_turn_does_not_hold_the_stop() -> None:
+    store = InMemorySessionStore()
+    engine = TurnEngine(store, EchoInferenceBackend(), SystemClock())
+    service = BrainService(lambda _c, _p: engine, store)
+    events, _ = await _stop_while_open(service, _turn_after(0.05, turn=False), 3600.0)
+    assert events == []
+    assert not await store.history("s")
+
+
+async def test_an_open_stream_that_sends_no_turn_ends_with_no_event_once_the_drain_ends() -> None:
+    store = InMemorySessionStore()
+    engine = TurnEngine(store, EchoInferenceBackend(), SystemClock())
+    service = BrainService(lambda _c, _p: engine, store)
+    events, took = await _stop_while_open(service, _turn_after(3600, turn=False), 0.2)
+    assert events == []
+    assert took >= 0.2

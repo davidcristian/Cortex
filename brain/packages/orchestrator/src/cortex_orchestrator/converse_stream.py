@@ -106,6 +106,8 @@ class ConverseStream:
         # The ids of the latest turn started, which is the one in flight while `_turn` is set.
         self._running: dict[str, str] | None = None
         self._failed = False
+        # Set once a turn starts or the pump ends, so a stop waits for a turn not yet read.
+        self._read_or_ended = asyncio.Event()
 
     async def events(
         self, client_events: AsyncIterator[ClientEvent]
@@ -176,6 +178,7 @@ class ConverseStream:
             _logger.exception("Converse client stream failed")
             self._fail(ERROR_CODE_INTERNAL, str(err))
         finally:
+            self._read_or_ended.set()
             self._out.put_nowait(None)
 
     def _enqueue_turn(self, turn: QueuedTurn) -> None:
@@ -190,11 +193,17 @@ class ConverseStream:
         turn = self._pending.popleft()
         self._running = {"session_id": turn[0], "turn_id": self._new_turn_id()}
         self._turn = asyncio.create_task(self._turn_task(turn, self._running))
+        self._read_or_ended.set()
 
     async def drain_turns(self) -> None:
         """Wait until the in-flight turn and the queued ones are done."""
         while (turn := self._turn) is not None:
             await asyncio.wait([turn])
+
+    async def drain_for_stop(self) -> None:
+        """Wait for the first turn unless one started or the input ended, then drain the turns."""
+        await self._read_or_ended.wait()
+        await self.drain_turns()
 
     async def _cancel_turn(self) -> None:
         """Stop the in-flight turn and drop the queued ones; the stream stays open."""
