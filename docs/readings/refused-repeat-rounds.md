@@ -222,3 +222,6 @@ every reminder reply says a reminder cannot be set, no reply holds `<|channel>` 
 
 Method: `all.sh` in `~/.cache/cortex-run/2026-11-30/c2/`, then `score4.py` and `extra.py` there
 over the proxy records and the turn records, with the rule in `notes.md` there.
+
+The search for a message that still reaches a refused repeat on these defaults, and a loop end
+drawn after it, are in [the refused repeat stop rows](refused-repeat-stop.md).
