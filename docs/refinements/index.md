@@ -89,7 +89,7 @@ never a reading of what the tree does now.
 - **[R-1411](tasks/1411-a-calendar-or-alarm-request-calls-the-forget-tool-on-plain-defaults.md)** A calendar or alarm request calls the forget tool on plain defaults (scheduling). Its claim was checked against the code on 2026-11-30.
 - **[R-1413](tasks/1413-a-call-that-outlives-its-stream-leaves-a-stopping-brain-little-grace.md)** A call that outlives its stream leaves a stopping brain little grace (rpc-transport). Its claim was checked against the code on 2026-11-30.
 - **[R-1416](tasks/1416-a-trace-cut-by-its-budget-can-end-in-a-call-written-as-reply-text.md)** A trace cut by its budget can end in a call written as reply text (inference). Its claim was checked against the code on 2026-11-30.
-- **[R-1417](tasks/1417-a-note-stored-in-an-earlier-wording-reaches-the-model-as-its-own-text.md)** A note stored in an earlier wording reaches the model as its own text (cross-cutting). Its claim was checked against the code on 2026-11-30.
+- **[R-1418](tasks/1418-a-reworded-reply-note-keeps-its-earlier-wording-only-by-hand.md)** A reworded reply note keeps its earlier wording only by hand (repo-checks). Its claim was checked against the code on 2026-11-30.
 
 ### Actionable, once a port changes (1)
 
@@ -360,7 +360,7 @@ never a reading of what the tree does now.
 
 ### cross-cutting
 
-5 open of 29.
+4 open of 28.
 
 - [R-270](tasks/270-pointer-input-injection.md) Pointer-input injection. declined 2026-07-16.
 - [R-271](tasks/271-macos-linux-os-backends.md) macOS OS backends. open, optional feature.
@@ -390,7 +390,6 @@ never a reading of what the tree does now.
 - [R-1032](tasks/1032-a-duration-after-regle-pour-reads-as-the-stored-time-of-day.md) A duration after réglé pour reads as the stored time of day. done 2026-11-08.
 - [R-1049](tasks/1049-a-false-claim-in-another-language-gets-no-closing-note.md) A false claim in another language gets no closing note. done 2026-11-11.
 - [R-1140](tasks/1140-the-other-language-not-found-readers-read-an-opinion-or-a-quote-as-a-claim.md) The other-language not found readers read an opinion or a quote as a claim. declined 2026-11-12.
-- [R-1417](tasks/1417-a-note-stored-in-an-earlier-wording-reaches-the-model-as-its-own-text.md) A note stored in an earlier wording reaches the model as its own text. open, actionable.
 
 ### docs
 
@@ -749,7 +748,7 @@ never a reading of what the tree does now.
 
 ### repo-checks
 
-30 open of 181.
+31 open of 182.
 
 - [R-001](tasks/001-commit-body-wrap-check.md) Commit body 72-column wrap check. done 2026-07-19.
 - [R-002](tasks/002-three-exceptions-the-wrap-check-did-not-include.md) Three exceptions the wrap check did not include. done 2026-08-09.
@@ -932,6 +931,7 @@ never a reading of what the tree does now.
 - [R-838](tasks/838-a-clipboard-test-reaches-one-of-two-error-paths-by-a-race.md) A clipboard test reaches one of two error paths by a race. done 2026-10-11.
 - [R-1298](tasks/1298-a-named-volume-kept-in-memory-passes-the-kernel-rule.md) A named volume kept in memory passes the kernel rule. done 2026-11-23.
 - [R-1337](tasks/1337-brain-coverage-misses-two-loop-exits-on-python-3-14.md) Brain coverage misses two loop exits on Python 3.14. done 2026-11-25.
+- [R-1418](tasks/1418-a-reworded-reply-note-keeps-its-earlier-wording-only-by-hand.md) A reworded reply note keeps its earlier wording only by hand. open, actionable.
 
 ### resource-governance
 

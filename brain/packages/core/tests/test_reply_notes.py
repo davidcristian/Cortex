@@ -1,11 +1,13 @@
 import importlib
 import pkgutil
 from collections import defaultdict
+from collections.abc import Callable
 from typing import cast
 
 import pytest
 
 import cortex_core
+from cortex_core.earlier_notes import EARLIER_WORDINGS
 from cortex_core.forget_claim import (
     HANDED_CLAIM_NOTE,
     HANDED_CLAIM_NOTES,
@@ -44,14 +46,14 @@ def _reply(text: str, *notes: str) -> str:
     return "".join(parts)
 
 
-@pytest.mark.parametrize("note", REPLY_NOTES)
+@pytest.mark.parametrize("note", [*REPLY_NOTES, *EARLIER_WORDINGS])
 def test_each_note_as_the_brain_appends_it_is_left_out(note: str) -> None:
     text = "I deleted the old code and kept 7731."
     reply = _reply(text, _as_appended(note), UNFORGOTTEN_CLAIM_NOTE)
     assert model_text(reply).rstrip() == text
 
 
-@pytest.mark.parametrize("note", REPLY_NOTES)
+@pytest.mark.parametrize("note", [*REPLY_NOTES, *EARLIER_WORDINGS])
 def test_a_note_alone_leaves_nothing(note: str) -> None:
     assert model_text(_reply("", _as_appended(note))) == ""
 
@@ -79,7 +81,15 @@ def test_text_the_model_wrote_stays(reply: str) -> None:
         *HANDED_CLAIM_NOTES.values(),
     ],
 )
-@pytest.mark.parametrize("after", [(), (UNCALLED_FORGET_NOTE,), (_as_appended(REPLY_NOTES[0]),)])
+@pytest.mark.parametrize(
+    "after",
+    [
+        (),
+        (UNCALLED_FORGET_NOTE,),
+        (_as_appended(REPLY_NOTES[0]),),
+        (_as_appended(EARLIER_WORDINGS[0]),),
+    ],
+)
 def test_a_reply_closed_by_the_claim_note_is_corrected(claim: str, after: tuple[str, ...]) -> None:
     assert claim_corrected(_reply("I deleted your code.", claim, *after))
 
@@ -97,6 +107,42 @@ def test_a_reply_closed_by_the_claim_note_is_corrected(claim: str, after: tuple[
 )
 def test_a_reply_with_no_claim_note_at_its_end_is_not_corrected(reply: str) -> None:
     assert not claim_corrected(reply)
+
+
+_NEAR_MISSES: dict[str, Callable[[str], str]] = {
+    "in the middle": lambda note: f"You wrote {note.strip()} on Monday.",
+    "followed by text": lambda note: f"Done.{note}\n\nAnything else?",
+    "on the model's line": lambda note: f"Done. {note.lstrip()}",
+    "unclosed": lambda note: f"Done.{note.removesuffix(')')}",
+}
+
+
+@pytest.mark.parametrize("near_miss", _NEAR_MISSES.values(), ids=_NEAR_MISSES.keys())
+@pytest.mark.parametrize("note", EARLIER_WORDINGS)
+def test_an_earlier_wording_the_model_wrote_stays(
+    note: str, near_miss: Callable[[str], str]
+) -> None:
+    reply = near_miss(_as_appended(note))
+    assert model_text(reply) == reply
+
+
+@pytest.mark.parametrize(
+    "stored",
+    [
+        "Eggs, milk.\n\n(I stopped this answer because it started repeating the same line, so it "
+        "is unfinished. Ask again, or ask in other words.)",
+        "Gata.\n\n(Mementoul creat sau modificat aici este la ora 07:30. Cere să fie schimbat dacă "
+        "te gândeai la altă oră.)",
+        "Done.\n\n(Still in memory, since your message names none of their words:\n- User: my code "
+        "is 7731.)",
+    ],
+)
+def test_a_reply_stored_in_an_earlier_wording_is_cut(stored: str) -> None:
+    assert model_text(stored).rstrip() == stored[: stored.index("\n\n(")]
+
+
+def test_no_earlier_wording_is_a_current_one() -> None:
+    assert set(EARLIER_WORDINGS).isdisjoint(REPLY_NOTES)
 
 
 def test_a_list_note_with_a_line_break_inside_an_item_stays() -> None:

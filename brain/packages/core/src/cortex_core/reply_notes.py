@@ -6,6 +6,7 @@ from string import Formatter
 
 from cortex_core.access_claim import UNSEARCHED_FILES_NOTE, UNSEARCHED_FILES_NOTES
 from cortex_core.chat_only_claim import KEPT_BEYOND_CHAT_NOTE, KEPT_BEYOND_CHAT_NOTES
+from cortex_core.earlier_notes import EARLIER_WORDINGS
 from cortex_core.file_claim import UNREAD_FOLDERS_NOTE, UNREAD_FOLDERS_NOTES
 from cortex_core.forget_claim import (
     HANDED_CLAIM_NOTE,
@@ -170,7 +171,7 @@ def _at_end(notes: tuple[str, ...]) -> re.Pattern[str]:
     return re.compile(r"(?:\A|\n)(?:" + "|".join(_pattern(note) for note in notes) + r")\s*\Z")
 
 
-_NOTE_AT_END = _at_end(REPLY_NOTES)
+_NOTE_AT_END = _at_end((*REPLY_NOTES, *EARLIER_WORDINGS))
 _CLAIM_AT_END = _at_end(
     (
         *_forms(UNFORGOTTEN_CLAIM_NOTE, UNFORGOTTEN_CLAIM_NOTES),
